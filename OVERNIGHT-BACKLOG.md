@@ -105,9 +105,9 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 - [x] K01 Generate deterministic silence, impulse and sine-wave fixtures with known sample counts.
 - [x] K02 Verify stereo downmix and 16 kHz resampling against a reference and record maximum sample error.
 - [x] K03 Compare log-Mel frames at clip boundaries and detect one-frame padding shifts.
-- [ ] K04 Split public recordings across word boundaries and count missing or repeated words after stitching.
+- [x] K04 Split public recordings across word boundaries and count missing or repeated words after stitching.
 - [x] K05 Report original and normalized word error rates with explicit rules for numbers, punctuation and casing.
-- [ ] K06 Separate model startup from steady-state transcription time for short clips and long recordings.
+- [x] K06 Separate model startup from steady-state transcription time for short clips and long recordings.
 
 ## L. Keep results comparable · GGUF Precision Lab and reporting
 

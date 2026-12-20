@@ -4,14 +4,14 @@ The [extended checklist](OVERNIGHT-BACKLOG.md) tracks individual checks. A check
 
 - [x] Build two copies of HexEngine and compare host and DSP artifacts
 - [ ] Reproduce Llama 1B, Qwen2.5 1.5B and Qwen3 8B results
-- [ ] Compare Hexagon precision and CPU work shares
-- [ ] Benchmark SME and Oryon controls
+- [x] Compare Hexagon precision and CPU work shares
+- [x] Benchmark SME and Oryon controls
 - [ ] Generate and evaluate Cascade V2b from verified source tensors
 - [ ] Model Qwen4 handoff and asynchronous execution
 - [x] Build and evaluate Vulkan 35275 against its base
 - [x] Check merged OpenCL code and remaining portability patches
 - [ ] Investigate OpenCL accuracy and performance
-- [ ] Evaluate archived Cohere implementation
+- [x] Evaluate archived Cohere implementation
 - [x] Evaluate Inkling routing and vocabulary optimizations
 - [x] Validate GGUF precision and sizing estimates
 - [x] Build comparable leaderboard and regression checks
@@ -63,3 +63,7 @@ F03–F06 use [analytic bounds](results/bounds.json) from scripts/model.py. The 
 [Cohere resampling](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/blob/b3fa585/comparison/resample.json) covers K02 with four sample rates. All output lengths matched and the worst sample discrepancy was below 2e-8.
 
 [Qwen4 archived server logs](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/52b5f08/accelerators/HANDOFF-ANALYSIS.md) provide I05 position-level acceptance and a partial startup breakdown for I02. NPU document ngrams produced 68 drafts in 1781 calls. The first position accounts for 81.2% of Qwen2.5 distribution divergence on the [short HexEngine fixture](results/teacher-forcing.md). The [FastRPC draft](patches/cleanup-review.md) remains local to this lab.
+
+[The FFN sweep](results/shares.md) retained 20% as the fastest requested CPU share. [Oryon SME results](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/4d9fd67/results/overnight/sme.md) cover exact integer block products with vectorized packing. The upstream CLI ran 12 tests successfully using three local 64-token roundtrip fixtures in HEX2_PPL_DIR. The published reference files were absent. A single-core run timed out during the mock SIGINT check, which passed on three cores. Qwen3 metadata and tokenizer checks did not execute inference.
+
+[K04 and K06](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/tree/9c200f3/comparison) compare split recognition with the intact CPU transcript and time model startup separately from transcription of short and repeated clips. The archived frontend was evaluated separately.
