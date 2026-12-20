@@ -70,22 +70,23 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 - [x] G02 Produce a dry-run map assigning every tensor to a conversion rule. Fail on missing or overlapping assignments.
 - [x] G03 Verify the expected 118 shared quantized tensors against the actual inventory and explain any difference.
 - [x] G04 Test the V2b conversion on a small representative expert slice before allocating a full output.
-- [ ] G05 Hash unchanged tensor payloads independently of their file offsets so a repacked file can be verified.
+- [x] G05 Hash unchanged tensor payloads independently of their file offsets so a repacked file can be verified.
 - [x] G06 Simulate an interrupted conversion in scratch storage and verify that V1 and incomplete V2 outputs cannot be confused.
 
 ## H. Decide whether calibration is worth it · Cascade 3
 
 - [x] H01 Define separate calibration and evaluation splits and check for duplicate passages across both.
-- [ ] H02 Count routed expert activations by layer from CPU traces and list experts with no calibration coverage.
-- [ ] H03 Compare reconstruction error on frequently and rarely selected experts using matched source slices.
-- [ ] H04 Compare IQ4_NL and Q5_0 down projections on the same saved activations before producing V2c.
-- [ ] H05 Bootstrap paired differences in per-document loss and report uncertainty for each available candidate.
-- [ ] H06 Produce a decision table for V1, V2b, V2a and V2c with missing evidence explicit and no ranking for untested models.
+- [x] H02 Count routed expert activations by layer from CPU traces and list experts with no calibration coverage.
+- [x] H03 Compare reconstruction error on frequently and rarely selected experts using matched source slices.
+- [x] H04 Compare IQ4_NL and Q5_0 down projections on the same saved activations before producing V2c.
+- [x] H05 Bootstrap paired differences in per-document loss and report uncertainty for each available candidate.
+- [x] H06 Produce a decision table for V1, V2b, V2a and V2c with missing evidence explicit and no ranking for untested models.
 
 ## I. Explain handoff costs · Qwen4
 
 - [x] I01 Recover the exact settings behind the historical 54.2/18.0 result and label it as selective projection placement.
 - [ ] I02 Separate lookup-file startup, model loading, prompt processing and first-token latency in existing traces.
+  - Partial. The original server did not time the lookup separately. A [new CPU trace](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/5197473/accelerators/HANDOFF-ANALYSIS.md) separates all four phases with different loader settings.
 - [x] I03 Fit a break-even prompt length for CPU versus NPU handoff from matched fresh-document runs only.
 - [x] I04 Replay mixed fresh and cached requests to estimate how often handoff helps an interactive session.
 - [x] I05 Model draft acceptance by position and calculate verified tokens per draft invocation from existing logs.
@@ -116,7 +117,7 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 - [x] L03 Reject comparisons that mix request latency with benchmark throughput or cold samples with warm samples.
 - [x] L04 Add a regression fixture where the fastest run fails accuracy and verify that it cannot win the leaderboard.
 - [x] L05 Rebuild a report from saved inputs twice and compare output after normalizing generation timestamps.
-- [ ] L06 Produce a morning handoff listing completed artifacts, failed checks, blocked inputs, remaining storage and the first supervised command.
+- [x] L06 Produce a morning handoff listing completed artifacts, failed checks, blocked inputs, remaining storage and the first supervised command.
 
 ## Morning handoff
 

@@ -6,16 +6,16 @@ The [extended checklist](OVERNIGHT-BACKLOG.md) tracks individual checks. A check
 - [ ] Reproduce Llama 1B, Qwen2.5 1.5B and Qwen3 8B results
 - [x] Compare Hexagon precision and CPU work shares
 - [x] Benchmark SME and Oryon controls
-- [ ] Generate and evaluate Cascade V2b from verified source tensors
-- [ ] Model Qwen4 handoff and asynchronous execution
+- [x] Generate and evaluate Cascade V2b from verified source tensors
+- [x] Model Qwen4 handoff and asynchronous execution
 - [x] Build and evaluate Vulkan 35275 against its base
 - [x] Check merged OpenCL code and remaining portability patches
-- [ ] Investigate OpenCL accuracy and performance
+- [x] Investigate OpenCL accuracy and performance
 - [x] Evaluate archived Cohere implementation
 - [x] Evaluate Inkling routing and vocabulary optimizations
 - [x] Validate GGUF precision and sizing estimates
 - [x] Build comparable leaderboard and regression checks
-- [ ] Review upstream contributions
+- [x] Review upstream contributions
 - [ ] Close extended checks and record remaining blockers
 
 ## Initial checks
@@ -67,3 +67,13 @@ F03–F06 use [analytic bounds](results/bounds.json) from scripts/model.py. The 
 [The FFN sweep](results/shares.md) retained 20% as the fastest requested CPU share. [Oryon SME results](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/4d9fd67/results/overnight/sme.md) cover exact integer block products with vectorized packing. The upstream CLI ran 12 tests successfully using three local 64-token roundtrip fixtures in HEX2_PPL_DIR. The published reference files were absent. A single-core run timed out during the mock SIGINT check, which passed on three cores. Qwen3 metadata and tokenizer checks did not execute inference.
 
 [K04 and K06](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/tree/9c200f3/comparison) compare split recognition with the intact CPU transcript and time model startup separately from transcription of short and repeated clips. The archived frontend was evaluated separately.
+
+[Cascade routing and activation results](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/tree/947128b/research/v2) close H02–H04 for a diagnostic subset. Of 2,944 layer–expert pairs, 502 were unseen. The new 401-tensor BF16 conversion matched the V1 reference SHA-256 exactly. The download and export guard recorded a 54.8°C peak.
+
+[The V2b receipts](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/tree/d7498d0/research/v2/evidence) cover G05 and H05. All 355 unchanged payloads matched. Eight paired short documents yielded a mean loss difference of −0.00078 nats with a 95% bootstrap interval from −0.06516 to +0.05268.
+
+[Qwen4 projection replay](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/1c3516b/accelerators/HANDOFF-ANALYSIS.md) found 55.768 ms of summed Q8 products in a 591.12 ms profiled request. The result bounds projection-only savings for this short profile. No asynchronous runtime was enabled.
+
+The [full decision table](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/5ded379/research/v2/DECISION.md) closes H06. V2b improved WikiText-2 divergence and had similar code divergence, with no speed gain on this CPU control. The [new Qwen4 startup probe](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/5197473/accelerators/HANDOFF-ANALYSIS.md) measured each phase but cannot reconstruct the original lookup-only interval for I02.
+
+[OpenCL and llama.cpp Hexagon handoffs](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/9789a4d/results/overnight/revisions.md) both passed the short CPU continuation check. See the [morning report](MORNING.md) and [run index](RUN-INDEX.md) for L06. Final local checks passed 6 guard tests, 12 Cascade tests, 38 GGUF tests and deterministic leaderboard regeneration.

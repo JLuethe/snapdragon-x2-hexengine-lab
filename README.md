@@ -1,5 +1,7 @@
 # Snapdragon X2 HexEngine Lab
 
+**[Overnight results](MORNING.md)** · [Evidence by task](RUN-INDEX.md) · [Checklist](OVERNIGHT-BACKLOG.md)
+
 Can we reproduce [Kobo's HexEngine](https://github.com/abdelkareemkobo/hexengine) results on a second ASUS Zenbook A16 while preserving model quality?
 
 This independent lab studies how the Hexagon v81 NPU and Oryon CPU work together on Snapdragon X2 Elite Extreme under native Linux. We aim to reproduce published measurements, isolate numerical differences, optimize bottlenecks and contribute verified fixes upstream.
