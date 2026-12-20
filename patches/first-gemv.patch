@@ -1,0 +1,37 @@
+--- a/host/hex2_main.c
++++ b/host/hex2_main.c
+@@ -377,12 +377,16 @@
+  * GEMV steps for a tail shorter than pf_min). *last_m = tokens in the last step (its rows are in OUT). */
+ static int dsp_prefill(dsp_t *d, const int *toks, uint32_t n, uint32_t pos0, uint32_t *last_m, uint32_t *n_steps) {
+     const uint32_t cap = d->pf_cap ? d->pf_cap : d->m_cap;
++    const char *mode = getenv("HEX2_LAB_FIRST_GEMV");
++    const int split = mode && !strcmp(mode, "1") && pos0 == 0 && d->pf_cap > 1 && n > 1;
+     for (uint32_t p = 0; p < n;) {
+         if (n >= 1024U && p > 0U && now_s() >= d->next_thermal_check) {
+             thermal_guard();
+             d->next_thermal_check = now_s() + 2.0;
+         }
+         uint32_t m = (n - p < cap) ? n - p : cap;
++        if (split && p == 0) m = 1;
++        else if (split && p == 1 && m >= cap) m = cap - 1;
+         if (d->pf_cap && m < d->pf_min && m > d->m_cap) m = d->m_cap;
+         const int rc = dsp_step(d, toks + p, m, pos0 + p, 0U, 0U, NULL);
+         if (rc != 0) return rc;
+@@ -901,10 +905,15 @@
+     const uint32_t dim = d->hdr->dim;
+     float *a = (float *)malloc((size_t)n * dim * 4U), *b = (float *)malloc((size_t)n * dim * 4U);
+     d->pf_min = 2U;
+-    for (int p0 = 0; p0 < n; p0 += (int)d->pf_cap) {
+-        const uint32_t m = (uint32_t)(n - p0) < d->pf_cap ? (uint32_t)(n - p0) : d->pf_cap;
++    const char *mode = getenv("HEX2_LAB_FIRST_GEMV");
++    const int split = mode && !strcmp(mode, "1") && d->pf_cap > 1 && n > 1;
++    for (int p0 = 0; p0 < n;) {
++        uint32_t m = (uint32_t)(n - p0) < d->pf_cap ? (uint32_t)(n - p0) : d->pf_cap;
++        if (split && p0 == 0) m = 1;
++        else if (split && p0 == 1 && m >= d->pf_cap) m = d->pf_cap - 1;
+         if (dsp_step(d, ids + p0, m, (uint32_t)p0, 0U, 0U, NULL) != 0) { fprintf(stderr, "check: prefill step failed\n"); return 1; }
+         memcpy(a + (size_t)p0 * dim, out_hidden(d), (size_t)m * dim * 4U);
++        p0 += (int)m;
+     }
+     for (int r = 0; r < n; ++r) {
+         if (dsp_step(d, ids + r, 1U, (uint32_t)r, 0U, 0U, NULL) != 0) { fprintf(stderr, "check: M=1 step failed\n"); return 1; }

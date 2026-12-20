@@ -1,0 +1,81 @@
+--- a/host/hex2_main.c
++++ b/host/hex2_main.c
+@@ -1941,43 +1941,43 @@
+     }
+
+     if (dump_env) {
+-        uint64 qt = 0;
+-        /* HEX2_DUMP_PREFILL=1: dump from an HMX prefill step (FP16 tile results are converted to FP32 rows) */
+-        const int pf = getenv("HEX2_DUMP_PREFILL") && dsp->pf_cap;
+-        const uint32_t cap = pf ? dsp->pf_cap : dsp->m_cap;
+-        const uint32_t m = (uint32_t)n_prompt < cap ? (uint32_t)n_prompt : cap;
+-        if (!pf) dsp->pf_min = 0xFFFFFFFFU;
+-        else dsp->pf_min = 2U;
+-        rc = dsp_step(dsp, prompt, m, 0U, HEX2_STEP_DUMP, (uint32_t)atoi(dump_env), &qt);
+-        const hex2_step_desc_t *st = step_desc(dsp);
+         const hex2_header_t *ih = (const hex2_header_t *)E.im.base[0];
+         const hex2_vm_inst_t *prog = (const hex2_vm_inst_t *)((const uint8_t *)E.im.base[0] + ih->manifest_off);
+-        const hex2_vm_inst_t *ins = prog + st->dump_pc;
+-        uint32_t width = ins->op == HEX2_OP_MATMUL ? ins->n : ins->op == HEX2_OP_SWIGLU ? ins->n
+-                       : ins->op == HEX2_OP_ATTENTION ? hdr->n_heads * hdr->head_dim : dim;
+-        printf("  dump pc=%u op=%u M=%u width=%u rc=0x%x (%.3f ms)\n", st->dump_pc, ins->op, m, width, rc, qt * 1e3 / QTIMER_HZ);
+-        const uint32_t pc = st->dump_pc;
+-        const int tiles = pf && ((ins->op == HEX2_OP_RMSNORM && !(ins->flags & 1U)) || ins->op == HEX2_OP_SWIGLU ||
+-                                 ins->op == HEX2_OP_ATTENTION ||
+-                                 (ins->op == HEX2_OP_MATMUL && prog[pc + 1U].op == HEX2_OP_SWIGLU) ||
+-                                 (ins->op == HEX2_OP_MATMUL && prog[pc + 1U].op == HEX2_OP_MATMUL && prog[pc + 2U].op == HEX2_OP_SWIGLU));
+-        if (tiles) {
+-            /* FP16 activation tiles [mt][width/32][p][k][m&1] -> FP32 rows */
+-            const __fp16 *t = (const __fp16 *)(E.work + HEX2_WORK_OUT_OFF);
+-            float *rows = (float *)malloc((size_t)m * width * 4U);
+-            for (uint32_t r = 0; r < m; ++r)
+-                for (uint32_t k = 0; k < width; ++k)
+-                    rows[(size_t)r * width + k] = (float)t[(((size_t)(r / 32U) * (width / 32U) + k / 32U) * 1024U) +
+-                                                              ((r % 32U) / 2U) * 64U + 2U * (k % 32U) + (r & 1U)];
+-            write_file("/tmp/hex2_dump_out.bin", rows, (size_t)m * width * 4U);
+-            free(rows);
+-            engine_close(&E);
+-            return rc;
+-        }
+-        write_file("/tmp/hex2_dump_out.bin", E.work + HEX2_WORK_OUT_OFF, m * width * 4U);
+-        if (pf) { engine_close(&E); return rc; }
+-        write_file("/tmp/hex2_dump_aq.bin", E.work + HEX2_WORK_OUT_OFF + 1024U * 1024U, hdr->max_k);
+-        write_file("/tmp/hex2_dump_as.bin", E.work + HEX2_WORK_OUT_OFF + 1536U * 1024U, hdr->max_k / 32U * 4U);
++        const char *list = dump_env;
++        rc = 1;
++        if (!dsp->pf_cap || n_prompt != 64 || dsp->pf_cap != 64 || ih->n_instructions != 310) goto trace_end;
++        dsp->pf_min = 2;
++        for (unsigned i = 0; *list; i++) {
++            char *end;
++            unsigned long pc = strtoul(list, &end, 10);
++            if (i >= 8 || end == list || (*end && *end != ',') || pc >= 309) goto trace_end;
++            list = *end ? end + 1 : end;
++            const hex2_vm_inst_t *ins = prog + pc;
++            const uint32_t width = (ins->op == HEX2_OP_MATMUL || ins->op == HEX2_OP_ATTENTION) ? ins->n : dim;
++            if (!width || width > 1536 || (ins->op != HEX2_OP_MATMUL && ins->op != HEX2_OP_RMSNORM &&
++                ins->op != HEX2_OP_ATTENTION)) goto trace_end;
++            for (unsigned pf = 0; pf <= 1; pf++) {
++                uint64 qt = 0;
++                const uint32_t m = pf ? 64U : 1U;
++                if (dsp_step(dsp, prompt, m, 0U, HEX2_STEP_DUMP, (uint32_t)pc, &qt) ||
++                    step_desc(dsp)->dump_pc != pc) goto trace_end;
++                float row[1536];
++                const void *out = E.work + HEX2_WORK_OUT_OFF;
++                if (pf && ((ins->op == HEX2_OP_RMSNORM && !(ins->flags & 1U)) || ins->op == HEX2_OP_ATTENTION)) {
++                    const _Float16 *tile = out;
++                    for (uint32_t k = 0; k < width; ++k) row[k] = (float)tile[(k / 32U)*1024U + 2U*(k%32U)];
++                    out = row;
++                }
++                char path[64];
++                snprintf(path, sizeof(path), "pc%lu-%u.bin", pc, pf);
++                if (write_file(path, out, width * sizeof(float))) goto trace_end;
++                printf("trace pc=%lu op=%u M=%u width=%u\n", pc, ins->op, m, width);
++            }
++        }
++        rc = 0;
++trace_end:
++        free(prompt);
++        lm_free(&lm);
+         engine_close(&E);
+         return rc;
+     }

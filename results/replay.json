@@ -1,0 +1,188 @@
+[
+  {
+    "case": "control",
+    "input_path": "gemv",
+    "residual_norm": 10134.0751953125,
+    "output_norm": 591.15625,
+    "cancellation": 17.142803192138672,
+    "observed_distance": 301.0252990722656,
+    "projection_norm": 9600.232421875,
+    "replay": {
+      "float": {
+        "distance_to_gemv": 420.95452880859375,
+        "distance_to_hmx": 121.4782943725586,
+        "change_from_float": 0.0
+      },
+      "input": {
+        "distance_to_gemv": 8.53236198425293,
+        "distance_to_hmx": 300.5400085449219,
+        "change_from_float": 420.4352722167969
+      },
+      "down": {
+        "distance_to_gemv": 417.6164855957031,
+        "distance_to_hmx": 118.30944061279297,
+        "change_from_float": 9.21401309967041
+      },
+      "both": {
+        "distance_to_gemv": 0.008816332556307316,
+        "distance_to_hmx": 301.0225524902344,
+        "change_from_float": 420.95166015625
+      }
+    }
+  },
+  {
+    "case": "control",
+    "input_path": "hmx",
+    "residual_norm": 10192.6650390625,
+    "output_norm": 354.0328369140625,
+    "cancellation": 28.79016876220703,
+    "observed_distance": 301.0252990722656,
+    "projection_norm": 9957.7470703125,
+    "replay": {
+      "float": {
+        "distance_to_gemv": 298.9095764160156,
+        "distance_to_hmx": 3.131340742111206,
+        "change_from_float": 0.0
+      },
+      "input": {
+        "distance_to_gemv": 131.7710418701172,
+        "distance_to_hmx": 431.18206787109375,
+        "change_from_float": 429.0815124511719
+      },
+      "down": {
+        "distance_to_gemv": 298.9316101074219,
+        "distance_to_hmx": 8.901409149169922,
+        "change_from_float": 8.550339698791504
+      },
+      "both": {
+        "distance_to_gemv": 133.30140686035156,
+        "distance_to_hmx": 432.9043884277344,
+        "change_from_float": 430.8077392578125
+      }
+    }
+  },
+  {
+    "case": "prose",
+    "input_path": "gemv",
+    "residual_norm": 10436.7490234375,
+    "output_norm": 946.3390502929688,
+    "cancellation": 11.02855110168457,
+    "observed_distance": 586.1778564453125,
+    "projection_norm": 9534.9814453125,
+    "replay": {
+      "float": {
+        "distance_to_gemv": 678.8212890625,
+        "distance_to_hmx": 93.49860382080078,
+        "change_from_float": 0.0
+      },
+      "input": {
+        "distance_to_gemv": 9.1734037399292,
+        "distance_to_hmx": 582.8497924804688,
+        "change_from_float": 675.472412109375
+      },
+      "down": {
+        "distance_to_gemv": 675.92041015625,
+        "distance_to_hmx": 90.90849304199219,
+        "change_from_float": 9.020842552185059
+      },
+      "both": {
+        "distance_to_gemv": 0.005911907181143761,
+        "distance_to_hmx": 586.1722412109375,
+        "change_from_float": 678.8156127929688
+      }
+    }
+  },
+  {
+    "case": "prose",
+    "input_path": "hmx",
+    "residual_norm": 10555.083984375,
+    "output_norm": 440.9156188964844,
+    "cancellation": 23.939010620117188,
+    "observed_distance": 586.1778564453125,
+    "projection_norm": 10237.564453125,
+    "replay": {
+      "float": {
+        "distance_to_gemv": 585.7122802734375,
+        "distance_to_hmx": 2.4569931030273438,
+        "change_from_float": 0.0
+      },
+      "input": {
+        "distance_to_gemv": 88.23991394042969,
+        "distance_to_hmx": 673.2833251953125,
+        "change_from_float": 672.8169555664062
+      },
+      "down": {
+        "distance_to_gemv": 583.0769653320312,
+        "distance_to_hmx": 9.306172370910645,
+        "change_from_float": 8.95862102508545
+      },
+      "both": {
+        "distance_to_gemv": 91.19918060302734,
+        "distance_to_hmx": 676.5507202148438,
+        "change_from_float": 676.086181640625
+      }
+    }
+  },
+  {
+    "case": "code",
+    "input_path": "gemv",
+    "residual_norm": 10080.9404296875,
+    "output_norm": 790.6442260742188,
+    "cancellation": 12.750286102294922,
+    "observed_distance": 389.63323974609375,
+    "projection_norm": 9367.4892578125,
+    "replay": {
+      "float": {
+        "distance_to_gemv": 577.4920043945312,
+        "distance_to_hmx": 189.5745086669922,
+        "change_from_float": 0.0
+      },
+      "input": {
+        "distance_to_gemv": 8.376782417297363,
+        "distance_to_hmx": 389.2923583984375,
+        "change_from_float": 577.109619140625
+      },
+      "down": {
+        "distance_to_gemv": 577.6213989257812,
+        "distance_to_hmx": 189.8172607421875,
+        "change_from_float": 8.412673950195312
+      },
+      "both": {
+        "distance_to_gemv": 0.0025335364043712616,
+        "distance_to_hmx": 389.6333923339844,
+        "change_from_float": 577.4921264648438
+      }
+    }
+  },
+  {
+    "case": "code",
+    "input_path": "hmx",
+    "residual_norm": 10250.5390625,
+    "output_norm": 485.4474182128906,
+    "cancellation": 21.115652084350586,
+    "observed_distance": 389.63323974609375,
+    "projection_norm": 9924.0419921875,
+    "replay": {
+      "float": {
+        "distance_to_gemv": 392.0394287109375,
+        "distance_to_hmx": 3.36336350440979,
+        "change_from_float": 0.0
+      },
+      "input": {
+        "distance_to_gemv": 184.7550811767578,
+        "distance_to_hmx": 572.5833740234375,
+        "change_from_float": 575.0105590820312
+      },
+      "down": {
+        "distance_to_gemv": 392.0033264160156,
+        "distance_to_hmx": 8.959918975830078,
+        "change_from_float": 8.42912483215332
+      },
+      "both": {
+        "distance_to_gemv": 185.14151000976562,
+        "distance_to_hmx": 573.0775756835938,
+        "change_from_float": 575.5066528320312
+      }
+    }
+  }
+]

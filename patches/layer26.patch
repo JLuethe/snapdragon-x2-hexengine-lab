@@ -1,0 +1,61 @@
+diff --git i/dsp/hex2_hvx_pool.c w/dsp/hex2_hvx_pool.c
+index 22947a0..7854850 100644
+--- i/dsp/hex2_hvx_pool.c
++++ w/dsp/hex2_hvx_pool.c
+@@ -909,10 +909,29 @@ static void worker_pf_norm(hex2_hvx_pool_t *p, uint32_t tid) {
+         HVX_Vector *a = p->a_out ? (HVX_Vector *)(p->a_out + (size_t)(r0 >> 5) * nv * HEX2_HMX_TILE_BYTES) + ((r0 & 31U) >> 1) : NULL;
+         HVX_Vector *d0 = p->dst ? (HVX_Vector *)(p->dst + (size_t)r0 * K) : NULL;
+         HVX_Vector *d1 = p->dst ? (HVX_Vector *)(p->dst + (size_t)r1 * K) : NULL;
++        const int lab = p->lab_round_first && r0 == 0 && r0 < M && K == 1536 && a;
++        float scale = 0.0f;
++        const HVX_Vector sign = Q6_V_vsplat_R((int32_t)0x80000000U);
++        const HVX_Vector abs_mask = Q6_V_vsplat_R(0x7FFFFFFF);
+         for (uint32_t i = 0U; i < nv; ++i) {
+             HVX_Vector y0 = Q6_V_vzero(), y1 = Q6_V_vzero();
+             if (r0 < M) y0 = VMPY(VMPY(x0[i], inv0), vg[i]);
+             if (r1 < M) y1 = VMPY(VMPY(x1[i], inv1), vg[i]);
++            if (lab) {
++                if ((i & 7U) == 0) {
++                    float peak = 0.0f;
++                    for (uint32_t j = i; j < i + 8U; ++j) {
++                        const HVX_Vector v = VMPY(VMPY(x0[j], inv0), vg[j]);
++                        const float mx = hmax_f32_vec(Q6_V_vand_VV(v, abs_mask));
++                        if (mx > peak) peak = mx;
++                    }
++                    scale = peak / 127.0f;
++                }
++                const HVX_Vector f = Q6_Vsf_vmpy_VsfVsf(y0, splat_f32(scale > 0.0f ? 1.0f / scale : 0.0f));
++                const HVX_Vector offset = Q6_V_vor_VV(splat_f32(0.5f), Q6_V_vand_VV(f, sign));
++                const HVX_Vector q = Q6_Vw_equals_Vsf(Q6_Vsf_vadd_VsfVsf(f, offset));
++                y0 = Q6_Vsf_vmpy_VsfVsf(Q6_Vsf_equals_Vw(q), splat_f32(scale));
++            }
+             if (d0 && r0 < M) {
+                 d0[i] = y0;
+                 if (p->dst_clean) for (uint32_t l = 0U; l < 128U; l += 32U) __asm__ volatile("dccleana(%0)" :: "r"((uint8_t *)&d0[i] + l) : "memory");
+diff --git i/dsp/hex2_hvx_pool.h w/dsp/hex2_hvx_pool.h
+index 60d2aa7..ba1dea9 100644
+--- i/dsp/hex2_hvx_pool.h
++++ w/dsp/hex2_hvx_pool.h
+@@ -69,6 +69,7 @@ typedef struct {
+
+     /* Prefill */
+     uint8_t       *a_out;       /* FP16 activation tiles [M_pad/32][K/32][2048 B] */
++    uint32_t       lab_round_first;
+     uint32_t       dst_clean;   /* PF_NORM: dccleana every dst line (CPU reads it) */
+     uint8_t       *e_out;       /* PF_DEQ: FP16 weight tiles [ntiles][K/32][2048 B] */
+     const uint8_t *c_in;        /* PF_OUT: FP16 output tiles [M_pad/32][N/32][2048 B] */
+diff --git i/dsp/hex2_vm.c w/dsp/hex2_vm.c
+index c0287fc..e1583cb 100644
+--- i/dsp/hex2_vm.c
++++ w/dsp/hex2_vm.c
+@@ -1192,6 +1192,10 @@ static int step_exec_prefill(hex2_ctx_t *ctx, hex2_step_desc_t *step, uint64_t t
+             pool->a_out = final ? NULL : ctx->pf_a;
+             pool->dst = final ? X : exp ? (float *)(work + HEX2_WORK_EXP_OFF) : NULL;
+             pool->dst_clean = exp ? 1U : 0U;
++            /* Lab ablation for the first token entering Qwen2.5 block 26 gate and up. */
++            pool->lab_round_first = !final && !exp && s.pos0 == 0 && dim == 1536 &&
++                hdr->n_layers == 28 && ins->layer == 26 && pc + 1U < s.n_inst &&
++                s.prog[pc + 1U].op == HEX2_OP_MATMUL && ctx->pf_role[pc + 1U] == HEX2_PF_GATE;
+             pool_run(&s, HEX2_JOB_PF_NORM);
+             if (!final) { xn_a = ctx->pf_a; xn_k = dim; a_holds_out = 0U; }
+             dump_src = final ? (const void *)X : ctx->pf_a;

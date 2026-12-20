@@ -27,3 +27,5 @@ The table groups IDs that share an experiment. Times are guarded wall times wher
 | K04, K06 | Cohere 9c200f3 | boundaries.py | 2.81 and 2.61 for short sessions | [Boundary errors and repeated clips](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/tree/9c200f3/comparison) | Test overlapping speech windows |
 | L03–L05 | OpenCL 680bac2 | combined.py with results/timing.csv | – | [Five-backend ledger](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/680bac2/results/x2/combined.md) | Keep mismatched depths and protocols separate |
 | L06 | HexEngine lab | Review guard logs and run receipts | – | [Morning handoff](MORNING.md) | Follow the supervised recommendations |
+
+[Paired streaming](results/paired.md) and [layer-level precision](results/precision.md) extend the fixed-history work with independent greedy runs, 128-row windows, CPU replay and two ablations. [Upstream draft](patches/precision-review.md).

@@ -6,6 +6,8 @@
 
 ## Throughput and accuracy
 
+[The Qwen2.5 layer trace](results/precision.md) isolated a large cancellation in block 26. First-token GEMV improved CPU winner agreement from 301 to 303 of 320 with 3.14% lower prefill speed. Targeted DSP rounding reached 302 with a 0.66% cost. Keep both diagnostic builds separate.
+
 [Paired streaming](results/paired.md) started with 512 prompt tokens. HexEngine sketch reached 210.1 tokens/s on Llama and 158.2 on Qwen2.5. All 65 tokens agreed across CPU F16 and Q8 KV, HTP0 and both HexEngine heads on each structured prompt. CPU decode varied markedly with scheduling.
 
 Balanced power on the Zenbook A16 with Linux 7.3.8-25-omarchy-ssdtest. [Kobo's reference](https://github.com/abdelkareemkobo/hexengine/tree/9ce915e13ab374f32b5641eaa917db656f88ef1c) used different power settings and a different kernel. Input identity across machines is unconfirmed. Values below are tokens/s. The local column uses three warm prefill measurements and median generation over three fresh processes with a 64-token starting history.
@@ -33,7 +35,7 @@ The [tuned 12-thread CPU](results/timing.csv) averaged about 1,990 pp512 on Llam
 
 The highest recorded reading was **82.6°C** during the Qwen3 CPU reference, 2.77 seconds into the job. The prior reading was 79.1°C. The guard killed the group on the first sample above 80°C and the job was never retried. No Qwen3 DSP inference followed. The summary now includes the triggering sample. The initial build predated peak logging. Sampled monitoring cannot exclude between-sample spikes. Battery power read zero on external power and supply voltage was unavailable. Wall energy cannot be reported.
 
-The guard sampled 102 thermal zones at 0.2-second intervals. No new GPU lockup was observed. No reboot, kernel, firmware, global power profile or security changes were made. The Cascade transfer recovered from two network failures. Its 13 input shards passed digest checks. The retained source, BF16 reference and local V2b file leave about 29.3 GiB available, above the 20 GiB minimum. A second full candidate would breach the reserve. Model weights and machine logs stayed local.
+The guard sampled 102 thermal zones at 0.2-second intervals. No new GPU lockup was observed. No reboot, kernel, firmware, global power profile or security changes were made. The Cascade transfer recovered from two network failures. Its 13 input shards passed digest checks. The retained source, BF16 reference and local V2b file leave about 27.6 GiB available, above the 20 GiB minimum. A second full candidate would breach the reserve. Model weights and machine logs stayed local.
 
 The distro FastRPC loader failed to locate the OEM shell. The existing process-local runtime worked. [The cleanup candidate](patches/cleanup-review.md) removed five unmap errors. A listener teardown message persists. A CLI mock signal test timed out on one core, then passed on three. All 12 CLI tests passed with local token fixtures. The upstream prompt files were absent.
 

@@ -79,3 +79,4 @@ The [full decision table](https://github.com/JLuethe/nemotron-cascade-3-snapdrag
 [OpenCL and llama.cpp Hexagon handoffs](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/9789a4d/results/overnight/revisions.md) both passed the short CPU continuation check. See the [morning report](MORNING.md) and [run index](RUN-INDEX.md) for L06. Final local checks passed 6 guard tests, 12 Cascade tests, 38 GGUF tests and deterministic leaderboard regeneration.
 
 - [x] [Compare five configurations on two models](results/paired.md) with alternating process order and a separate affinity control.
+- [x] [Trace and replay Qwen2.5 block 26](results/precision.md) and measure the accuracy and speed of two isolated experiments.
