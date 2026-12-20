@@ -66,12 +66,12 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 
 ## G. Protect the V1 control during V2 conversion · Cascade 3
 
-- [ ] G01 Audit candidate source files for original precision and flag any conversion that would requantize existing low-bit weights.
-- [ ] G02 Produce a dry-run map assigning every tensor to a conversion rule. Fail on missing or overlapping assignments.
-- [ ] G03 Verify the expected 118 shared quantized tensors against the actual inventory and explain any difference.
+- [x] G01 Audit candidate source files for original precision and flag any conversion that would requantize existing low-bit weights.
+- [x] G02 Produce a dry-run map assigning every tensor to a conversion rule. Fail on missing or overlapping assignments.
+- [x] G03 Verify the expected 118 shared quantized tensors against the actual inventory and explain any difference.
 - [ ] G04 Test the V2b conversion on a small representative expert slice before allocating a full output.
 - [ ] G05 Hash unchanged tensor payloads independently of their file offsets so a repacked file can be verified.
-- [ ] G06 Simulate an interrupted conversion in scratch storage and verify that V1 and incomplete V2 outputs cannot be confused.
+- [x] G06 Simulate an interrupted conversion in scratch storage and verify that V1 and incomplete V2 outputs cannot be confused.
 
 ## H. Decide whether calibration is worth it · Cascade 3
 
@@ -84,21 +84,21 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 
 ## I. Explain handoff costs · Qwen4
 
-- [ ] I01 Recover the exact settings behind the historical 54.2/18.0 result and label it as selective projection placement.
+- [x] I01 Recover the exact settings behind the historical 54.2/18.0 result and label it as selective projection placement.
 - [ ] I02 Separate lookup-file startup, model loading, prompt processing and first-token latency in existing traces.
-- [ ] I03 Fit a break-even prompt length for CPU versus NPU handoff from matched fresh-document runs only.
-- [ ] I04 Replay mixed fresh and cached requests to estimate how often handoff helps an interactive session.
+- [x] I03 Fit a break-even prompt length for CPU versus NPU handoff from matched fresh-document runs only.
+- [x] I04 Replay mixed fresh and cached requests to estimate how often handoff helps an interactive session.
 - [ ] I05 Model draft acceptance by position and calculate verified tokens per draft invocation from existing logs.
-- [ ] I06 Generate a comparison matrix that varies placement independently of prompt length, generation length and quantization.
+- [x] I06 Generate a comparison matrix that varies placement independently of prompt length, generation length and quantization.
 
 ## J. Explain decode overhead · Inkling
 
-- [ ] J01 Compute per-token active expert bytes from routing traces instead of using the full model size.
+- [x] J01 Compute per-token active expert bytes from routing traces instead of using the full model size.
 - [ ] J02 Measure consecutive-token expert overlap against a shuffled routing control.
 - [ ] J03 Simulate bounded expert caches and report the maximum avoidable reads at each capacity.
 - [ ] J04 Quantify vocabulary shortlist misses separately for punctuation, numbers, code and ordinary prose.
 - [ ] J05 Compare fixed and confidence-dependent shortlist sizes on the same saved logits.
-- [ ] J06 Estimate how much time candidate selection can consume before it cancels the projected memory savings.
+- [x] J06 Estimate how much time candidate selection can consume before it cancels the projected memory savings.
 
 ## K. Test transcript reliability · Cohere Transcribe Nano
 
@@ -113,9 +113,9 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 
 - [x] L01 Test split GGUF discovery with missing, reordered and duplicated shards using tiny fixtures.
 - [x] L02 Cross-check predicted tensor sizes against real payload offsets and account for alignment padding.
-- [ ] L03 Reject comparisons that mix request latency with benchmark throughput or cold samples with warm samples.
-- [ ] L04 Add a regression fixture where the fastest run fails accuracy and verify that it cannot win the leaderboard.
-- [ ] L05 Rebuild a report from saved inputs twice and compare output after normalizing generation timestamps.
+- [x] L03 Reject comparisons that mix request latency with benchmark throughput or cold samples with warm samples.
+- [x] L04 Add a regression fixture where the fastest run fails accuracy and verify that it cannot win the leaderboard.
+- [x] L05 Rebuild a report from saved inputs twice and compare output after normalizing generation timestamps.
 - [ ] L06 Produce a morning handoff listing completed artifacts, failed checks, blocked inputs, remaining storage and the first supervised command.
 
 ## Morning handoff

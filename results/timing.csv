@@ -1,0 +1,9 @@
+model,sha256,backend,revision,metric,depth,protocol,phase,accuracy,samples
+Llama 3.2 1B Q4_0,fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8,HexEngine,9ce915e+cleanup,pp512,0,local token IDs,warm,62/64 diagnostic,5153.5 5141.6 5171.3
+Llama 3.2 1B Q4_0,fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8,HexEngine,9ce915e+cleanup,tg64,64,local token IDs,new process,62/64 diagnostic,257.3 260.7 261.2
+Llama 3.2 1B Q4_0,fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8,CPU stock,5ceda6d,pp512,0,llama-bench 12 threads,warm,unscored,923.953 922.89 925.32
+Llama 3.2 1B Q4_0,fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8,CPU stock,5ceda6d,tg64,0,llama-bench 12 threads,warm,unscored,174.118 174.364 175
+Llama 3.2 1B Q4_0,fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8,CPU tuned,5ceda6d,pp512,0,llama-bench 12 threads,warm,unscored,1988.72 1997.79 1995.93 1976.17 1990.38 1989.09
+Llama 3.2 1B Q4_0,fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8,CPU tuned,5ceda6d,tg64,0,llama-bench 12 threads,warm,unscored,174.215 174.043 163.89 175.083 174.884 175.079
+Qwen2.5 1.5B Q4_K_M,6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e,HexEngine,9ce915e+cleanup,pp512,0,local token IDs,warm,62/64 diagnostic,3309.2 3317.9 3302.6
+Qwen2.5 1.5B Q4_K_M,6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e,HexEngine,9ce915e+cleanup,tg64,64,local token IDs,new process,62/64 diagnostic,183.5 182.0 182.4
