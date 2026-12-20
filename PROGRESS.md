@@ -77,3 +77,5 @@ F03–F06 use [analytic bounds](results/bounds.json) from scripts/model.py. The 
 The [full decision table](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/5ded379/research/v2/DECISION.md) closes H06. V2b improved WikiText-2 divergence and had similar code divergence, with no speed gain on this CPU control. The [new Qwen4 startup probe](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/5197473/accelerators/HANDOFF-ANALYSIS.md) measured each phase but cannot reconstruct the original lookup-only interval for I02.
 
 [OpenCL and llama.cpp Hexagon handoffs](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/9789a4d/results/overnight/revisions.md) both passed the short CPU continuation check. See the [morning report](MORNING.md) and [run index](RUN-INDEX.md) for L06. Final local checks passed 6 guard tests, 12 Cascade tests, 38 GGUF tests and deterministic leaderboard regeneration.
+
+- [x] [Compare five configurations on two models](results/paired.md) with alternating process order and a separate affinity control.

@@ -6,6 +6,8 @@
 
 ## Throughput and accuracy
 
+[Paired streaming](results/paired.md) started with 512 prompt tokens. HexEngine sketch reached 210.1 tokens/s on Llama and 158.2 on Qwen2.5. All 65 tokens agreed across CPU F16 and Q8 KV, HTP0 and both HexEngine heads on each structured prompt. CPU decode varied markedly with scheduling.
+
 Balanced power on the Zenbook A16 with Linux 7.3.8-25-omarchy-ssdtest. [Kobo's reference](https://github.com/abdelkareemkobo/hexengine/tree/9ce915e13ab374f32b5641eaa917db656f88ef1c) used different power settings and a different kernel. Input identity across machines is unconfirmed. Values below are tokens/s. The local column uses three warm prefill measurements and median generation over three fresh processes with a 64-token starting history.
 
 | HexEngine v0.2 | Published pp512 / tg64 | Local pp512 / tg64 | CPU winners retained on 64 fixed positions |
