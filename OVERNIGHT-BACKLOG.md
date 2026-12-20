@@ -69,13 +69,13 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 - [x] G01 Audit candidate source files for original precision and flag any conversion that would requantize existing low-bit weights.
 - [x] G02 Produce a dry-run map assigning every tensor to a conversion rule. Fail on missing or overlapping assignments.
 - [x] G03 Verify the expected 118 shared quantized tensors against the actual inventory and explain any difference.
-- [ ] G04 Test the V2b conversion on a small representative expert slice before allocating a full output.
+- [x] G04 Test the V2b conversion on a small representative expert slice before allocating a full output.
 - [ ] G05 Hash unchanged tensor payloads independently of their file offsets so a repacked file can be verified.
 - [x] G06 Simulate an interrupted conversion in scratch storage and verify that V1 and incomplete V2 outputs cannot be confused.
 
 ## H. Decide whether calibration is worth it · Cascade 3
 
-- [ ] H01 Define separate calibration and evaluation splits and check for duplicate passages across both.
+- [x] H01 Define separate calibration and evaluation splits and check for duplicate passages across both.
 - [ ] H02 Count routed expert activations by layer from CPU traces and list experts with no calibration coverage.
 - [ ] H03 Compare reconstruction error on frequently and rarely selected experts using matched source slices.
 - [ ] H04 Compare IQ4_NL and Q5_0 down projections on the same saved activations before producing V2c.
@@ -94,19 +94,19 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 ## J. Explain decode overhead · Inkling
 
 - [x] J01 Compute per-token active expert bytes from routing traces instead of using the full model size.
-- [ ] J02 Measure consecutive-token expert overlap against a shuffled routing control.
-- [ ] J03 Simulate bounded expert caches and report the maximum avoidable reads at each capacity.
-- [ ] J04 Quantify vocabulary shortlist misses separately for punctuation, numbers, code and ordinary prose.
-- [ ] J05 Compare fixed and confidence-dependent shortlist sizes on the same saved logits.
+- [x] J02 Measure consecutive-token expert overlap against a shuffled routing control.
+- [x] J03 Simulate bounded expert caches and report the maximum avoidable reads at each capacity.
+- [x] J04 Quantify vocabulary shortlist misses separately for punctuation, numbers, code and ordinary prose.
+- [x] J05 Compare fixed and confidence-dependent shortlist sizes on the same saved logits.
 - [x] J06 Estimate how much time candidate selection can consume before it cancels the projected memory savings.
 
 ## K. Test transcript reliability · Cohere Transcribe Nano
 
-- [ ] K01 Generate deterministic silence, impulse and sine-wave fixtures with known sample counts.
-- [ ] K02 Verify stereo downmix and 16 kHz resampling against a reference and record maximum sample error.
-- [ ] K03 Compare log-Mel frames at clip boundaries and detect one-frame padding shifts.
+- [x] K01 Generate deterministic silence, impulse and sine-wave fixtures with known sample counts.
+- [x] K02 Verify stereo downmix and 16 kHz resampling against a reference and record maximum sample error.
+- [x] K03 Compare log-Mel frames at clip boundaries and detect one-frame padding shifts.
 - [ ] K04 Split public recordings across word boundaries and count missing or repeated words after stitching.
-- [ ] K05 Report original and normalized word error rates with explicit rules for numbers, punctuation and casing.
+- [x] K05 Report original and normalized word error rates with explicit rules for numbers, punctuation and casing.
 - [ ] K06 Separate model startup from steady-state transcription time for short clips and long recordings.
 
 ## L. Keep results comparable · GGUF Precision Lab and reporting

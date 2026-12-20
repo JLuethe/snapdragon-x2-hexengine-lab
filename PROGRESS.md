@@ -8,13 +8,13 @@ The [extended checklist](OVERNIGHT-BACKLOG.md) tracks individual checks. A check
 - [ ] Benchmark SME and Oryon controls
 - [ ] Generate and evaluate Cascade V2b from verified source tensors
 - [ ] Model Qwen4 handoff and asynchronous execution
-- [ ] Build and evaluate Vulkan 35275 against its base
-- [ ] Check merged OpenCL code and remaining portability patches
+- [x] Build and evaluate Vulkan 35275 against its base
+- [x] Check merged OpenCL code and remaining portability patches
 - [ ] Investigate OpenCL accuracy and performance
 - [ ] Evaluate archived Cohere implementation
-- [ ] Evaluate Inkling routing and vocabulary optimizations
-- [ ] Validate GGUF precision and sizing estimates
-- [ ] Build comparable leaderboard and regression checks
+- [x] Evaluate Inkling routing and vocabulary optimizations
+- [x] Validate GGUF precision and sizing estimates
+- [x] Build comparable leaderboard and regression checks
 - [ ] Review upstream contributions
 - [ ] Close extended checks and record remaining blockers
 
@@ -51,3 +51,13 @@ F03–F06 use [analytic bounds](results/bounds.json) from scripts/model.py. The 
 - [Qwen4](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/58b2dc5/accelerators/HANDOFF-ANALYSIS.md) covers I01, I03, I04 and I06. Startup and per-position draft counts remain missing.
 - [Inkling](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/3b23e17/benchmarks/ceiling/README.md) covers J01 and J06 using aggregate operation counts. The saved traces do not identify individual experts.
 - [The timing export](results/timing.csv) feeds combined.py in the OpenCL lab. Its checks L03–L05 reject mixing request latency and throughput, separate cold and warm observations, exclude failed accuracy checks from winning and verify deterministic rendering.
+
+## Vulkan and OpenCL checks
+
+[Linux A/B and raw samples](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/6ab9841/results/overnight/revisions.md) show +0.57% mean pp512 for PR 35275 with overlapping ranges. Both revisions passed 11 supported small operations. On OpenCL, current stock still rejected Rusticl. The patched build passed the 14 selected matrix cases. These are separate tests with different backends.
+
+[Cascade slice results](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/tree/3c0c635/research/v2) cover G04 and H01. The small synthetic calibration text had no 12-word matches against the two evaluation inputs. [Cohere frontend and transcript evidence](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/tree/b06013d/comparison) covers K01, K03 and K05. The zero disagreement rates are against the historical CPU outputs. Human word error remains unknown.
+
+[Inkling trace replay](https://github.com/JLuethe/a16-inkling-2-mini-base/tree/17aec8a/benchmarks/ceiling) closes J02–J05 for four fixed inputs. The largest simulated cache (512 MiB) had hits. All three smaller caches had none. Adaptive vocabulary selection missed 38/189 full-head winners. No production change was made.
+
+[Cohere resampling](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/blob/b3fa585/comparison/resample.json) covers K02 with four sample rates. All output lengths matched and the worst sample discrepancy was below 2e-8.
