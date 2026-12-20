@@ -1,0 +1,94 @@
+"""Run one foreground lab command under sampled X2 limits. No automatic retry."""
+import argparse
+import fcntl
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+GIB = 1024**3
+RESERVE = 20 * GIB
+LIMIT = 80
+
+
+def sensors():
+    zones = list(Path("/sys/class/thermal").glob("thermal_zone*/type"))
+    names = [z.read_text().strip() for z in zones]
+    for group in ("cpu-", "gpu-", "nsphmx-", "nsphvx-"):
+        if not any(name.startswith(group) for name in names):
+            raise RuntimeError(f"missing {group} telemetry")
+    return [z.parent / "temp" for z in zones]
+
+
+def check(paths, output, extra=0):
+    values = [int(path.read_text()) for path in paths]
+    if not values or min(values) <= 0:
+        raise RuntimeError("invalid temperature")
+    peak = max(values) / 1000
+    if peak >= LIMIT:
+        raise RuntimeError(f"thermal stop at {peak:.1f} C")
+    free = shutil.disk_usage(output).free
+    if free <= RESERVE + extra:
+        raise RuntimeError("insufficient space for 20 GiB reserve")
+    if not any(Path(f"/sys/class/power_supply/qcom-battmgr-{kind}/online").read_text().strip() == "1"
+               for kind in ("usb", "ac")):
+        raise RuntimeError("external power unavailable")
+    return peak, free
+
+
+def run(args):
+    with open(Path.home() / ".x2-lab.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return guarded(args)
+
+
+def guarded(args):
+    paths = sensors()
+    peak, free = check(paths, args.output, args.growth_gib * GIB)
+    print(f"Preflight {len(paths)} sensors, {peak:.1f} C, {free/GIB:.1f} GiB free", file=sys.stderr)
+    if peak >= 58:
+        raise RuntimeError("wait for cooling below 58 C before starting")
+    start = time.monotonic()
+    deadline = start + args.seconds
+    proc = subprocess.Popen(args.command, start_new_session=True)
+    try:
+        while True:
+            tick = time.monotonic()
+            current, _ = check(paths, args.output)
+            peak = max(peak, current)
+            if time.monotonic() >= deadline:
+                raise RuntimeError("timeout")
+            if proc.poll() is not None:
+                return proc.returncode
+            time.sleep(max(0, tick + 0.2 - time.monotonic()))
+    finally:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait(timeout=2)
+        print(f"Sampled peak {peak:.1f} C, elapsed {time.monotonic()-start:.2f} s", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path.cwd(), help="existing output filesystem path")
+    parser.add_argument("--growth-gib", type=int, required=True, help="peak extra disk use including temporary files")
+    parser.add_argument("--seconds", type=int, required=True)
+    parser.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    if args.command[:1] == ["--"]:
+        args.command = args.command[1:]
+    if args.seconds <= 0 or args.growth_gib < 0 or not args.command:
+        parser.error("provide positive timeout, nonnegative growth and a foreground command")
+    def stop(signum, frame):
+        raise SystemExit(128 + signum)
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, stop)
+    try:
+        sys.exit(run(args))
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        sys.exit(f"Stopped. {error}")

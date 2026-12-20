@@ -1,0 +1,20 @@
+--- a/host/hex2_main.c
++++ b/host/hex2_main.c
+@@ -935,6 +935,17 @@
+         if (cs < worst_cos) worst_cos = cs;
+         lm_prepare(lm, x);
+         const int ta = lm_argmax(lm, 0, NULL);
++        if (getenv("HEX2_LAB_CAPTURE")) {
++            FILE *fp = fopen(getenv("HEX2_LAB_CAPTURE"), r ? "ab" : "wb");
++            if (!fp) return 1;
++            float *row = malloc(sizeof(float) * lm->V);
++            if (!row) { fclose(fp); return 1; }
++            for (uint32_t v = 0; v < lm->V; ++v) row[v] = lm_logit(lm, v);
++            size_t count = fwrite(row, sizeof(float), lm->V, fp);
++            free(row);
++            if (fclose(fp) || count != lm->V) return 1;
++        }
++
+         lm_prepare(lm, y);
+         if (lm_argmax(lm, 0, NULL) == ta) agree++;
+     }

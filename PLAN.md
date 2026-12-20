@@ -22,3 +22,7 @@ Compare sketch and full INT8 output heads, then test KV precision separately. Me
 Profile CPU and DSP time, synchronization and memory transfers. Change one parameter at a time and rerun the paired timing and quality checks. Preserve a failing case when a regression appears.
 
 For each upstream candidate, prepare a minimal reproducer, exact revision, expected and observed output, isolated patch and before/after measurements. Check existing upstream issues before proposing a change.
+
+## 4. Extended unattended backlog
+
+Use the [additional work queue](OVERNIGHT-BACKLOG.md) alongside the original overnight plan. Start with the interrupted CPU sweeps and runner checks. If HexEngine is blocked, prioritize Cascade V2. Keep model-specific code and results in the owning projects.

@@ -1,0 +1,19 @@
+--- a/host/hex2_main.c
++++ b/host/hex2_main.c
+@@ -1011,7 +1011,6 @@
+     e->dsp.cs = NULL;
+     if (serve_stop(&e->dsp) != 0) return;
+     if (e->inited) hex2_release_session(e->dsp.h);
+-    if (e->opened) hex2_close(e->dsp.h);
+     for (uint32_t a = 0; a < e->im.n; ++a) {
+         if (a < e->weights_mapped) (void)fastrpc_munmap(CDSP_DOMAIN_ID, rpcmem_to_fd(e->im.base[a]), e->im.base[a], (size_t)e->im.bytes[a]);
+         rpcmem_free(e->im.base[a]);
+@@ -1026,6 +1025,8 @@
+         if (e->work_mapped) (void)fastrpc_munmap(CDSP_DOMAIN_ID, rpcmem_to_fd(e->work), e->work, (size_t)e->work_bytes);
+         rpcmem_free(e->work);
+     }
++    /* Closing the last handle can tear down the FastRPC domain. */
++    if (e->opened) hex2_close(e->dsp.h);
+     free(e->share.mem);
+     free(e->share.layers);
+     rpcmem_deinit();

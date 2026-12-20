@@ -4,7 +4,7 @@ Can we reproduce [Kobo's HexEngine](https://github.com/abdelkareemkobo/hexengine
 
 This independent lab studies how the Hexagon v81 NPU and Oryon CPU work together on Snapdragon X2 Elite Extreme under native Linux. We aim to reproduce published measurements, isolate numerical differences, optimize bottlenecks and contribute verified fixes upstream.
 
-**Status — baseline pending.** No independent performance or accuracy results have been recorded yet.
+**[First local measurements](results/llama1b.md)** — Llama 3.2 1B reached 5,155.5 prompt tokens/s. The full INT8 projection agreed with the CPU winner at 62 of 64 positions. [Progress](PROGRESS.md)
 
 ## First experiment
 
@@ -27,3 +27,14 @@ Keep models, SDKs, private prompts and raw machine logs under the ignored `local
 The [OpenCL lab](https://github.com/JLuethe/snapdragon-x2-opencl-lab) owns Adreno GPU experiments and cross-backend comparisons. The [GGUF precision lab](https://github.com/JLuethe/gguf-precision-lab) studies quantization. Model-specific launchers and deployment decisions stay in their own repositories.
 
 This lab's original work is [MIT licensed](LICENSE). HexEngine, model weights and vendor tools retain their respective licenses.
+
+## Local build on the A16
+
+Use a separate clone of the pinned HexEngine revision under `local/upstream`. Set HEXAGON_SDK_ROOT to the SDK directory, QEMU_LD_PREFIX to the corresponding x86-64 sysroot on ARM, and FASTRPC_DIR to the prefix containing include/fastrpc and lib/libcdsprpc.so. Set HEXSDK_INC to the SDK incs/stddef directory. The local build uses Make, CMake and Clang.
+
+```sh
+python3 scripts/guard.py --seconds 300 --growth-gib 2 -- bash scripts/build.sh local/upstream
+python3 scripts/guard.py --seconds 30 --growth-gib 1 -- local/upstream/host/test_sampler
+```
+
+The A16 guard checks power, temperature and free space. It supervises a single foreground process group. Detached workers and a hung kernel can escape these controls. For optional Qwen downloads, scripts/models.sh pins two public Qwen revisions and checks the GGUF digests. Reserve 7 GiB beyond the disk floor for this step. Compiled images require additional space.
