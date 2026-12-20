@@ -80,3 +80,7 @@ The [full decision table](https://github.com/JLuethe/nemotron-cascade-3-snapdrag
 
 - [x] [Compare five configurations on two models](results/paired.md) with alternating process order and a separate affinity control.
 - [x] [Trace and replay Qwen2.5 block 26](results/precision.md) and measure the accuracy and speed of two isolated experiments.
+- [x] [Extend the streaming ledger](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/348125d/results/x2/combined.md) with ten configuration rows and three rejection tests.
+- [x] Recheck all six tracked llama.cpp PRs at 21:20 UTC. No status change.
+- [x] [Measure routing across 128 Cascade calibration records](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/5dbfa7a/research/v2/ROUTING.md) with paired token verification.
+- [x] [Time a single HTP projection in flight](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/e535130/accelerators/ASYNC-TAIL.md) and test real Qwen4 next-token logits and downstream expert sets.

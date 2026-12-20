@@ -25,7 +25,11 @@ The table groups IDs that share an experiment. Times are guarded wall times wher
 | J01–J06 | Inkling 17aec8a | capture.cpp, selection.py and traffic.py | 41.44 for four traces | [Cache and shortlist results](https://github.com/JLuethe/a16-inkling-2-mini-base/tree/17aec8a/benchmarks/ceiling) | Keep full projection for exact results |
 | K01–K03, K05 | Cohere b3fa585 | fixtures.py, resample.py and transcripts.py | 1.81 for resampling | [Audio frontend and agreement](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/tree/b3fa585/comparison) | Obtain human transcripts for WER |
 | K04, K06 | Cohere 9c200f3 | boundaries.py | 2.81 and 2.61 for short sessions | [Boundary errors and repeated clips](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/tree/9c200f3/comparison) | Test overlapping speech windows |
-| L03–L05 | OpenCL 680bac2 | combined.py with results/timing.csv | – | [Five-backend ledger](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/680bac2/results/x2/combined.md) | Keep mismatched depths and protocols separate |
+| L03–L05 | OpenCL 348125d | combined.py with results/timing.csv | – | [Five-backend ledger](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/348125d/results/x2/combined.md) | Keep mismatched depths and protocols separate |
 | L06 | HexEngine lab | Review guard logs and run receipts | – | [Morning handoff](MORNING.md) | Follow the supervised recommendations |
 
 [Paired streaming](results/paired.md) and [layer-level precision](results/precision.md) extend the fixed-history work with independent greedy runs, 128-row windows, CPU replay and two ablations. [Upstream draft](patches/precision-review.md).
+
+[Complete calibration split](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/5dbfa7a/research/v2/ROUTING.md) extends H02–H04 with four rejection and set-overlap tests and 32 paired windows. Use research/v2/routes.sh with the original V1 and verified V2b models.
+
+[Qwen4 e535130](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/e535130/accelerators/ASYNC-TAIL.md) adds 40 synthetic projection processes across two sweeps, three captured-input controls and CPU substitutions. The first routing callback assumed 16 rows at the last layer and stopped. Correcting it to the single requested output position recovered 625 sets. Peak across the real-input checks was 49.2°C.
