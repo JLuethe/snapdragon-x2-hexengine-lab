@@ -1,0 +1,26 @@
+{
+  "rows": 64,
+  "cpu_winner_in_test_top_k": {
+    "1": 62,
+    "5": 64,
+    "10": 64
+  },
+  "max_absolute_error": 6.64595890045166,
+  "minimum_cosine": 0.8575014572405771,
+  "mean_kl_nats": 0.02687539146272154,
+  "flips": [
+    {
+      "position": 0,
+      "cpu_margin": 0.15814971923828125,
+      "cpu": 264,
+      "test": 279
+    },
+    {
+      "position": 37,
+      "cpu_margin": 0.00952911376953125,
+      "cpu": 19,
+      "test": 16
+    }
+  ],
+  "cpu_margins_below_0_1": 1
+}

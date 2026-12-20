@@ -23,13 +23,19 @@ def sensors():
     return [z.parent / "temp" for z in zones]
 
 
+class ThermalStop(RuntimeError):
+    def __init__(self, peak):
+        self.peak = peak
+        super().__init__(f"thermal stop at {peak:.1f} C")
+
+
 def check(paths, output, extra=0):
     values = [int(path.read_text()) for path in paths]
     if not values or min(values) <= 0:
         raise RuntimeError("invalid temperature")
     peak = max(values) / 1000
     if peak >= LIMIT:
-        raise RuntimeError(f"thermal stop at {peak:.1f} C")
+        raise ThermalStop(peak)
     free = shutil.disk_usage(output).free
     if free <= RESERVE + extra:
         raise RuntimeError("insufficient space for 20 GiB reserve")
@@ -40,7 +46,12 @@ def check(paths, output, extra=0):
 
 
 def run(args):
-    with open(Path.home() / ".x2-lab.lock", "a") as lock:
+    name = ".x2-metadata.lock" if args.metadata_only else ".x2-lab.lock"
+    if args.metadata_only:
+        if args.seconds > 30 or args.growth_gib:
+            raise ValueError("metadata checks require at most 30 seconds and no large output")
+        args.command = ["taskset", "-c", "3", "nice", "-n", "15", *args.command]
+    with open(Path.home() / name, "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         return guarded(args)
 
@@ -57,7 +68,11 @@ def guarded(args):
     try:
         while True:
             tick = time.monotonic()
-            current, _ = check(paths, args.output)
+            try:
+                current, _ = check(paths, args.output)
+            except ThermalStop as error:
+                peak = max(peak, error.peak)
+                raise
             peak = max(peak, current)
             if time.monotonic() >= deadline:
                 raise RuntimeError("timeout")
@@ -75,6 +90,8 @@ def guarded(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--metadata-only", action="store_true",
+                        help="short, low-priority inspection on one core, never for benchmarks")
     parser.add_argument("--output", type=Path, default=Path.cwd(), help="existing output filesystem path")
     parser.add_argument("--growth-gib", type=int, required=True, help="peak extra disk use including temporary files")
     parser.add_argument("--seconds", type=int, required=True)

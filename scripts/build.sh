@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export CC="$(realpath "$(dirname "$0")/host-cc.sh")"
 cd "${1:?pass a clean HexEngine checkout}"
 test "$(git rev-parse HEAD)" = 9ce915e13ab374f32b5641eaa917db656f88ef1c
 : "${FASTRPC_DIR:?set FastRPC install prefix}"

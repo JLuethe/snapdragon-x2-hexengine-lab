@@ -38,3 +38,9 @@ python3 scripts/guard.py --seconds 30 --growth-gib 1 -- local/upstream/host/test
 ```
 
 The A16 guard checks power, temperature and free space. It supervises a single foreground process group. Detached workers and a hung kernel can escape these controls. For optional Qwen downloads, scripts/models.sh pins two public Qwen revisions and checks the GGUF digests. Reserve 7 GiB beyond the disk floor for this step. Compiled images require additional space.
+
+[Qwen results](results/qwen.md) · [Build reproducibility](results/build.md) · [Numerical controls](results/numerics.json)
+
+For the diagnostic run, create a second checkout at the pinned commit in local/fixed. Apply both files in patches/ to that checkout, build it as above and compile scripts/reference.cpp against the matching llama.cpp CPU-only headers and libraries. Set RPC to the tested FastRPC library directory and ADSP_LIBRARY_PATH to the DSP output. Use a local Python environment at local/py with NumPy, tokenizers and Jinja2. Run `bash scripts/measure.sh MODEL local/new-run CPU_REFERENCE_BINARY`. It stops if a stage fails and requires a fresh run directory. Only the first small smoke and 64-position accuracy tests are included. Review them before timing larger inputs.
+
+The guard's metadata-only mode is reserved for short read-only checks and small reports while a build runs. It pins a separate low-priority process to one core for at most 30 seconds. Benchmarks and builds must use the default exclusive mode.

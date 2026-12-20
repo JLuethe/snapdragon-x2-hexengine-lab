@@ -1,0 +1,65 @@
+{
+  "Llama-3.2-1B-Instruct-Q4_0.gguf": {
+    "architecture": "llama",
+    "file_bytes": 773025920,
+    "tensor_count": 147,
+    "metadata_and_alignment_bytes": 7831552,
+    "inter_tensor_gap_bytes": 0,
+    "trailing_bytes": 0,
+    "tensor_bytes": {
+      "other": 8320,
+      "embedding_or_head": 215470080,
+      "attention": 94502912,
+      "ffn": 455213056
+    },
+    "screening_flags": [],
+    "q8_kv_payload_bytes": {
+      "512": 8912896,
+      "2048": 35651584,
+      "4096": 71303168,
+      "8192": 142606336
+    }
+  },
+  "Qwen3-8B-Q4_K_M.gguf": {
+    "architecture": "qwen3",
+    "file_bytes": 5027783488,
+    "tensor_count": 399,
+    "metadata_and_alignment_bytes": 5956416,
+    "inter_tensor_gap_bytes": 0,
+    "trailing_bytes": 0,
+    "tensor_bytes": {
+      "embedding_or_head": 860565504,
+      "other": 16384,
+      "attention": 869437440,
+      "ffn": 3291807744
+    },
+    "screening_flags": [],
+    "q8_kv_payload_bytes": {
+      "512": 40108032,
+      "2048": 160432128,
+      "4096": 320864256,
+      "8192": 641728512
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+    "architecture": "qwen2",
+    "file_bytes": 1117320736,
+    "tensor_count": 339,
+    "metadata_and_alignment_bytes": 5950496,
+    "inter_tensor_gap_bytes": 0,
+    "trailing_bytes": 0,
+    "tensor_bytes": {
+      "embedding_or_head": 322712064,
+      "attention": 88524800,
+      "ffn": 700127232,
+      "other": 6144
+    },
+    "screening_flags": [],
+    "q8_kv_payload_bytes": {
+      "512": 7798784,
+      "2048": 31195136,
+      "4096": 62390272,
+      "8192": 124780544
+    }
+  }
+}

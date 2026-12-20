@@ -1,0 +1,264 @@
+{
+  "Llama-3.2-1B-Instruct-Q4_0.gguf": {
+    "  leading": {
+      "raw": [
+        220,
+        6522
+      ],
+      "with_bos": [
+        128000,
+        220,
+        6522
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 36,
+      "chat_has_bos": true
+    },
+    "\tcolumn": {
+      "raw": [
+        52761
+      ],
+      "with_bos": [
+        128000,
+        52761
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 36,
+      "chat_has_bos": true
+    },
+    "line\n\n\n": {
+      "raw": [
+        1074,
+        1432
+      ],
+      "with_bos": [
+        128000,
+        1074,
+        1432
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 36,
+      "chat_has_bos": true
+    },
+    "🌲": {
+      "raw": [
+        9468,
+        234,
+        110
+      ],
+      "with_bos": [
+        128000,
+        9468,
+        234,
+        110
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 38,
+      "chat_has_bos": true
+    },
+    "é": {
+      "raw": [
+        68,
+        54939
+      ],
+      "with_bos": [
+        128000,
+        68,
+        54939
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 37,
+      "chat_has_bos": true
+    },
+    "é": {
+      "raw": [
+        978
+      ],
+      "with_bos": [
+        128000,
+        978
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 36,
+      "chat_has_bos": true
+    }
+  },
+  "Qwen3-8B-Q4_K_M.gguf": {
+    "  leading": {
+      "raw": [
+        220,
+        6388
+      ],
+      "with_bos": [
+        151643,
+        220,
+        6388
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 10,
+      "chat_has_bos": false
+    },
+    "\tcolumn": {
+      "raw": [
+        51661
+      ],
+      "with_bos": [
+        151643,
+        51661
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 9,
+      "chat_has_bos": false
+    },
+    "line\n\n\n": {
+      "raw": [
+        1056,
+        1406
+      ],
+      "with_bos": [
+        151643,
+        1056,
+        1406
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 10,
+      "chat_has_bos": false
+    },
+    "🌲": {
+      "raw": [
+        146181
+      ],
+      "with_bos": [
+        151643,
+        146181
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 9,
+      "chat_has_bos": false
+    },
+    "é": {
+      "raw": [
+        68,
+        53839
+      ],
+      "with_bos": [
+        151643,
+        68,
+        53839
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 10,
+      "chat_has_bos": false
+    },
+    "é": {
+      "raw": [
+        963
+      ],
+      "with_bos": [
+        151643,
+        963
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 9,
+      "chat_has_bos": false
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+    "  leading": {
+      "raw": [
+        220,
+        6388
+      ],
+      "with_bos": [
+        151643,
+        220,
+        6388
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 31,
+      "chat_has_bos": false
+    },
+    "\tcolumn": {
+      "raw": [
+        51661
+      ],
+      "with_bos": [
+        151643,
+        51661
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 30,
+      "chat_has_bos": false
+    },
+    "line\n\n\n": {
+      "raw": [
+        1056,
+        1406
+      ],
+      "with_bos": [
+        151643,
+        1056,
+        1406
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 31,
+      "chat_has_bos": false
+    },
+    "🌲": {
+      "raw": [
+        146181
+      ],
+      "with_bos": [
+        151643,
+        146181
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 30,
+      "chat_has_bos": false
+    },
+    "é": {
+      "raw": [
+        68,
+        53839
+      ],
+      "with_bos": [
+        151643,
+        68,
+        53839
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 31,
+      "chat_has_bos": false
+    },
+    "é": {
+      "raw": [
+        963
+      ],
+      "with_bos": [
+        151643,
+        963
+      ],
+      "first_different_byte": 0,
+      "first_different_id": 0,
+      "chat_tokens": 30,
+      "chat_has_bos": false
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "max_context_by_extra_reserve_mib": {
+    "llama": {
+      "0": 49152,
+      "64": 49152,
+      "128": 49152,
+      "256": 49152
+    },
+    "qwen2": {
+      "0": 49152,
+      "64": 49152,
+      "128": 49152,
+      "256": 49152
+    },
+    "qwen3_inferred": {
+      "0": 5824,
+      "64": 4960,
+      "128": 4096,
+      "256": 2400
+    }
+  },
+  "split_524_mib": [
+    {
+      "cpu_gbs": 30,
+      "dsp_gbs": 110,
+      "ddr_gbs": 146,
+      "equal_finish_fraction": 0.21428571428571427,
+      "ideal_ms": 3.9246701714285717,
+      "at_20_percent_ms": 3.996027810909091
+    },
+    {
+      "cpu_gbs": 30,
+      "dsp_gbs": 110,
+      "ddr_gbs": 190,
+      "equal_finish_fraction": 0.21428571428571427,
+      "ideal_ms": 3.9246701714285717,
+      "at_20_percent_ms": 3.996027810909091
+    },
+    {
+      "cpu_gbs": 30,
+      "dsp_gbs": 160,
+      "ddr_gbs": 146,
+      "equal_finish_fraction": 0.15789473684210525,
+      "ideal_ms": 3.7633823561643838,
+      "at_20_percent_ms": 3.7633823561643838
+    },
+    {
+      "cpu_gbs": 30,
+      "dsp_gbs": 160,
+      "ddr_gbs": 190,
+      "equal_finish_fraction": 0.15789473684210525,
+      "ideal_ms": 2.8918622315789477,
+      "at_20_percent_ms": 3.663025493333334
+    },
+    {
+      "cpu_gbs": 60,
+      "dsp_gbs": 110,
+      "ddr_gbs": 146,
+      "equal_finish_fraction": 0.35294117647058826,
+      "ideal_ms": 3.7633823561643838,
+      "at_20_percent_ms": 3.996027810909091
+    },
+    {
+      "cpu_gbs": 60,
+      "dsp_gbs": 110,
+      "ddr_gbs": 190,
+      "equal_finish_fraction": 0.35294117647058826,
+      "ideal_ms": 3.2320813176470597,
+      "at_20_percent_ms": 3.996027810909091
+    },
+    {
+      "cpu_gbs": 60,
+      "dsp_gbs": 160,
+      "ddr_gbs": 146,
+      "equal_finish_fraction": 0.2727272727272727,
+      "ideal_ms": 3.7633823561643838,
+      "at_20_percent_ms": 3.7633823561643838
+    },
+    {
+      "cpu_gbs": 60,
+      "dsp_gbs": 160,
+      "ddr_gbs": 190,
+      "equal_finish_fraction": 0.2727272727272727,
+      "ideal_ms": 2.8918622315789477,
+      "at_20_percent_ms": 2.8918622315789477
+    }
+  ],
+  "tails": [
+    {
+      "dim": 1536,
+      "width": 32,
+      "full": 48,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 1536,
+      "width": 128,
+      "full": 12,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 1536,
+      "width": 256,
+      "full": 6,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 2048,
+      "width": 32,
+      "full": 64,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 2048,
+      "width": 128,
+      "full": 16,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 2048,
+      "width": 256,
+      "full": 8,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 8192,
+      "width": 32,
+      "full": 256,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 8192,
+      "width": 128,
+      "full": 64,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 8192,
+      "width": 256,
+      "full": 32,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 8960,
+      "width": 32,
+      "full": 280,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 8960,
+      "width": 128,
+      "full": 70,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 8960,
+      "width": 256,
+      "full": 35,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 12288,
+      "width": 32,
+      "full": 384,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 12288,
+      "width": 128,
+      "full": 96,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 12288,
+      "width": 256,
+      "full": 48,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 128256,
+      "width": 32,
+      "full": 4008,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 128256,
+      "width": 128,
+      "full": 1002,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 128256,
+      "width": 256,
+      "full": 501,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 151936,
+      "width": 32,
+      "full": 4748,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 151936,
+      "width": 128,
+      "full": 1187,
+      "tail": 0,
+      "padding": 0
+    },
+    {
+      "dim": 151936,
+      "width": 256,
+      "full": 593,
+      "tail": 128,
+      "padding": 128
+    }
+  ]
+}

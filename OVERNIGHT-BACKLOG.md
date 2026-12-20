@@ -12,57 +12,57 @@ Allow bounded DSP smoke tests and small GPU checks after validation. Keep unstab
 
 The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/main/OVERNIGHT.md) stopped after 13 and 35 of 82 runs. The first hit 95.4°C. The second coincided with a ten-minute timeout. Neither completed the reverse pass.
 
-- [ ] A01 Reconstruct the expected run order and export missing, duplicate and completed run IDs for each sweep.
-- [ ] A02 Identify matched configurations within each power and CPU quota setting. Keep unmatched rows out of speed rankings.
-- [ ] A03 Plot elapsed time, temperature and prompt throughput together to expose run-order effects.
-- [ ] A04 Reconstruct the last successful sample and first incomplete sample in each log with timestamps.
-- [ ] A05 Estimate time budgets by prompt length using completed runs. Mark estimates outside the observed range.
-- [ ] A06 Generate a short, interleaved forward/reverse schedule that gets each pair before moving to a larger context.
+- [x] A01 Reconstruct the expected run order and export missing, duplicate and completed run IDs for each sweep.
+- [x] A02 Identify matched configurations within each power and CPU quota setting. Keep unmatched rows out of speed rankings.
+- [x] A03 Plot elapsed time, temperature and prompt throughput together to expose run-order effects.
+- [x] A04 Reconstruct the last successful sample and first incomplete sample in each log with timestamps.
+- [x] A05 Estimate time budgets by prompt length using completed runs. Mark estimates outside the observed range.
+- [x] A06 Generate a short, interleaved forward/reverse schedule that gets each pair before moving to a larger context.
 
 ## B. Make interruptions recoverable · Shared runner tests
 
-- [ ] B01 Replay synthetic timeout, thermal, power-loss and child-process failures and assert distinct exit reasons.
-- [ ] B02 Interrupt a dummy worker mid-write and confirm that the last valid result stays readable.
-- [ ] B03 Resume a synthetic queue twice and verify that completed run IDs are never duplicated.
-- [ ] B04 Simulate a changed model hash, binary or CPU affinity and verify that stale checkpoints are rejected.
-- [ ] B05 Test the free-space check with sparse mock files and include temporary conversion space in its estimate.
-- [ ] B06 Make a dummy worker spawn a child, trigger its timeout and verify that the runner cleans up only its own processes.
+- [x] B01 Replay synthetic timeout, thermal, power-loss and child-process failures and assert distinct exit reasons.
+- [x] B02 Interrupt a dummy worker mid-write and confirm that the last valid result stays readable.
+- [x] B03 Resume a synthetic queue twice and verify that completed run IDs are never duplicated.
+- [x] B04 Simulate a changed model hash, binary or CPU affinity and verify that stale checkpoints are rejected.
+- [x] B05 Test the free-space check with sparse mock files and include temporary conversion space in its estimate.
+- [x] B06 Make a dummy worker spawn a child, trigger its timeout and verify that the runner cleans up only its own processes.
 
 ## C. Reproducible builds · HexEngine lab
 
-- [ ] C01 Rebuild the pinned revision in two clean directories and compare file hashes and ELF build IDs.
-- [ ] C02 Identify timestamps or absolute paths behind any binary differences and document reproducible build flags.
-- [ ] C03 Extract host and DSP ELF architecture, required libraries and unresolved symbols without loading the binaries.
-- [ ] C04 Compare SDK headers and linked library versions against the working QVAC build and list mismatches.
-- [ ] C05 Build a host-only test target for GGUF metadata parsing that needs no FastRPC device.
-- [ ] C06 Run the host-only tests from a fresh checkout using the documented commands and record missing prerequisites.
+- [x] C01 Rebuild the pinned revision in two clean directories and compare file hashes and ELF build IDs.
+- [x] C02 Identify timestamps or absolute paths behind any binary differences and document reproducible build flags.
+- [x] C03 Extract host and DSP ELF architecture, required libraries and unresolved symbols without loading the binaries.
+- [x] C04 Compare SDK headers and linked library versions against the working QVAC build and list mismatches.
+- [x] C05 Build a host-only test target for GGUF metadata parsing that needs no FastRPC device.
+- [x] C06 Run the host-only tests from a fresh checkout using the documented commands and record missing prerequisites.
 
 ## D. Tokenization and scoring · HexEngine lab
 
-- [ ] D01 Create golden fixtures for leading spaces, tabs, repeated newlines, emoji and combining characters.
-- [ ] D02 Compare token IDs with and without automatic BOS insertion and flag double insertion.
-- [ ] D03 Compare raw prompts with chat-template rendering and save the first mismatching byte and token index.
-- [ ] D04 Verify scoring boundaries with a tiny hand-calculated next-token probability table.
-- [ ] D05 Test perplexity aggregation on unequal chunk lengths and verify weighting by scored tokens.
-- [ ] D06 Check that padding, masked positions and empty scoring windows cannot silently change the denominator.
+- [x] D01 Create golden fixtures for leading spaces, tabs, repeated newlines, emoji and combining characters.
+- [x] D02 Compare token IDs with and without automatic BOS insertion and flag double insertion.
+- [x] D03 Compare raw prompts with chat-template rendering and save the first mismatching byte and token index.
+- [x] D04 Verify scoring boundaries with a tiny hand-calculated next-token probability table.
+- [x] D05 Test perplexity aggregation on unequal chunk lengths and verify weighting by scored tokens.
+- [x] D06 Check that padding, masked positions and empty scoring windows cannot silently change the denominator.
 
 ## E. Find the cause of numerical drift · HexEngine lab
 
-- [ ] E01 Build a CPU replay fixture that changes exactly one intermediate tensor and locates the injected difference.
-- [ ] E02 Compare serial, pairwise and vector-style accumulation on identical FP16 inputs against a float64 reference.
-- [ ] E03 Test RMSNorm on near-zero inputs and several epsilon values. Record absolute and relative errors separately.
-- [ ] E04 Compare RoPE tables at positions immediately before and after 2K, 4K, 8K and 16K boundaries.
-- [ ] E05 Evaluate tiled softmax on extreme logits and partially masked rows. Check finite outputs and row sums.
+- [x] E01 Build a CPU replay fixture that changes exactly one intermediate tensor and locates the injected difference.
+- [x] E02 Compare serial, pairwise and vector-style accumulation on identical FP16 inputs against a float64 reference.
+- [x] E03 Test RMSNorm on near-zero inputs and several epsilon values. Record absolute and relative errors separately.
+- [x] E04 Compare RoPE tables at positions immediately before and after 2K, 4K, 8K and 16K boundaries.
+- [x] E05 Evaluate tiled softmax on extreme logits and partially masked rows. Check finite outputs and row sums.
 - [x] E06 Group token flips by the CPU gap between first and second logits to separate close decisions from large discrepancies.
 
 ## F. Explain performance before changing kernels · HexEngine lab
 
-- [ ] F01 Count bytes read for attention, feed-forward and vocabulary weights from real GGUF metadata.
-- [ ] F02 Estimate KV traffic per generated token at 512, 2K, 4K and 8K using actual KV head counts.
-- [ ] F03 Model overlapping CPU and DSP execution with a shared memory bandwidth limit. Label predictions as estimates.
-- [ ] F04 Calculate the CPU work share at which either processor would wait for the other across a range of assumed rates.
-- [ ] F05 Simulate tail tiles for layer dimensions that do not divide evenly into the selected block size.
-- [ ] F06 Build a per-model table of context limits under different DSP memory reservations and compare with published examples.
+- [x] F01 Count bytes read for attention, feed-forward and vocabulary weights from real GGUF metadata.
+- [x] F02 Estimate KV traffic per generated token at 512, 2K, 4K and 8K using actual KV head counts.
+- [x] F03 Model overlapping CPU and DSP execution with a shared memory bandwidth limit. Label predictions as estimates.
+- [x] F04 Calculate the CPU work share at which either processor would wait for the other across a range of assumed rates.
+- [x] F05 Simulate tail tiles for layer dimensions that do not divide evenly into the selected block size.
+- [x] F06 Build a per-model table of context limits under different DSP memory reservations and compare with published examples.
 
 ## G. Protect the V1 control during V2 conversion · Cascade 3
 
@@ -111,8 +111,8 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 
 ## L. Keep results comparable · GGUF Precision Lab and reporting
 
-- [ ] L01 Test split GGUF discovery with missing, reordered and duplicated shards using tiny fixtures.
-- [ ] L02 Cross-check predicted tensor sizes against real payload offsets and account for alignment padding.
+- [x] L01 Test split GGUF discovery with missing, reordered and duplicated shards using tiny fixtures.
+- [x] L02 Cross-check predicted tensor sizes against real payload offsets and account for alignment padding.
 - [ ] L03 Reject comparisons that mix request latency with benchmark throughput or cold samples with warm samples.
 - [ ] L04 Add a regression fixture where the fastest run fails accuracy and verify that it cannot win the leaderboard.
 - [ ] L05 Rebuild a report from saved inputs twice and compare output after normalizing generation timestamps.
