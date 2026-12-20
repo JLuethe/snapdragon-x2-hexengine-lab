@@ -87,3 +87,4 @@ The [full decision table](https://github.com/JLuethe/nemotron-cascade-3-snapdrag
 - [x] Audit all 359 archived server logs and match nine Qwen4 client events. I02 remains partial because the paired mapping and locking timestamps are absent.
 - [x] Replay the Qwen3 cutoff using a sleep process and verify the optional earlier guard. All nine guard tests passed. Qwen3 remains stopped.
 - [x] [Check DSP address-space limits](results/qwen.md#offline-address-space-check) for Qwen3 after the thermal stop, offline. Twelve host arithmetic checks matched. No model execution.
+- [x] [Validate the optional prefill diagnostic](patches/precision-review.md#tested-diagnostic-candidate) on five guarded cases. The reports match the saved winners. Numerical differences remain open.
