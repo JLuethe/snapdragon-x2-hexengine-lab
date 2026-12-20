@@ -1,0 +1,152 @@
+{
+  "llama": [
+    {
+      "slots": 4096,
+      "cpu_percent": 20,
+      "cpu_neurons": 1536,
+      "full_prefill": true,
+      "weight_arenas": 3,
+      "image_mib": 524.3125,
+      "kv_mib": 68.0,
+      "workspace_mib": 9,
+      "headroom_mib": 3238.6875,
+      "within_budget": true
+    }
+  ],
+  "q25": [
+    {
+      "slots": 4096,
+      "cpu_percent": 20,
+      "cpu_neurons": 1792,
+      "full_prefill": true,
+      "weight_arenas": 4,
+      "image_mib": 770.25,
+      "kv_mib": 59.5,
+      "workspace_mib": 9,
+      "headroom_mib": 3001.25,
+      "within_budget": true
+    }
+  ],
+  "q3": [
+    {
+      "slots": 4096,
+      "cpu_percent": 20,
+      "cpu_neurons": 2560,
+      "full_prefill": false,
+      "weight_arenas": 14,
+      "image_mib": 3395.4375,
+      "kv_mib": 306.0,
+      "workspace_mib": 9,
+      "headroom_mib": 129.5625,
+      "within_budget": true
+    },
+    {
+      "slots": 128,
+      "cpu_percent": 20,
+      "cpu_neurons": 2560,
+      "full_prefill": false,
+      "weight_arenas": 14,
+      "image_mib": 3395.4375,
+      "kv_mib": 9.5625,
+      "workspace_mib": 9,
+      "headroom_mib": 426.0,
+      "within_budget": true
+    },
+    {
+      "slots": 512,
+      "cpu_percent": 20,
+      "cpu_neurons": 2560,
+      "full_prefill": false,
+      "weight_arenas": 14,
+      "image_mib": 3395.4375,
+      "kv_mib": 38.25,
+      "workspace_mib": 9,
+      "headroom_mib": 397.3125,
+      "within_budget": true
+    },
+    {
+      "slots": 2048,
+      "cpu_percent": 20,
+      "cpu_neurons": 2560,
+      "full_prefill": false,
+      "weight_arenas": 14,
+      "image_mib": 3395.4375,
+      "kv_mib": 153.0,
+      "workspace_mib": 9,
+      "headroom_mib": 282.5625,
+      "within_budget": true
+    },
+    {
+      "slots": 8192,
+      "cpu_percent": 20,
+      "cpu_neurons": 2560,
+      "full_prefill": false,
+      "weight_arenas": 14,
+      "image_mib": 3395.4375,
+      "kv_mib": 612.0,
+      "workspace_mib": 9,
+      "headroom_mib": -176.4375,
+      "within_budget": false
+    },
+    {
+      "slots": 4096,
+      "cpu_percent": 0,
+      "cpu_neurons": 0,
+      "full_prefill": false,
+      "weight_arenas": 17,
+      "image_mib": 4064.75,
+      "kv_mib": 306.0,
+      "workspace_mib": 9,
+      "headroom_mib": -539.75,
+      "within_budget": false
+    },
+    {
+      "slots": 4096,
+      "cpu_percent": 10,
+      "cpu_neurons": 1280,
+      "full_prefill": false,
+      "weight_arenas": 16,
+      "image_mib": 3730.625,
+      "kv_mib": 306.0,
+      "workspace_mib": 9,
+      "headroom_mib": -205.625,
+      "within_budget": false
+    },
+    {
+      "slots": 4096,
+      "cpu_percent": 15,
+      "cpu_neurons": 1792,
+      "full_prefill": false,
+      "weight_arenas": 15,
+      "image_mib": 3596.3125,
+      "kv_mib": 306.0,
+      "workspace_mib": 9,
+      "headroom_mib": -71.3125,
+      "within_budget": false
+    },
+    {
+      "slots": 4096,
+      "cpu_percent": 25,
+      "cpu_neurons": 3072,
+      "full_prefill": false,
+      "weight_arenas": 14,
+      "image_mib": 3261.5,
+      "kv_mib": 306.0,
+      "workspace_mib": 9,
+      "headroom_mib": 263.5,
+      "within_budget": true
+    },
+    {
+      "slots": 4096,
+      "cpu_percent": 20,
+      "cpu_neurons": 2560,
+      "full_prefill": true,
+      "weight_arenas": 17,
+      "image_mib": 4064.75,
+      "kv_mib": 306.0,
+      "workspace_mib": 9,
+      "headroom_mib": -539.75,
+      "within_budget": false
+    }
+  ]
+}

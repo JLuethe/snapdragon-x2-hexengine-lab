@@ -41,7 +41,7 @@ The distro FastRPC loader failed to locate the OEM shell. The existing process-l
 
 ## Upstream and supervision
 
-The extended queue has 71 verified entries out of 72. I02 is partial because the historical lookup interval was never logged. A [359-log audit](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/fc5bc5c/accelerators/HANDOFF-ANALYSIS.md#historical-startup-timing-audit) matched all nine streaming requests and recovered six server phase intervals. A fresh CPU control supplies separate page-touch timings. The original Qwen3 inference objective remains open after the thermal cutoff.
+The extended queue has 71 verified entries out of 72. I02 is partial because the historical lookup interval was never logged. A [359-log audit](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/fc5bc5c/accelerators/HANDOFF-ANALYSIS.md#historical-startup-timing-audit) matched all nine streaming requests and recovered six server phase intervals. A fresh CPU control supplies separate page-touch timings. The original Qwen3 inference objective remains open after the thermal cutoff. The [offline memory check](results/qwen.md#offline-address-space-check) leaves 129.56 MiB at 4096 slots and exceeds the DSP budget by 176.44 MiB at 8192 slots with the default split.
 
 [Seven GitHub checks](results/pr-status.tsv) ran every 30 minutes from 18:20 through 21:20 UTC. [PR 35252](https://github.com/ggml-org/llama.cpp/pull/35252) remained open with one approval. [PR 35275](https://github.com/ggml-org/llama.cpp/pull/35275) remained open. OpenCL 34503, 35161 and 35166 and Vulkan 30821 were merged.
 

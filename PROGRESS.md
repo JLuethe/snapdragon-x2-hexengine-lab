@@ -86,3 +86,4 @@ The [full decision table](https://github.com/JLuethe/nemotron-cascade-3-snapdrag
 - [x] [Time a single HTP projection in flight](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/e535130/accelerators/ASYNC-TAIL.md) and test real Qwen4 next-token logits and downstream expert sets.
 - [x] Audit all 359 archived server logs and match nine Qwen4 client events. I02 remains partial because the paired mapping and locking timestamps are absent.
 - [x] Replay the Qwen3 cutoff using a sleep process and verify the optional earlier guard. All nine guard tests passed. Qwen3 remains stopped.
+- [x] [Check DSP address-space limits](results/qwen.md#offline-address-space-check) for Qwen3 after the thermal stop, offline. Twelve host arithmetic checks matched. No model execution.
