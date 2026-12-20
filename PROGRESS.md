@@ -61,3 +61,5 @@ F03–F06 use [analytic bounds](results/bounds.json) from scripts/model.py. The 
 [Inkling trace replay](https://github.com/JLuethe/a16-inkling-2-mini-base/tree/17aec8a/benchmarks/ceiling) closes J02–J05 for four fixed inputs. The largest simulated cache (512 MiB) had hits. All three smaller caches had none. Adaptive vocabulary selection missed 38/189 full-head winners. No production change was made.
 
 [Cohere resampling](https://github.com/JLuethe/cohere-transcribe-2.0-Nano/blob/b3fa585/comparison/resample.json) covers K02 with four sample rates. All output lengths matched and the worst sample discrepancy was below 2e-8.
+
+[Qwen4 archived server logs](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/52b5f08/accelerators/HANDOFF-ANALYSIS.md) provide I05 position-level acceptance and a partial startup breakdown for I02. NPU document ngrams produced 68 drafts in 1781 calls. The first position accounts for 81.2% of Qwen2.5 distribution divergence on the [short HexEngine fixture](results/teacher-forcing.md). The [FastRPC draft](patches/cleanup-review.md) remains local to this lab.

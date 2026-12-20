@@ -88,7 +88,7 @@ The [previous sweeps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/m
 - [ ] I02 Separate lookup-file startup, model loading, prompt processing and first-token latency in existing traces.
 - [x] I03 Fit a break-even prompt length for CPU versus NPU handoff from matched fresh-document runs only.
 - [x] I04 Replay mixed fresh and cached requests to estimate how often handoff helps an interactive session.
-- [ ] I05 Model draft acceptance by position and calculate verified tokens per draft invocation from existing logs.
+- [x] I05 Model draft acceptance by position and calculate verified tokens per draft invocation from existing logs.
 - [x] I06 Generate a comparison matrix that varies placement independently of prompt length, generation length and quantization.
 
 ## J. Explain decode overhead · Inkling
