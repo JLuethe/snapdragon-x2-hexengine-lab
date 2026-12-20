@@ -84,3 +84,5 @@ The [full decision table](https://github.com/JLuethe/nemotron-cascade-3-snapdrag
 - [x] Recheck all six tracked llama.cpp PRs at 21:20 UTC. No status change.
 - [x] [Measure routing across 128 Cascade calibration records](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/5dbfa7a/research/v2/ROUTING.md) with paired token verification.
 - [x] [Time a single HTP projection in flight](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/e535130/accelerators/ASYNC-TAIL.md) and test real Qwen4 next-token logits and downstream expert sets.
+- [x] Audit all 359 archived server logs and match nine Qwen4 client events. I02 remains partial because the paired mapping and locking timestamps are absent.
+- [x] Replay the Qwen3 cutoff using a sleep process and verify the optional earlier guard. All nine guard tests passed. Qwen3 remains stopped.

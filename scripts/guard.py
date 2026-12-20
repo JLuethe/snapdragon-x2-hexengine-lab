@@ -57,9 +57,14 @@ def run(args):
 
 
 def guarded(args):
+    stop_c = vars(args).get("stop_c", LIMIT)
+    if not 0 < stop_c <= LIMIT:
+        raise ValueError("stop temperature must be positive and at most 80 C")
     paths = sensors()
     peak, free = check(paths, args.output, args.growth_gib * GIB)
     print(f"Preflight {len(paths)} sensors, {peak:.1f} C, {free/GIB:.1f} GiB free", file=sys.stderr)
+    if peak >= stop_c:
+        raise ThermalStop(peak)
     if peak >= 58:
         raise RuntimeError("wait for cooling below 58 C before starting")
     start = time.monotonic()
@@ -74,6 +79,8 @@ def guarded(args):
                 peak = max(peak, error.peak)
                 raise
             peak = max(peak, current)
+            if current >= stop_c:
+                raise ThermalStop(current)
             if time.monotonic() >= deadline:
                 raise RuntimeError("timeout")
             if proc.poll() is not None:
@@ -92,6 +99,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metadata-only", action="store_true",
                         help="short, low-priority inspection on one core, never for benchmarks")
+    parser.add_argument("--stop-c", type=int, default=LIMIT,
+                        help="earlier thermal cutoff in Celsius, cannot exceed 80")
     parser.add_argument("--output", type=Path, default=Path.cwd(), help="existing output filesystem path")
     parser.add_argument("--growth-gib", type=int, required=True, help="peak extra disk use including temporary files")
     parser.add_argument("--seconds", type=int, required=True)

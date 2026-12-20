@@ -41,7 +41,7 @@ The distro FastRPC loader failed to locate the OEM shell. The existing process-l
 
 ## Upstream and supervision
 
-The extended queue has 71 verified entries out of 72. I02 is partial because the historical lookup interval was never logged. A fresh CPU trace supplies separate phase timings. The original Qwen3 inference objective remains open after the thermal cutoff.
+The extended queue has 71 verified entries out of 72. I02 is partial because the historical lookup interval was never logged. A [359-log audit](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/fc5bc5c/accelerators/HANDOFF-ANALYSIS.md#historical-startup-timing-audit) matched all nine streaming requests and recovered six server phase intervals. A fresh CPU control supplies separate page-touch timings. The original Qwen3 inference objective remains open after the thermal cutoff.
 
 [Seven GitHub checks](results/pr-status.tsv) ran every 30 minutes from 18:20 through 21:20 UTC. [PR 35252](https://github.com/ggml-org/llama.cpp/pull/35252) remained open with one approval. [PR 35275](https://github.com/ggml-org/llama.cpp/pull/35275) remained open. OpenCL 34503, 35161 and 35166 and Vulkan 30821 were merged.
 
@@ -50,7 +50,7 @@ The lab changes were committed and pushed to seven owned GitHub repositories. Se
 First supervised step from this checkout is a guard preflight on AC. Run it before deciding whether to attempt any further hardware tests.
 
 ```sh
-python3 scripts/guard.py --seconds 10 --growth-gib 0 -- /usr/bin/true
+python3 scripts/guard.py --stop-c 75 --seconds 10 --growth-gib 0 -- /usr/bin/true
 ```
 
-Keep Qwen3 inference paused until a lower-power plan is reviewed. For Qwen4, keep the joint QKV and gate projection unpadded and test independent prompts before live integration. For OpenCL, investigate the remaining Rusticl discovery and libclc differences before larger cases. Keep the previous long-context attention failures supervised. For Cascade, diversify calibration beyond the four synthetic templates before considering V2a. Free additional storage through a separate reviewed cleanup before another full candidate.
+Keep Qwen3 inference paused until the [lower-power plan](results/qwen.md#supervised-recovery-plan) is reviewed. The new optional cutoff passed a simulated replay. All nine guard tests passed. For Qwen4, keep the joint QKV and gate projection unpadded and test independent prompts before live integration. For OpenCL, investigate the remaining Rusticl discovery and libclc differences before larger cases. Keep the previous long-context attention failures supervised. For Cascade, diversify calibration beyond the four synthetic templates before considering V2a. Free additional storage through a separate reviewed cleanup before another full candidate.
