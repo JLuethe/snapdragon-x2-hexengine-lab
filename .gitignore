@@ -1,0 +1,10 @@
+/local/
+/models/
+/build/
+*.gguf
+*.safetensors
+*.bin
+*.so
+.env
+.env.*
+__pycache__/
