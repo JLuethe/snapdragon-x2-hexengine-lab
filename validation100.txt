@@ -1,0 +1,100 @@
+In the last week of autumn a gardener found a silver key under the pear tree. It opened
+Write a Python function that counts distinct words without modifying its input.
+Which is larger, 7/12 or 4/7? Explain the comparison.
+Translate the sentence "The ferry leaves at dawn" into Spanish.
+A pond freezes from the top down. Explain why in plain language.
+Return JSON containing two cities and their approximate latitudes.
+What is the difference between a list and a tuple?
+Outline a three-day walking tour of an imaginary island.
+A train covers 150 km in 2.5 hours. Its average speed is
+Summarize this message in five words. Our library will close early on Thursday for painting.
+Write a haiku about a bicycle left beside the sea.
+SELECT category, COUNT(*) FROM inventory GROUP BY category HAVING
+Two boxes contain 17 and 24 books. After donating nine books, how many remain?
+Décris une promenade en forêt en deux phrases.
+Explain why shadows move throughout the day.
+Convert the following to CSV with headings. Ada has three pears. Ben has five plums.
+When would you choose breadth-first search over depth-first search?
+Draft a polite note declining a meeting because of a prior commitment.
+How many seconds are in three quarters of an hour?
+Complete this analogy. A painter uses a brush as a sculptor uses a
+The piano tuner always carried a small envelope full of sand because
+Implement a stable sort of records by date in JavaScript.
+How many distinct arrangements of the letters in LEVEL exist?
+用一句话描述雨后的街道。
+Describe how a solar eclipse differs from a lunar eclipse.
+Extract only the dates. We met on 2025-06-02 and again on 2025-09-18.
+Explain the purpose of a database transaction using a library example.
+Create a shopping list for a picnic for four people.
+If the radius of a circle doubles, its area changes by a factor of
+Rewrite in the active voice. The vase was repaired by Elena.
+Give a museum label for a ceramic cup recovered from a fictional village.
+Write a Rust iterator expression that sums the squares of even integers.
+The first five terms are 1, 1, 2, 3, 5. Give the next three.
+Schreibe zwei kurze Sätze über eine Reise mit dem Zug.
+Describe how tree rings form and what their widths can tell us.
+Format the pairs a=4 and b=9 as a YAML mapping.
+What is a race condition in a multithreaded counter?
+Compare wool and cotton for a lightweight travel blanket.
+A shop reduces a price from 80 to 68. What percentage is the reduction?
+Classify the tone of "I was delighted by the surprise" in one word.
+Begin a dialogue between a clockmaker and an impatient customer.
+Show a C function that reverses a fixed-length array of integers.
+A fair coin is flipped three times. What is the chance of exactly two heads?
+日本語で春の朝を短く描写してください。
+Why do some musical instruments sound different when playing the same note?
+Extract the domain from contact@example.org without including the user name.
+Explain how a circular buffer handles its last position.
+Propose three headings for a community garden newsletter.
+A triangle has angles of 35 and 65 degrees. Find the third angle.
+Rewrite the following as a question. The telescope is in the attic.
+A lighthouse keeper discovers that the lamp has been sending a message in Morse code.
+Show a Go function that copies a slice without sharing its backing array.
+Which positive multiples of 6 are strictly between 13 and 39?
+اكتب جملة قصيرة عن البحر في الصباح.
+Explain why bread dough rises as it rests.
+Write a Markdown table of three planets and their order from the Sun.
+Describe a simple test for an empty queue implementation.
+Write a two-sentence description of a new neighborhood book exchange.
+Find the median of 9, 2, 12, 3 and 6.
+Give two synonyms for quiet and use each in a sentence.
+Write the opening paragraph of a story set inside a disused railway station.
+In Python, group a sequence of strings by their first letter.
+Find the remainder when 473 is divided by 11.
+Traduci in inglese la frase "La biblioteca apre alle nove".
+What causes the phases of the Moon?
+Represent a blue chair with a height of 85 cm as a compact JSON object.
+How does a hash table handle two keys in the same bucket?
+Make a checklist for moving a small office across town.
+A 12-liter tank is one quarter full. How much water can still be added?
+Shorten the phrase "at this point in time" to a single word.
+Write four lines of free verse about the first snow.
+Give a SQL query returning customers who have no orders.
+A rectangle has area 96 and width 8. What is its perimeter?
+Escreva uma frase em português sobre um gato curioso.
+What makes a compass needle point north?
+Convert the time 17:45 into twelve-hour notation.
+Explain why a cache can make repeated reads faster.
+Design a simple agenda for a twenty-minute team retrospective.
+How many different pairs can be chosen from nine objects?
+Choose the correct verb. Neither of the two trains is or are delayed.
+The first word on the final page of the atlas was missing. Under the lamp,
+Demonstrate how to remove duplicates while preserving order in Python.
+A bag contains three blue and five green marbles. What is the probability of drawing blue?
+हिंदी में बारिश के मौसम का वर्णन करें।
+Explain the difference between weather and climate for a child.
+Sort these names alphabetically and return a list. Marta, Amir, Zoe, Clara.
+Explain the difference between a compiler and an interpreter.
+Write a short announcement for a volunteer river cleanup.
+A recipe for 6 requires 300 grams of flour. Scale it to 10 servings.
+Give a more precise alternative to the adjective nice in "a nice melody".
+Imagine an orchard where each tree bears a different kind of clock. Describe the harvest.
+Write a regular expression matching three uppercase letters followed by two digits.
+How many integers from 1 through 100 are divisible by 5 but not by 10?
+한국어로 아침 산책에 관한 짧은 문장을 써 주세요.
+Why does a metal spoon feel colder than a wooden one in the same room?
+Extract the second item from the array ["cedar", "birch", "oak"].
+Explain the distinction between latency and throughput with a train analogy.
+Suggest two ways a school could reuse paper before recycling it.
+A runner completes 400 meters in 80 seconds. How far at that pace in three minutes?
+Correct the punctuation in this sentence. After lunch we packed maps water and snacks

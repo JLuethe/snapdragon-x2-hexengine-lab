@@ -1,0 +1,36 @@
+# X2 local inference and measurements
+
+From this lab set H to this checkout, O to the OpenCL lab and V1 to the original b12973 Cascade checkout. M points to a local Llama 3.2 1B Q4_0 GGUF. Keep the sibling gguf-precision-lab checkout available for header inspection.
+
+```sh
+python3 scripts/inference.py "$M"
+python3 scripts/inference.py "$M" --watch --seconds 10
+python3 scripts/server-smoke.py "$M"
+python3 scripts/inference.py "$M" --serve --seconds 120 --port 8181
+```
+
+The launcher ranks allowed CPU cores by Linux capacity and selects two or four workers based on architecture and temperature. Both phases stay on CPU pending broader accuracy validation. The thread policy is a heuristic. The bounded local llama-server exposes /v1/completions with alias x2 on loopback. Devices with unavailable power, invalid temperature, insufficient space or a failed launch stop. No automatic retry. The standalone watch command is for observation. The guard remains the authority for workloads.
+
+A live loopback test returned four completion tokens from five input tokens and verified port closure. Peak 50.5°C. The meter importer passed synthetic integration and rejection tests. To import a time-aligned external USB-C meter trace, provide CSV columns seconds,volts,amps. Start at zero and stop exactly at the measured duration. Check that charging and battery discharge do not distort the measurement. Input power at the connector includes charging and conversion losses.
+
+```sh
+python3 scripts/meter.py trace.csv "$duration" "$generated" "$sha256" "$protocol" "$backend" >external.json
+export X2_EXTERNAL_METER="$PWD/external.json"
+```
+
+Run the [history generator](X2-35-100.md) with the variable set. No hardware meter trace was available.
+
+## ARM counters
+
+Run bash scripts/pmu-test.sh with a fresh label and model path. [Recorded counters](results/pmu-small.csv) cover the whole llama-bench process tree including initialization and warmup, build 59b7165 on cores 0–3, pp64 three repetitions at 169.29 tokens/s, peak 41.5°C. Counters include 58,783,269 L1D refills, 1,768,682 L2D refills and 59,041,970 backend memory stall events. L3D allocation read zero. Treat it as inconclusive. Enabled and running times matched. No dedicated memory controller appeared in Linux event sources. Bus accesses cannot establish physical DRAM bytes.
+
+## Continuous checks
+
+The scheduled compatibility job now scans llama.cpp interface markers for routed matrix dispatch, SME dispatch, suffix verification, Vulkan precision and state handoff, and the OpenCL graph. All markers were found on local 5ceda6d. The scan can detect removed names but cannot establish matching semantics or ABI compatibility. Patch context checks run separately.
+
+## Cross-project checkpoints
+
+- [Cascade V4](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/tree/bd310e5/research/v4) tested four individually helpful expert promotions. Combined held-out perplexity rose to 19.333 from V2b's 19.276. Keep V2a at 18.827. The histories are separate from calibration but have already been used to compare variants.
+- [Qwen4](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/801408b/accelerators/MULTI.md) had no consistent positive timing window across four archived prompts. The partition screen estimates a CPU cost and includes DSP time in the join. Keep CPU execution.
+- [OpenCL](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/83b7744/FANOUT.md) reused the packed gate input on 52 up projections across four passes, with identical reported errors to the control. QKV reuse remains open.
+- [HexEngine short answers](results/score-by-task.csv) re-score the first 100 archived generations. CPU and DSP agree on 99 texts but both miss 20 answers. Most misses are span extraction, logic and unit conversion. The score uses normalized exact answers. The diagnostic base already matched upstream 9ce915e when checked.
