@@ -37,14 +37,14 @@ jobs:
           python3 -m unittest discover -s scripts -p test_project_history.py
           fetch_record() {
             mkdir -p "$(dirname "$2/$3")"
-            curl -fsSL "https://raw.githubusercontent.com/JLuethe/$1/main/$3" -o "$2/$3"
+            curl -fsSL "https://raw.githubusercontent.com/JLuethe/$1/${4:-main}/$3" -o "$2/$3"
           }
           for file in paired hybrid64 vulkan; do
             fetch_record snapdragon-x2-opencl-lab o "results/overnight/$file.csv"
           done
           fetch_record nemotron-cascade-3-snapdragon v research/v3/eval.json
           fetch_record a16-inkling-2-mini-base i benchmarks/draft.csv
-          fetch_record S16-Qwen4-35B-A3B q accelerators/async-tail-real.csv
+          fetch_record S16-Qwen4-35B-A3B q accelerators/async-tail-real.csv master
           for file in cascade-mixed cascade-q4km; do
             fetch_record gguf-precision-lab g "examples/$file.json"
           done
