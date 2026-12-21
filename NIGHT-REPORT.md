@@ -65,7 +65,7 @@ The selector permits an independently validated CPU alternative only during conf
 |---|---|
 | N013 | The archive lacks complete prior V2a token IDs. Preserve the new baseline for future comparisons. |
 | N076 | Ten offline SPIR-V variants explain plausible precision paths. Capture pipeline identity per projection to verify live selection. |
-| N077 | V2a matched V2b for both sampled matrices. The original Q4_K_M comparison needs unavailable baseline evidence. |
+| N077 | Original Q4_K_M tensor types recovered. V2a matched V2b for both sampled matrices. Actual Q4_K_M pipeline identities and numerical outputs remain unavailable. |
 | N092–094 | Matched HMX/HVX inputs, selective DSP intermediate output and live allocator high-water marks require new instrumentation and supervised validation after shutdown diagnosis. |
 | N098 | Four-layer correctness failed. Capture paired logits and isolate all three changed choices with fixed CPU dispatch before timing full generation. |
 | N114 | Argsort remains gated on #35252 merging and contribution conditions. |
@@ -113,3 +113,7 @@ The first 0–3 pair regressed in both phases for an unknown reason. Keep the de
 ## 08:59 Pacific follow-up · FastRPC
 
 The [listener loop test](patches/listener-deinit.md#full-listener-loop-and-exit-notification) verified real Linux exit notifications with simulated DSP replies. Each build signaled 1,200 times. The candidate removed all 400 teardown verification errors while preserving 200 missing-session errors, 200 bad-state errors and 200 failed retries. Peak 40.9°C for the final fixture. The earlier five-case fixture peaked at 43.6°C. Device supervision is still required. No installed libraries changed.
+
+## 09:02 Pacific follow-up · Cascade dispatch
+
+[Recovered conversion metadata](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/58487cf/VULKAN-PRECISION.md#cascade-q4_k_m-conversion-evidence) matched V2a on all 401 shapes. Formats changed for 150 tensors. Both audited projections changed to Q8_0 from Q4_K and Q5_0 respectively. Among the 22 offline shader variants, Q4_K floating-input vector shaders used FP32 fused multiply-add and Q5_0 and Q8_0 used FP32 dots. No device or replacement weights were used. Peak 44.0°C. N077 remains open for actual dispatch evidence.
