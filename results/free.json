@@ -1,0 +1,1624 @@
+{
+  "peak_c": 65.9,
+  "summary": {
+    "hmx": {
+      "exact": 7,
+      "shared_prefix": 494,
+      "median_prefill_ms": 38.661443500000004
+    },
+    "first": {
+      "exact": 7,
+      "shared_prefix": 494,
+      "median_prefill_ms": 43.6972445
+    },
+    "two": {
+      "exact": 7,
+      "shared_prefix": 494,
+      "median_prefill_ms": 48.759298
+    }
+  },
+  "windows": {
+    "math": {
+      "cpu_sha256": "6264c71977f176ae1db62c7d8d616cce4c7ccc953a0bdc92d735dec50a382bf5",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "6264c71977f176ae1db62c7d8d616cce4c7ccc953a0bdc92d735dec50a382bf5",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 38.768061
+      },
+      "first": {
+        "sha256": "6264c71977f176ae1db62c7d8d616cce4c7ccc953a0bdc92d735dec50a382bf5",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 43.380239
+      },
+      "two": {
+        "sha256": "6264c71977f176ae1db62c7d8d616cce4c7ccc953a0bdc92d735dec50a382bf5",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 48.723985
+      }
+    },
+    "json": {
+      "cpu_sha256": "a5e16094fdb4f416c660a1e33b5da9801c59a0d67b732ee49b7dcd931c6c5dbb",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "a5e16094fdb4f416c660a1e33b5da9801c59a0d67b732ee49b7dcd931c6c5dbb",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 38.723738
+      },
+      "first": {
+        "sha256": "a5e16094fdb4f416c660a1e33b5da9801c59a0d67b732ee49b7dcd931c6c5dbb",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 43.657793
+      },
+      "two": {
+        "sha256": "a5e16094fdb4f416c660a1e33b5da9801c59a0d67b732ee49b7dcd931c6c5dbb",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 48.794611
+      }
+    },
+    "arabic": {
+      "cpu_sha256": "17dbb00043c253028037bf9992b56a72857604cd070500e302183d172ce4afbc",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "17dbb00043c253028037bf9992b56a72857604cd070500e302183d172ce4afbc",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 38.80585
+      },
+      "first": {
+        "sha256": "17dbb00043c253028037bf9992b56a72857604cd070500e302183d172ce4afbc",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 43.876821
+      },
+      "two": {
+        "sha256": "17dbb00043c253028037bf9992b56a72857604cd070500e302183d172ce4afbc",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 49.106781
+      }
+    },
+    "chinese": {
+      "cpu_sha256": "1d567b9c21ac74c8d720effcc6f55cb31d8970e1540873c1a469afc12312f1d4",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "1d567b9c21ac74c8d720effcc6f55cb31d8970e1540873c1a469afc12312f1d4",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 38.600641
+      },
+      "first": {
+        "sha256": "1d567b9c21ac74c8d720effcc6f55cb31d8970e1540873c1a469afc12312f1d4",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 43.711476
+      },
+      "two": {
+        "sha256": "1d567b9c21ac74c8d720effcc6f55cb31d8970e1540873c1a469afc12312f1d4",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 48.798347
+      }
+    },
+    "sql": {
+      "cpu_sha256": "97b5c01b4fc84d4f1450782a69d9dc172ec2088e153721e74ac874156d30ee24",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "97b5c01b4fc84d4f1450782a69d9dc172ec2088e153721e74ac874156d30ee24",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 38.645058
+      },
+      "first": {
+        "sha256": "97b5c01b4fc84d4f1450782a69d9dc172ec2088e153721e74ac874156d30ee24",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 43.601291
+      },
+      "two": {
+        "sha256": "97b5c01b4fc84d4f1450782a69d9dc172ec2088e153721e74ac874156d30ee24",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 48.504186
+      }
+    },
+    "dialogue": {
+      "cpu_sha256": "f73d7330a5478798fcf9e3e9e76406626a6221abcdf601446c16ce9f4d9ba20f",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "f73d7330a5478798fcf9e3e9e76406626a6221abcdf601446c16ce9f4d9ba20f",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 38.648538
+      },
+      "first": {
+        "sha256": "f73d7330a5478798fcf9e3e9e76406626a6221abcdf601446c16ce9f4d9ba20f",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 43.805818
+      },
+      "two": {
+        "sha256": "f73d7330a5478798fcf9e3e9e76406626a6221abcdf601446c16ce9f4d9ba20f",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 48.633026
+      }
+    },
+    "markdown": {
+      "cpu_sha256": "4cc485c0d4f6ef02188225a75065929fe2cc34b146fea7816f68d937372f0176",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "4cc485c0d4f6ef02188225a75065929fe2cc34b146fea7816f68d937372f0176",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 38.511441
+      },
+      "first": {
+        "sha256": "4cc485c0d4f6ef02188225a75065929fe2cc34b146fea7816f68d937372f0176",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 43.76528
+      },
+      "two": {
+        "sha256": "4cc485c0d4f6ef02188225a75065929fe2cc34b146fea7816f68d937372f0176",
+        "length": 64,
+        "shared_prefix": 64,
+        "exact": true,
+        "prefill_ms": 48.424971
+      }
+    },
+    "poem": {
+      "cpu_sha256": "f4e1be3e61e7c990443f613cbb9e6e3a8379588cbd786cb655afbe29c8fe571f",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "f81385d09eb4eec2306bb28603228960d6999a3c0f904ac343db56a74f83d3b3",
+        "length": 64,
+        "shared_prefix": 0,
+        "exact": false,
+        "prefill_ms": 38.627538
+      },
+      "first": {
+        "sha256": "f81385d09eb4eec2306bb28603228960d6999a3c0f904ac343db56a74f83d3b3",
+        "length": 64,
+        "shared_prefix": 0,
+        "exact": false,
+        "prefill_ms": 43.660681
+      },
+      "two": {
+        "sha256": "27aeaa87e7dd8b42cfd2d4296c31f2f188bd7f755c95586ec5c018159a36701c",
+        "length": 64,
+        "shared_prefix": 0,
+        "exact": false,
+        "prefill_ms": 48.705543
+      }
+    },
+    "prose": {
+      "cpu_sha256": "4c60d35a941819f6e8024d7a008bd8744db345be2631eb2414312784c9be16c8",
+      "cpu_length": 64,
+      "hmx": {
+        "sha256": "e261b302dba428f9a5155c00eb9c89bf82c904cb951e47dc96960a1f79df66f4",
+        "length": 64,
+        "shared_prefix": 23,
+        "exact": false,
+        "prefill_ms": 38.775193
+      },
+      "first": {
+        "sha256": "32d14abb4d430a7d87a12329c83fc0ee235bfc008a34a2a93990ed6fa2da7572",
+        "length": 64,
+        "shared_prefix": 23,
+        "exact": false,
+        "prefill_ms": 43.683013
+      },
+      "two": {
+        "sha256": "f3f763927e768a65ba595042801e995fd631daa3b2744a36ee3893cc7e49cf5d",
+        "length": 64,
+        "shared_prefix": 23,
+        "exact": false,
+        "prefill_ms": 49.742185
+      }
+    },
+    "code": {
+      "cpu_sha256": "f6ab33e64696518a34f68d9809472f92a249636a8ffe596d50f84a71e7174c9e",
+      "cpu_length": 46,
+      "hmx": {
+        "sha256": "b4f1242e8a609581bdb7bab790b11e8581160e63ea8446d7743931777dde1850",
+        "length": 56,
+        "shared_prefix": 23,
+        "exact": false,
+        "prefill_ms": 38.674349
+      },
+      "first": {
+        "sha256": "d74e8b70f46baba47610051711ea2e9435e63a1eda0bf14a18dd64482809a982",
+        "length": 53,
+        "shared_prefix": 23,
+        "exact": false,
+        "prefill_ms": 43.72545
+      },
+      "two": {
+        "sha256": "6ac870dc5aa2f35da3f5dca09d3821b51abf090dd953f4ade8464417702ac926",
+        "length": 46,
+        "shared_prefix": 23,
+        "exact": false,
+        "prefill_ms": 48.878166
+      }
+    }
+  },
+  "shutdown": {
+    "listener_badstate_during_close": 22,
+    "session_not_initialized_during_close": 4,
+    "no_error_seen": 4
+  },
+  "traces": {
+    "math-hmx": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          76146,
+          "response",
+          2147484685
+        ],
+        [
+          94219,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          103125,
+          "listener_done",
+          0
+        ],
+        [
+          110105,
+          "exit_return",
+          0
+        ],
+        [
+          110157,
+          "deinit",
+          0
+        ],
+        [
+          154897,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "math-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          75886,
+          "response",
+          2147484685
+        ],
+        [
+          91303,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          99897,
+          "listener_done",
+          0
+        ],
+        [
+          106720,
+          "exit_return",
+          0
+        ],
+        [
+          106772,
+          "deinit",
+          0
+        ],
+        [
+          146251,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "math-two": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          85366,
+          "response",
+          2147484685
+        ],
+        [
+          107085,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          114585,
+          "exit_return",
+          0
+        ],
+        [
+          114637,
+          "deinit",
+          0
+        ],
+        [
+          121824,
+          "listener_done",
+          0
+        ],
+        [
+          128387,
+          "ref_deinit",
+          107
+        ],
+        [
+          149950,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "json-hmx": {
+      "label": "session_not_initialized_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          131928,
+          "exit_return",
+          0
+        ],
+        [
+          131980,
+          "deinit",
+          0
+        ],
+        [
+          137189,
+          "response",
+          0
+        ],
+        [
+          137293,
+          "ref_begin",
+          0
+        ],
+        [
+          137345,
+          "ref_deinit",
+          107
+        ],
+        [
+          153439,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          155054,
+          "listener_done",
+          0
+        ],
+        [
+          158491,
+          "ref_deinit",
+          107
+        ],
+        [
+          175418,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "json-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          70730,
+          "response",
+          2147484685
+        ],
+        [
+          81459,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          88803,
+          "listener_done",
+          0
+        ],
+        [
+          104376,
+          "exit_return",
+          0
+        ],
+        [
+          104428,
+          "deinit",
+          0
+        ],
+        [
+          137033,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "json-two": {
+      "label": "session_not_initialized_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          114480,
+          "exit_return",
+          0
+        ],
+        [
+          114532,
+          "deinit",
+          0
+        ],
+        [
+          145991,
+          "response",
+          0
+        ],
+        [
+          146355,
+          "ref_begin",
+          0
+        ],
+        [
+          146459,
+          "ref_deinit",
+          107
+        ],
+        [
+          199429,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          201824,
+          "listener_done",
+          0
+        ],
+        [
+          209012,
+          "ref_deinit",
+          107
+        ],
+        [
+          233439,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "arabic-hmx": {
+      "label": "no_error_seen",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          85994,
+          "response",
+          2147484685
+        ],
+        [
+          114173,
+          "exit_return",
+          0
+        ],
+        [
+          114225,
+          "deinit",
+          0
+        ],
+        [
+          116673,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          119954,
+          "listener_done",
+          0
+        ],
+        [
+          146570,
+          "ref_deinit",
+          107
+        ],
+        [
+          167040,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "arabic-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          82297,
+          "response",
+          2147484685
+        ],
+        [
+          107298,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          112975,
+          "exit_return",
+          0
+        ],
+        [
+          113132,
+          "deinit",
+          0
+        ],
+        [
+          125893,
+          "listener_done",
+          0
+        ],
+        [
+          133289,
+          "ref_deinit",
+          107
+        ],
+        [
+          156207,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "arabic-two": {
+      "label": "session_not_initialized_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          115058,
+          "exit_return",
+          0
+        ],
+        [
+          115162,
+          "deinit",
+          0
+        ],
+        [
+          121986,
+          "response",
+          0
+        ],
+        [
+          122246,
+          "ref_begin",
+          0
+        ],
+        [
+          122298,
+          "ref_deinit",
+          107
+        ],
+        [
+          166259,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          168759,
+          "listener_done",
+          0
+        ],
+        [
+          175478,
+          "ref_deinit",
+          107
+        ],
+        [
+          195583,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "chinese-hmx": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          76723,
+          "response",
+          2147484685
+        ],
+        [
+          95162,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          104433,
+          "listener_done",
+          0
+        ],
+        [
+          105006,
+          "exit_return",
+          0
+        ],
+        [
+          105058,
+          "deinit",
+          0
+        ],
+        [
+          108183,
+          "ref_deinit",
+          107
+        ],
+        [
+          126361,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "chinese-first": {
+      "label": "session_not_initialized_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          116413,
+          "exit_return",
+          0
+        ],
+        [
+          116569,
+          "deinit",
+          0
+        ],
+        [
+          117611,
+          "response",
+          0
+        ],
+        [
+          117976,
+          "ref_begin",
+          0
+        ],
+        [
+          118028,
+          "ref_deinit",
+          107
+        ],
+        [
+          157196,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          159540,
+          "listener_done",
+          0
+        ],
+        [
+          168812,
+          "ref_deinit",
+          107
+        ],
+        [
+          196834,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "chinese-two": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          72191,
+          "response",
+          2147484685
+        ],
+        [
+          90422,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          99537,
+          "listener_done",
+          0
+        ],
+        [
+          107558,
+          "exit_return",
+          0
+        ],
+        [
+          107610,
+          "deinit",
+          0
+        ],
+        [
+          152404,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "sql-hmx": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          74900,
+          "response",
+          2147484685
+        ],
+        [
+          92870,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          103599,
+          "listener_done",
+          0
+        ],
+        [
+          103652,
+          "exit_return",
+          0
+        ],
+        [
+          103704,
+          "deinit",
+          0
+        ],
+        [
+          107714,
+          "ref_deinit",
+          107
+        ],
+        [
+          125319,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "sql-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          75160,
+          "response",
+          2147484685
+        ],
+        [
+          92713,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          100995,
+          "listener_done",
+          0
+        ],
+        [
+          106985,
+          "exit_return",
+          0
+        ],
+        [
+          107037,
+          "deinit",
+          0
+        ],
+        [
+          152716,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "sql-two": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          80942,
+          "response",
+          2147484685
+        ],
+        [
+          104276,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          111881,
+          "exit_return",
+          0
+        ],
+        [
+          112037,
+          "deinit",
+          0
+        ],
+        [
+          126048,
+          "listener_done",
+          0
+        ],
+        [
+          132351,
+          "ref_deinit",
+          107
+        ],
+        [
+          154695,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "dialogue-hmx": {
+      "label": "no_error_seen",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          96151,
+          "response",
+          2147484685
+        ],
+        [
+          109016,
+          "exit_return",
+          0
+        ],
+        [
+          109068,
+          "deinit",
+          0
+        ],
+        [
+          112610,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          114120,
+          "listener_done",
+          0
+        ],
+        [
+          121725,
+          "ref_deinit",
+          107
+        ],
+        [
+          137455,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "dialogue-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          73181,
+          "response",
+          2147484685
+        ],
+        [
+          84848,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          91202,
+          "listener_done",
+          0
+        ],
+        [
+          106568,
+          "deinit",
+          0
+        ],
+        [
+          106568,
+          "exit_return",
+          0
+        ],
+        [
+          136465,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "dialogue-two": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          83650,
+          "response",
+          2147484685
+        ],
+        [
+          103078,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          111099,
+          "exit_return",
+          0
+        ],
+        [
+          111151,
+          "deinit",
+          0
+        ],
+        [
+          122870,
+          "listener_done",
+          0
+        ],
+        [
+          128704,
+          "ref_deinit",
+          107
+        ],
+        [
+          155320,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "markdown-hmx": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          77348,
+          "response",
+          2147484685
+        ],
+        [
+          98963,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          105109,
+          "exit_return",
+          0
+        ],
+        [
+          105214,
+          "deinit",
+          0
+        ],
+        [
+          113599,
+          "listener_done",
+          0
+        ],
+        [
+          119589,
+          "ref_deinit",
+          107
+        ],
+        [
+          139486,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "markdown-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          78181,
+          "response",
+          2147484685
+        ],
+        [
+          98026,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          109172,
+          "exit_return",
+          0
+        ],
+        [
+          109329,
+          "deinit",
+          0
+        ],
+        [
+          113548,
+          "listener_done",
+          0
+        ],
+        [
+          119642,
+          "ref_deinit",
+          107
+        ],
+        [
+          137038,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "markdown-two": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          74430,
+          "response",
+          2147484685
+        ],
+        [
+          89014,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          97869,
+          "listener_done",
+          0
+        ],
+        [
+          102140,
+          "exit_return",
+          0
+        ],
+        [
+          102817,
+          "deinit",
+          0
+        ],
+        [
+          120787,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "poem-hmx": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          84066,
+          "response",
+          2147484685
+        ],
+        [
+          100630,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          107505,
+          "exit_return",
+          0
+        ],
+        [
+          107557,
+          "deinit",
+          0
+        ],
+        [
+          108703,
+          "listener_done",
+          0
+        ],
+        [
+          112922,
+          "ref_deinit",
+          107
+        ],
+        [
+          141048,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "poem-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          76462,
+          "response",
+          2147484685
+        ],
+        [
+          100734,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          104640,
+          "exit_return",
+          0
+        ],
+        [
+          104744,
+          "deinit",
+          0
+        ],
+        [
+          115266,
+          "listener_done",
+          0
+        ],
+        [
+          121828,
+          "ref_deinit",
+          107
+        ],
+        [
+          141465,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "poem-two": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          78129,
+          "response",
+          2147484685
+        ],
+        [
+          105422,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          110370,
+          "exit_return",
+          0
+        ],
+        [
+          110474,
+          "deinit",
+          0
+        ],
+        [
+          122402,
+          "listener_done",
+          0
+        ],
+        [
+          129173,
+          "ref_deinit",
+          107
+        ],
+        [
+          152403,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "prose-hmx": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          82556,
+          "response",
+          2147484685
+        ],
+        [
+          97870,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          106360,
+          "listener_done",
+          0
+        ],
+        [
+          106880,
+          "deinit",
+          0
+        ],
+        [
+          106880,
+          "exit_return",
+          0
+        ],
+        [
+          110422,
+          "ref_deinit",
+          107
+        ],
+        [
+          125944,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "prose-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          82972,
+          "response",
+          2147484685
+        ],
+        [
+          106098,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          109953,
+          "exit_return",
+          0
+        ],
+        [
+          110057,
+          "deinit",
+          0
+        ],
+        [
+          123130,
+          "listener_done",
+          0
+        ],
+        [
+          129849,
+          "ref_deinit",
+          107
+        ],
+        [
+          151153,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "prose-two": {
+      "label": "no_error_seen",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          81827,
+          "response",
+          2147484685
+        ],
+        [
+          104953,
+          "exit_return",
+          0
+        ],
+        [
+          105109,
+          "deinit",
+          0
+        ],
+        [
+          108755,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          111307,
+          "listener_done",
+          0
+        ],
+        [
+          130006,
+          "ref_deinit",
+          107
+        ],
+        [
+          151778,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "code-hmx": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          69743,
+          "response",
+          2147484685
+        ],
+        [
+          85525,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          94588,
+          "listener_done",
+          0
+        ],
+        [
+          101255,
+          "exit_return",
+          0
+        ],
+        [
+          101307,
+          "deinit",
+          0
+        ],
+        [
+          143704,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "code-first": {
+      "label": "listener_badstate_during_close",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          76774,
+          "response",
+          2147484685
+        ],
+        [
+          91150,
+          "listener_exiting_check",
+          0
+        ],
+        [
+          98546,
+          "listener_done",
+          0
+        ],
+        [
+          108598,
+          "exit_return",
+          0
+        ],
+        [
+          108651,
+          "deinit",
+          0
+        ],
+        [
+          144381,
+          "joined",
+          0
+        ]
+      ]
+    },
+    "code-two": {
+      "label": "no_error_seen",
+      "relative_ns": [
+        [
+          0,
+          "exit_begin",
+          0
+        ],
+        [
+          81618,
+          "response",
+          2147484685
+        ],
+        [
+          109692,
+          "exit_return",
+          0
+        ],
+        [
+          109849,
+          "deinit",
+          0
+        ],
+        [
+          111047,
+          "listener_exiting_check",
+          1
+        ],
+        [
+          113599,
+          "listener_done",
+          0
+        ],
+        [
+          132610,
+          "ref_deinit",
+          107
+        ],
+        [
+          152246,
+          "joined",
+          0
+        ]
+      ]
+    }
+  }
+}
