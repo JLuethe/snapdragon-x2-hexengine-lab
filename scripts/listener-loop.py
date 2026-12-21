@@ -10,7 +10,7 @@ stub = r"""
 static struct handle_list session;
 static int missing, verifies, errors, stops, calls, dispatches, reply, style;
 static int events, delivered, close107, absent107, badstate, failed_retry, stop_count;
-static int close_during_callback;
+static int close_during_callback, reason, deinit_count, missing_count;
 static struct handle_list *hlist_lookup(int d) {
     assert(d == 0);
     return missing ? NULL : &session;
@@ -22,7 +22,16 @@ static void capture(int priority, const char *fmt, ...) {
     va_start(ap, fmt);
     vsnprintf(line,sizeof(line),fmt,ap);
     va_end(ap);
-    if(strstr(line,":error: 107:")) verifies++;
+    if(strstr(line,"listener_acquire ")) {
+        assert(!reason && !verifies);
+        if(strstr(line,"listener_acquire domain=0 reason=deinit")) reason=1;
+        else if(strstr(line,"listener_acquire domain=0 reason=missing")) reason=2;
+        else abort();
+    }
+    if(strstr(line,":error: 107:")) {
+        assert(!OBSERVE || reason);
+        verifies++;
+    }
 }
 #undef syslog
 #define syslog capture
@@ -71,7 +80,7 @@ static void run(int closing, int absent, int response) {
     assert(!fastrpc_session_get(0) && !fastrpc_session_get(0));
     missing=absent;
     if(closing) session.state=FASTRPC_DOMAIN_STATE_DEINIT;
-    calls=dispatches=errors=stops=verifies=0;
+    calls=dispatches=errors=stops=verifies=reason=0;
     reply=response;
     listener(&me);
     eventfd_t v;
@@ -88,6 +97,9 @@ static void run(int closing, int absent, int response) {
     if(response==70) failed_retry+=errors;
     if(response==DSP_AEE_EOFFSET+AEE_EBADSTATE) badstate+=errors;
     int at_close=closing || close_during_callback;
+    assert(reason==(OBSERVE && !response ? (absent ? 2 : at_close) : 0));
+    deinit_count+=reason==1;
+    missing_count+=reason==2;
     assert(stops==(PATCHED && at_close && !response && !absent));
     assert(verifies==(!response && (absent || (at_close && !PATCHED))));
     assert(dispatches==(!response && !closing && !absent));
@@ -110,8 +122,8 @@ int main(void) {
             close_during_callback=0;
         }
     assert(!pthread_mutex_destroy(&session.mut));
-    printf("%s,%d,%d,%d,%d,%d,%d,%d\n",PATCHED?"candidate":"baseline",events,
-           delivered,close107,absent107,badstate,failed_retry,stop_count);
+    printf("%s,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",OBSERVE?"observe":PATCHED?"candidate":"baseline",events,
+           delivered,close107,absent107,badstate,failed_retry,stop_count,deinit_count,missing_count);
 }
 """
 
@@ -125,11 +137,14 @@ with tempfile.TemporaryDirectory() as folder:
     archive = subprocess.check_output(['git','-C',sys.argv[1],'archive',pin,'src/listener_android.c',
                                        'src/fastrpc_apps_user.c','inc'])
     subprocess.run(['tar','-xf','-','-C',tree],input=archive,check=True)
-    print('variant,notifications,dispatches,closing_107,missing_107,bad_state,retry_failure,deinit_stops',flush=True)
-    for patched in (0,1):
+    print('variant,notifications,dispatches,closing_107,missing_107,bad_state,retry_failure,deinit_stops,deinit_seen,missing_seen',flush=True)
+    for patched, observe in ((0,0),(1,0),(0,1)):
         if patched:
             subprocess.run(['patch','-s','--fuzz=0','-p1','-d',tree],
                            input=Path('patches/listener-deinit.patch').read_bytes(),check=True)
+        if observe:
+            subprocess.run(['patch','-s','--fuzz=0','-p1','-d',tree],
+                           input=Path('patches/listener-observe.patch').read_bytes(),check=True)
         loop = (tree/'src/listener_android.c').read_text()
         user = (tree/'src/fastrpc_apps_user.c').read_text()
         code = loop[:loop.index('DECLARE_HASH_TABLE(listener')] + stub
@@ -139,6 +154,6 @@ with tempfile.TemporaryDirectory() as folder:
         exe = tree/'check'
         subprocess.run(['cc','-std=gnu11','-O1','-pthread','-DLE_ENABLE','-DUSE_SYSLOG',
                         '-DENABLE_UPSTREAM_DRIVER_INTERFACE','-DDEFAULT_DOMAIN_ID=3',
-                        f'-DPATCHED={patched}','-I',tree/'inc','-x','c','-','-o',exe],
+                        f'-DPATCHED={patched}',f'-DOBSERVE={observe}','-I',tree/'inc','-x','c','-','-o',exe],
                        input=code,text=True,check=True)
         subprocess.run([exe],timeout=8,check=True)

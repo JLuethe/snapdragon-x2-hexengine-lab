@@ -34,3 +34,17 @@ bash scripts/isolated-run.sh "$N/loop" 2 1 30 taskset -c 0 uclampset -m 0 -M 380
 - When teardown preceded acquisition or began inside a callback, the baseline logged 400 verification errors with code 107. The candidate reached its explicit stop branch 400 times with zero such errors.
 - Both preserved 200 missing-session errors with code 107, 200 active-session DSP bad-state errors and 200 failed-retry errors. Both dispatched 400 callbacks, including 200 that initiated teardown.
 - The earlier concurrent test covers acquisition ordering. This deterministic test covers the rest of the loop through cleanup. Neither demonstrates real transport shutdown, delivery to the journal, domain reinitialization or the DSP's expectations for an outstanding reverse call.
+
+## Observation build for supervised diagnosis
+
+The first device check needs to distinguish DEINIT from a missing handle list while preserving the failure. The optional [observation patch](listener-observe.patch) applies **after** the narrow patch and replaces its successful stop branch. Only on acquisition failure, after releasing the mutex, it logs the domain and the reason returned by the locked check. The original verification error still terminates the listener. The extra logging may change timing after the failed check.
+
+Build privately from the lab root using the variables above. This only compiles the library.
+
+```bash
+bash scripts/isolated-run.sh "$N/observe-build" 3 1 150 taskset -c 0,1 uclampset -m 0 -M 380 env RPC="$RPC" bash scripts/build-deinit.sh "$N/observe-src" observe
+```
+
+The observer compiled at a sampled peak of 37.0°C. The host loop at 42.8°C identified all 400 injected teardown and 200 missing-session cases while retaining every baseline error, callback and event count. The same test checks that the marker precedes the verification failure.
+
+For a future supervised single-domain run, verify the loaded library first. Supply the expected effective domain from the run configuration to `classify(text, expected_domain)` in [shutdown.py](../scripts/shutdown.py) with the complete process journal. The observer requires a single matching marker followed by the listener's 107 between the last skeleton close and listener exit. Treat both `listener_107_deinit` and `listener_107_missing` as failures. Neither authorizes a retry. Missing markers in old logs cannot establish the cause. No installation or hardware run was performed.

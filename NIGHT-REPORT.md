@@ -161,3 +161,7 @@ The interrupted candidate peaked at 1,185,259,520 bytes charged to its service. 
 The overnight list stands at 112/120. Parent task 47 brings the original tracker to 91/120, closing 13 of the 42 originally open objectives. At 17:26 UTC #35252 remained open with one approval and HexEngine #2 had no reviews. No new submission. Storage remaining 142.5 GiB. No benchmark service running.
 
 The eight outstanding items above remain gated by missing historical tokens, unavailable original weights, supervised device work, failed split accuracy and the upstream merge. Start the next supervised session with FastRPC teardown tracing and confirm clean shutdown before DSP comparisons. Check parent memory pressure before loading any models. Keep the upstream CPU generation path enabled.
+
+## 09:28 Pacific checkpoint · FastRPC observation
+
+A [private observation build](patches/listener-deinit.md#observation-build-for-supervised-diagnosis) now distinguishes DEINIT from missing session state without clearing error 107. The simulated loop correctly reported 400 and 200 cases respectively. The journal parser rejected ambiguous cases and reproduced all 31 archived classifications. Sampled peak 42.8°C. No live cause established. The next device test still requires supervision.

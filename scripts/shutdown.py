@@ -8,7 +8,7 @@ ORDER = ('closed module libhex2_skel.so', 'listener thread exiting',
          'close_device_node: closed dev', 'domain_deinit done', 'fastrpc_apps_user_deinit done')
 
 
-def classify(text):
+def classify(text, expected_domain=None):
     if len(set(re.findall(r'hex2_main\[(\d+)\]', text))) != 1:
         return 'ambiguous_pid'
     lines = text.splitlines()
@@ -23,6 +23,22 @@ def classify(text):
         return 'unexpected_order'
     errors = [i for i, line in enumerate(lines)
               if re.search(r'\berror\b|device lost|subsystem restart|munmap failed', line, re.I)]
+    markers = [i for i, line in enumerate(lines) if 'listener_acquire' in line]
+    if markers:
+        if len(markers) != 1 or len(errors) != 1 or expected_domain is None:
+            return 'investigate'
+        marker, failure = markers[0], errors[0]
+        if not close < marker < failure < listener:
+            return 'investigate'
+        if not all(re.search(r'hex2_main\[\d+\]', lines[i])
+                   for i in [*positions, marker, failure]):
+            return 'investigate'
+        match = re.search(r'listener_android\.c:\d+:listener_acquire domain=(\d+) '
+                          r'reason=(deinit|missing)$', lines[marker])
+        if not match or int(match[1]) != expected_domain or not re.search(
+                r'listener_android\.c:\d+::error: 107: AEE_SUCCESS == nErr$', lines[failure]):
+            return 'investigate'
+        return 'listener_107_' + match[2]
     if not errors:
         return 'no_error_seen'
     if len(errors) == 1 and close < errors[0] < listener and re.search(

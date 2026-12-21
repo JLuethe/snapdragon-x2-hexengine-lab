@@ -1,0 +1,16 @@
+--- a/src/listener_android.c
++++ b/src/listener_android.c
+@@ -190,10 +190,9 @@
+     /* next2 can succeed while domain_deinit is waiting to join us. */
+     bool deinitializing = false;
+     nErr = fastrpc_listener_get(domain, &deinitializing);
+-    if (nErr == AEE_ENOTINITIALIZED && deinitializing) {
+-      FARF(RUNTIME_HIGH, "Listener stopping during deinit of domain %d", domain);
+-      nErr = AEE_SUCCESS;
+-      goto bail;
++    if (nErr == AEE_ENOTINITIALIZED) {
++      VERIFY_EPRINTF_ALWAYS("listener_acquire domain=%d reason=%s", domain,
++                            deinitializing ? "deinit" : "missing");
+     }
+     VERIFY(AEE_SUCCESS == nErr);
+     ref = 1;

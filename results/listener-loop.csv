@@ -1,3 +1,4 @@
-variant,notifications,dispatches,closing_107,missing_107,bad_state,retry_failure,deinit_stops
-baseline,1200,400,400,200,200,200,0
-candidate,1200,400,0,200,200,200,400
+variant,notifications,dispatches,closing_107,missing_107,bad_state,retry_failure,deinit_stops,deinit_seen,missing_seen
+baseline,1200,400,400,200,200,200,0,0,0
+candidate,1200,400,0,200,200,200,400,0,0
+observe,1200,400,400,200,200,200,0,400,200
