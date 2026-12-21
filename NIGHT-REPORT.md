@@ -133,3 +133,9 @@ The [updated evaluator](https://github.com/JLuethe/nemotron-cascade-3-snapdragon
 ## 09:11 Pacific follow-up · Selective diagnostic
 
 The [extended private build](results/trace-preflight.md#block-26-output-check) covers block 26 input, normalization and output. Host and DSP library linked with the expected import set. Offline checks detected unpatched inputs and rejected five malformed captures. No device session ran. Peak 41.7°C. N093 and N094 remain pending supervised measurements.
+
+## 09:14 Pacific follow-up · Multi-model CPU runtime
+
+Parent objective 50 passed, bringing the parent tracker to 89 of 120. The overnight count remains 112 of 120. The [same library](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/8ad2e26/SME-REPACK.md) handled both Qwen2.5 and an isolated Llama 3.2 1B Q4_K_M fixture. The latter was requantized locally from Q4_0. Its 24 full logit arrays matched stock on the identical fixture. This does not establish quality relative to the source model.
+
+On cores 6–9, four capped threads, four alternating pairs and FP16 KV, the Llama fixture improved from 148.48 to 174.63 prompt tokens/s at pp128. Paired median +17.34%, range +17.22% to +18.21%. The tg8 median moved from 51.83 to 51.68 tokens/s, with all four pairs slightly slower. No default changed. Peak 51.3°C. The private fixture remains on disk with 142.5 GiB free. At 17:11 UTC both PRs remained open, with one approval on #35252.
