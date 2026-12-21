@@ -177,3 +177,7 @@ The [Cascade checker](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/b
 ## 09:34 Pacific checkpoint · VTCM
 
 [Extended weight-ring tracing](results/trace-preflight.md#weight-ring-reuse-across-inputs) now measures each slot separately so a future trace can distinguish shared target addresses from gaps between transfers. Private host and DSP build and import checks passed. Seven parser tests passed. Peak 37.8°C and 142.4 GiB free. N094 still needs a supervised capture. Both upstream PRs remained open at 17:32 UTC.
+
+## 14:09 Pacific supervised follow-up · FastRPC
+
+[Live observation](patches/listener-deinit.md#supervised-observation-on-december-21) established that the listener saw DEINIT under the mutex in one error 107 shutdown. After resolving a private build's shell lookup failure, the DSP returned all 12 vectors byte-identical to the prior capture. Process exit zero masked the journal failure. Device work stopped at that point. Peak 45.9°C, 142.4 GiB free. No candidate fix or additional accelerator test ran. Both upstream requests remained open at 22:08 UTC.

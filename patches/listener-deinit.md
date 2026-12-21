@@ -48,3 +48,21 @@ bash scripts/isolated-run.sh "$N/observe-build" 3 1 150 taskset -c 0,1 uclampset
 The observer compiled at a sampled peak of 37.0°C. The host loop at 42.8°C identified all 400 injected teardown and 200 missing-session cases while retaining every baseline error, callback and event count. The same test checks that the marker precedes the verification failure.
 
 For a future supervised single-domain run, verify the loaded library first. Supply the expected effective domain from the run configuration to `classify(text, expected_domain)` in [shutdown.py](../scripts/shutdown.py) with the complete process journal. The observer requires a single matching marker followed by the listener's 107 between the last skeleton close and listener exit. Treat both `listener_107_deinit` and `listener_107_missing` as failures. Neither authorizes a retry. Missing markers in old logs cannot establish the cause. No installation or hardware run was performed.
+
+## Supervised observation on December 21
+
+The private observer reproduced **error 107 with DEINIT set** on one Qwen2.5 A/B/A session. The listener reported the state sampled under the domain mutex after next2 returned successfully. The module had closed with zero open handles. The classifier saw exactly one reason marker and one verification failure on effective domain 100000 before listener exit. This distinguishes the DEINIT branch from the missing handle list branch in this run. It does not establish that all prior failures had the same cause or that discarding a pending reverse request is safe.
+
+The clean observer build originally failed before opening the module with 0x80000580. Its compiled shell search path lacked the private CDSP directory embedded in the working library. The ADSP library environment variable alone did not resolve that lookup. The first PID capture also used an inline shell expression that systemd expanded. The journal was recovered by time and program name. For the corrected setup a separate launcher file recorded its PID before exec. In a fresh private working directory a symlink pointed to the existing trusted fastrpc_shell_unsigned_3. The loader resolved the observer via a process-local library path. No system files, firmware or kernel changed.
+
+The supervised diagnostic used the [persistent host](../scripts/persistent-host.py), upstream skeleton, 64 input IDs, CPU fraction zero, INT8 output head and a 4096 context. Only PCs 0 and 1 were captured in both phases for each of three inputs. The isolated guard used cores 0–3, utilization clamp 380, a 5 GiB memory ceiling and 35 second timeout. Preflight 40.7°C, sampled peak 45.9°C, peak service memory 742,936,576 bytes, zero memory high or OOM events. Process exit was zero. All 12 vectors matched the archived run byte for byte. The journal failure stopped further hardware tests.
+
+[Relative journal timestamps](../results/observed-close.csv) use journal reception time on the monotonic clock. These offsets describe event ordering and include logging overhead. They do not measure time spent holding the mutex. To reproduce the offline check, save the per-PID journal from the same boot with journalctl JSON output including MESSAGE and _PID as events.jsonl alongside pid, exit, out and the 12 vectors. Run [observed-close.py](../scripts/observed-close.py) with the observation and reference directories under the guard. Successful analysis means the failure was reproduced.
+
+| Artifact | SHA-256 |
+|---|---|
+| Host | 46d84db496fe4c357b4ca44869806aecb4b3b3a3433ed15a6790782b80e489e9 |
+| Observer | e7c249f834203c64303e391d70dbfc8edc766cac1c9100ee8fc446a5e508f526 |
+| DSP skeleton | 52df89152c78fab50d0902fa7853c9057cbb71a4169df3091a3c0cc166c8a0ad |
+
+The correction remains untested on hardware. A separate supervised test should keep a visible marker on the candidate stop branch, preserve unrelated failures and compare the same 12 vectors. A quiet journal alone cannot prove that the branch executed.
