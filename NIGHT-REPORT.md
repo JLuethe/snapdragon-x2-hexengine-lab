@@ -64,7 +64,7 @@ The selector permits an independently validated CPU alternative only during conf
 | Items | Missing evidence and next step |
 |---|---|
 | N013 | Neither historical V2a log stored full generated IDs. The new evaluator can capture them for future comparisons. |
-| N076 | Ten offline SPIR-V variants explain plausible precision paths. Capture pipeline identity per projection to verify live selection. |
+| N076 | Direct and fallback SPIR-V variants audited. Capture the selected shader key per projection to verify live selection. |
 | N077 | Original Q4_K_M tensor types recovered. V2a matched V2b for both sampled matrices. Actual Q4_K_M pipeline identities and numerical outputs remain unavailable. |
 | N092–094 | Matched HMX/HVX inputs, selective DSP intermediate output and live allocator high-water marks require new instrumentation and supervised validation after shutdown diagnosis. |
 | N098 | Four-layer correctness failed. Capture paired logits and isolate all three changed choices with fixed CPU dispatch before timing full generation. |
@@ -149,3 +149,7 @@ The stock Qwen2.5 check completed. The combined candidate stopped before its fir
 ## 09:18 Pacific follow-up · Memory pressure evidence
 
 The interrupted candidate peaked at 1,185,259,520 bytes charged to its service. The service recorded zero high, maximum, OOM and OOM-kill events. The 12.4% reading belonged to its shared parent. The available record cannot identify which process caused the stalls. No retry. [The updated guard](ISOLATION.md#memory-pressure-history) now keeps the last 61 memory checks per case, including host and ancestor readings. All 37 tests passed at a sampled peak of 44.8°C. The test service produced nine local samples. All stop thresholds remain unchanged.
+
+## 09:22 Pacific follow-up · Vulkan precision
+
+[Direct quantized matrix shader audit](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/8322407/VULKAN-PRECISION.md#direct-quantized-matrix-shaders) validated 12 offline specializations. Mixed dot products can return FP32 and then round to FP16. The new private diagnostic captures a shader identifier alongside the pipeline name. The parser accepted 24 synthetic dispatches and rejected 12 malformed sets. Peak 45.5°C. N076 and N077 still lack per-dispatch device records.
