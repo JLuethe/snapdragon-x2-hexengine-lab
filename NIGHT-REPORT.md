@@ -47,7 +47,7 @@ The selector permits an independently validated CPU alternative only during conf
 
 ## Morning closeout · December 21, 2026
 
-[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. Of the 120 overnight items, 109 have evidence at the requested scope and 11 remain open. Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
+[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. Of the 120 overnight items, 111 have evidence at the requested scope and 9 remain open. Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
 
 ### Additional measurements
 
@@ -65,10 +65,8 @@ The selector permits an independently validated CPU alternative only during conf
 |---|---|
 | N013 | The archive lacks complete prior V2a token IDs. Preserve the new baseline for future comparisons. |
 | N059 | No SME variant passed the selection criteria. Retain repacking until a candidate wins. |
-| N071 | Old Vulkan failures lack margins. Capture logits and operation IDs on a supervised repeat. |
 | N076 | Ten offline SPIR-V variants explain plausible precision paths. Capture pipeline identity per projection to verify live selection. |
 | N077 | V2a matched V2b for both sampled matrices. The original Q4_K_M comparison needs unavailable baseline evidence. |
-| N087 | The historical draft estimate includes scheduling in residual time. Separate verification timing is missing. |
 | N092–094 | Matched HMX/HVX inputs, selective DSP intermediate output and live allocator high-water marks require new instrumentation and supervised validation after shutdown diagnosis. |
 | N098 | Four-layer correctness failed. Resolve the remaining divergence with fixed CPU dispatch before timing full generation. |
 | N114 | Argsort remains gated on #35252 merging and contribution conditions. |
@@ -88,3 +86,10 @@ The [narrow FastRPC candidate](patches/listener-deinit.md) built from clean sour
 ### 08:34 Pacific checkpoint
 
 The [Inkling depth harness](https://github.com/JLuethe/a16-inkling-2-mini-base/commit/e15c26d) linked with separate draft, verifier and recovery timers. The cost calculation passed a synthetic example and five rejection checks. The [Vulkan diagnostic](https://github.com/JLuethe/snapdragon-x2-opencl-lab/commit/90e4e22) linked both dispatch markers. Its report paired 24 synthetic markers and rejected six malformed sets. These tools still need guarded measurements. The highest observed sample in this follow-up was 53.2°C during compilation. No additional overnight boxes closed. Both upstream requests were unchanged at 16:22 and 16:34 UTC.
+
+## 08:43 Pacific follow-up · 111 of 120
+
+- N071 [ranked 277 failed Vulkan steps](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/930dc0e/VULKAN-PRECISION.md) by winner change, CPU gap and error with the requested layers and projection family. CPU-only reconstruction reproduced all eight previously recorded control gaps. Across six main policies, 28 of 32 changed winners passed that step's NMSE threshold. All flips occurred below a CPU top-two gap of 0.25. This retrospective finding cannot certify a deployment threshold.
+- N087 [measured draft and verification phases](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/6e9953e/benchmarks/SPECULATION.md) on a Llama 3.2 1B Q4_0 CPU control. On one repetition prompt, depth one already won. Depth five gave 1.569× median decode throughput (1.565–1.577× across four paired trials) and all 24 speculative sequences matched. The separate Inkling estimate suggests depth two on repetition from two historical schedules and new vocabulary-only proposal measurements. No full Inkling load was attempted. The 1B width effects caution against extrapolating a linear fit.
+- Reasoning failed in a separate mixed smoke test at depth one. The harness aborted and the run was excluded from speed claims. A teacher-forced CPU diagnostic isolated the first winner change at token 24. Changing the rejected ID left the mismatch intact. Recomputing the committed row after rejection restored all four 64-token independent sequences in one CPU check. Prose slowed down. Keep serial decoding as default.
+- Peak 50.9°C for these new CPU checks, 143.3 GiB free. Both PRs remained open at 16:43 UTC. GPU and DSP testing stayed stopped.

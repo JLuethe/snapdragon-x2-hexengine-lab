@@ -93,7 +93,7 @@ Use a separate run directory per experiment. Record revision, model digest, prom
 - [x] N070 Prepare identical short CPU, Vulkan and OpenCL inputs and correctness thresholds.
 
 ## 8. Vulkan and bounded GPU validation · parents 18, 19, 69, 70
-- [ ] N071 Re-rank prior Vulkan failures by layer, logit margin and operation.
+- [x] N071 Re-rank prior Vulkan failures by layer, logit margin and operation.
 - [x] N072 Compare attention-only, feed-forward-only and combined FP32 failure sets.
 - [x] N073 Select a small precision mask on training cases and hold back independent prompts.
 - [x] N074 Verify the CPU handoff harness restores positions and state consistently.
@@ -111,7 +111,7 @@ Use a separate run directory per experiment. Record revision, model digest, prom
 - [x] N084 Reduce the previous token-55 snapshot mismatch to a minimal offline regression.
 - [x] N085 Verify rollback after rejection at the first, middle and final proposal position.
 - [x] N086 Replay acceptance by prose, code and reasoning on unseen examples.
-- [ ] N087 Estimate break-even depth from measured draft and verification times.
+- [x] N087 Estimate break-even depth from measured draft and verification times.
 - [x] N088 Prototype CPU draft and GPU verification scheduling with simulated latency.
 - [x] N089 Prototype NPU draft and CPU verification with cancellation and backpressure.
 - [x] N090 Compare parallel draft policies in simulation, recording duplicated work and memory.
