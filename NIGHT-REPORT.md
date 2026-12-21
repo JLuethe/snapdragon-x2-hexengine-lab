@@ -33,7 +33,7 @@ The growth column gives the additional disk budget passed to the guard, includin
 - [Inkling](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/111a33e/benchmarks/REUSE.md) matched all logits over 128 generated tokens. Weighted routing reached 8.196 vs 8.134 tokens/s generic (+0.76%). Adding hints gave 8.187. Two timed repetitions per mode on one story justify further tests only.
 - [Qwen4](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/57fac64/accelerators/THREAD-DRIFT.md) matched just one of four short optimized CPU continuations on the four-layer split. The split added a median 9.36 ms. CPU prefill thread count alone explained two changed continuations. A private single-row Q8_0 control on recurrent gate projections restored exact CPU score agreement in 40/40 arrays vs 0/40 across thread settings. Median prefill cost change was +0.825 ms (−0.499 to +5.617 ms). Recheck the remaining difference with matched CPU dispatch before extending the split.
 - [HexEngine first disagreements](results/branch-ranks.csv) use the same saved prefix for CPU and device and both full vocabulary distributions. In eight of ten cases the winners traded first and second place. In the museum case the device winner ranked third on CPU and the CPU winner fifth on device. Median top-100 overlap was 95, median total variation 0.0621. These are replays. The quantizer passed zero, tie and ±1,040,384 fixtures.
-- [SME](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/3cece82/SME-K.md) passed 6,802 additional reference comparisons. The isolated Qwen2.5 configuration lost 30.59% on pp128 and 25.60% on tg8 against repacking in four alternating pairs. Keep upstream defaults.
+- Earlier [SME panel](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/3cece82/SME-K.md) passed 6,802 additional reference comparisons. The isolated Qwen2.5 configuration lost 30.59% on pp128 and 25.60% on tg8 against repacking in four alternating pairs. Keep upstream defaults.
 - [Rusticl event chaining](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/3cece82/results/dot-events-repeat.csv) matched the integer reference on all 28 batches. The packed twelve-command median fell from 1.975 to 0.608 ms over six rounds. This measures a short microbenchmark. Rusticl still warns about libclc. No resident attention experiment was attempted.
 - Last PR check at 15:47 UTC showed both requests still open with no review changes. The highest recorded temperature across the session was 67.4°C. After recovery the discarded overlap reached 62.5°C and clean runs reached 57.9°C. The last storage check reported 143.4 GiB available.
 
@@ -47,7 +47,7 @@ The selector permits an independently validated CPU alternative only during conf
 
 ## Morning closeout · December 21, 2026
 
-[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. Of the 120 overnight items, 111 have evidence at the requested scope and 9 remain open. Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
+[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. Of the 120 overnight items, 112 have evidence at the requested scope and 8 remain open. Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
 
 ### Additional measurements
 
@@ -55,7 +55,7 @@ The selector permits an independently validated CPU alternative only during conf
 - [Qwen4](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/3918c7d/accelerators/MULTI.md) staged 1.625 MiB across four layers. Both held-out cases failed continuation agreement. The latency replay rejected the split. No host import or real overlapping expert execution was demonstrated.
 - [Vulkan](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/2c52f09/VULKAN-PRECISION.md) passed the strict precision gate on just one of four held-out prompts with blocks 3, 5 and 13. Reject this mask. For the V2a SSM projection at width 64 including transfers with resident weights, Vulkan took 1.28–1.34 ms, OpenCL 3.16–9.73 ms and CPU 10.08–10.10 ms. Vulkan also had higher NMSE than OpenCL (0.000101 versus 0.0000142). These are two run medians per backend on one matrix.
 - [OpenCL](https://github.com/JLuethe/snapdragon-x2-opencl-lab/commit/b99e823) matched the synchronous control at widths 1, 16 and 64 with a Q8 upload event. Discarded an initial trace with two backend libraries loaded. A single-module 15-layer, 64-ID probe without GPU attention recorded 168 projection rows across 56 groups. K and V crossed a graph boundary from Q despite the shared address. Keep separate packed buffers. Prompt NMSE was 0.000151 and next-step NMSE zero. No model speedup claimed.
-- [SME](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/b9797ba/SME-K.md) lost to repacking in all 20 shape comparisons including eight held out. The isolated opt-in panel remains experimental.
+- Earlier [SME panel](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/b9797ba/SME-K.md) lost to repacking in all 20 shape comparisons including eight held out. The isolated opt-in panel remains experimental.
 - [Short Llama 1B CPU runs](results/short-cpu.csv) used forward and reverse orders, eight samples per process and two processes per setting. With four workers, increasing the utilization cap from 340 to 420 moved pp128 from 204.13 to 255.54 tokens/s and tg32 from 62.16 to 71.51. At 420 the two process medians spanned 255.23–255.86 and 71.38–71.64 respectively. Two workers at 420 gave 128.20 and 40.98. Peak 56.7°C. Longer steady-state limits and joules per token remain unknown.
 - [Inkling](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/3de1c4d/benchmarks/SPECULATION.md) scheduling and acceptance simulations do not establish device gains. A supplementary hint validation stopped on memory pressure at 10.59% and 43.2°C with zero cgroup OOM kills. Its new bounds checks compiled but full inference remains unvalidated. The [rollback control](results/draft-gates.md) verified discarded-token independence in six Qwen2.5 trials. Changing batch shape still changed logits.
 
@@ -64,14 +64,13 @@ The selector permits an independently validated CPU alternative only during conf
 | Items | Missing evidence and next step |
 |---|---|
 | N013 | The archive lacks complete prior V2a token IDs. Preserve the new baseline for future comparisons. |
-| N059 | No SME variant passed the selection criteria. Retain repacking until a candidate wins. |
 | N076 | Ten offline SPIR-V variants explain plausible precision paths. Capture pipeline identity per projection to verify live selection. |
 | N077 | V2a matched V2b for both sampled matrices. The original Q4_K_M comparison needs unavailable baseline evidence. |
 | N092–094 | Matched HMX/HVX inputs, selective DSP intermediate output and live allocator high-water marks require new instrumentation and supervised validation after shutdown diagnosis. |
 | N098 | Four-layer correctness failed. Resolve the remaining divergence with fixed CPU dispatch before timing full generation. |
 | N114 | Argsort remains gated on #35252 merging and contribution conditions. |
 
-The older extended checklist still lacks the original event timestamps for I02. No calibrated power samples, replacement weights or previously unstable GPU runs were used. Local case directories retain raw outputs and logs. Published files contain summaries and numeric samples. The last storage reading was 143.4 GiB free. The highest recorded sample remains 67.4°C with the interruption gap described above.
+The older extended checklist still lacks the original event timestamps for I02. No calibrated power samples, replacement weights or previously unstable GPU runs were used. Local case directories retain raw outputs and logs. Published files contain summaries and numeric samples. At this checkpoint storage was 143.4 GiB free. The highest recorded sample remains 67.4°C with the interruption gap described above.
 
 ### GitHub
 
@@ -93,3 +92,16 @@ The [Inkling depth harness](https://github.com/JLuethe/a16-inkling-2-mini-base/c
 - N087 [measured draft and verification phases](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/6e9953e/benchmarks/SPECULATION.md) on a Llama 3.2 1B Q4_0 CPU control. On one repetition prompt, depth one already won. Depth five gave 1.569× median decode throughput (1.565–1.577× across four paired trials) and all 24 speculative sequences matched. The separate Inkling estimate suggests depth two on repetition from two historical schedules and new vocabulary-only proposal measurements. No full Inkling load was attempted. The 1B width effects caution against extrapolating a linear fit.
 - Reasoning failed in a separate mixed smoke test at depth one. The harness aborted and the run was excluded from speed claims. A teacher-forced CPU diagnostic isolated the first winner change at token 24. Changing the rejected ID left the mismatch intact. Recomputing the committed row after rejection restored all four 64-token independent sequences in one CPU check. Prose slowed down. Keep serial decoding as default.
 - Peak 50.9°C for these new CPU checks, 143.3 GiB free. Both PRs remained open at 16:43 UTC. GPU and DSP testing stayed stopped.
+
+## 08:55 Pacific follow-up · 112 of 120
+
+N059 passed with an [opt-in SME kernel using upstream repacked weights](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/0548f36/SME-REPACK.md). Batching eight integer products together and keeping the scale and minimum reductions separate preserved the reference results. All 20 graph shapes and 40 additional boundary and fallback cases matched. Across two CPU configurations, all 48 Qwen2.5 logit vectors matched byte for byte on control, prose and code inputs.
+
+Four alternating pairs per group measured Qwen2.5 1.5B Q4_K_M with FP16 KV, four threads, 128 prompt tokens and eight decode tokens. Changes below are medians of paired ratios.
+
+| Cores | Utilization cap | Stock prompt tok/s | SME prompt tok/s | Prompt change and range | Decode change |
+|---|---:|---:|---:|---:|---:|
+| 6–9 | 340 | 87.94 | 99.66 | +13.33% (+10.59% to +14.46%) | −0.11% |
+| 0–3 | 380 | 76.13 | 102.39 | +34.49% (−8.60% to +35.68%) | −0.22% |
+
+The first 0–3 pair regressed in both phases for an unknown reason. Keep the default unchanged pending another compatible model and longer trials. Peak for this series was 52.3°C. Recorded overnight maximum remains 67.4°C with the capture gap above. Free storage was 143.2 GiB. No further accelerator jobs ran. At 16:54 UTC #35252 remained open with one approval and HexEngine #2 remained open without a review.

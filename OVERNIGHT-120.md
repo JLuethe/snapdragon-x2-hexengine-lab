@@ -77,7 +77,7 @@ Use a separate run directory per experiment. Record revision, model digest, prom
 - [x] N056 Extend IQ4_XS tests to odd tails and non-contiguous strides.
 - [x] N057 Prototype separate prompt and decode dispatch paths with an upstream fallback.
 - [x] N058 Fit a shape selector on training shapes and evaluate withheld shapes.
-- [ ] N059 Build the best passing candidate in an isolated runtime with an opt-in flag.
+- [x] N059 Build the best passing candidate in an isolated runtime with an opt-in flag.
 - [x] N060 Compare against upstream repacking under matching cores, threads and prompts.
 
 ## 7. OpenCL engineering · parents 62, 63, 66, 68–70
