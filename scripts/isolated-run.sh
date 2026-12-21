@@ -24,9 +24,20 @@ systemd-run --user --quiet --collect --wait --unit="$unit" --working-directory="
     --setenv=OPENBLAS_NUM_THREADS=1 --setenv=OMP_NUM_THREADS=1 \
     bash -c '
         dest=$1; shift
+        group="/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)"
+        # Snapshot outside the sampling loop, including after a guarded stop.
+        pressure_snapshot() {
+            local name
+            for name in memory.stat io.pressure; do
+                if [[ -r "$group/$name" ]]; then
+                    cat "$group/$name" >"$dest/$name.$1"
+                fi
+            done
+        }
+        pressure_snapshot before
         rc=0
         python3 "$@" || rc=$?
-        group="/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)"
+        pressure_snapshot after
         cat "$group/memory.peak" >"$dest/memory-peak"
         cat "$group/memory.events" >"$dest/memory-events"
         echo "$rc" >"$dest/exit.tmp"
