@@ -185,3 +185,7 @@ The [Cascade checker](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/b
 ## 14:11 Pacific supervised follow-up · FastRPC correction
 
 [One live candidate session](patches/listener-deinit.md#supervised-correction-test-on-december-21) took the explicit DEINIT stop branch and completed shutdown without error 107. All 12 vectors matched the observer byte for byte. Peak 49.8°C, 142.4 GiB free. Five offline negative checks passed. This was an isolated library test. Restart and multiple-handle behavior remain unverified.
+
+## 14:13 Pacific supervised follow-up · Repeatability
+
+The [shutdown series](patches/listener-deinit.md#repeated-supervised-shutdown-tests) stopped after two of ten sessions. One clean shutdown, then DSP bad state 0x8000040d. Neither took the error 107 correction branch. Both matched all 12 vectors, with no memory pressure events. Peak 50.5°C on device and 51.3°C during offline verification. No further device runs. Keep the correction private pending investigation of the separate failure.

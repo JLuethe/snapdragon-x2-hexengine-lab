@@ -1,0 +1,3 @@
+case,status,deinit_stop,matching_vectors,start_c,peak_c,memory_peak_bytes,stop_us,badstate_us,listener_exit_us,library_done_us
+1,clean,0,12,47.5,47.5,739606528,,,200,4586
+2,badstate,0,12,50.5,50.5,801689600,,257,383,3178

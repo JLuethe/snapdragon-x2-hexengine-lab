@@ -90,3 +90,18 @@ python3 scripts/check-marked-close.py "$C" "$O"
 ```
 
 Five negative checks rejected a missing, duplicate or wrong-domain marker, an injected error 107 and a one-bit vector change. One successful shutdown does not establish reliability across restarts or multiple handles. Check those cases and the reverse-call contract before proposing adoption.
+
+## Repeated supervised shutdown tests
+
+The [ten-session series](../results/repeated-close.csv) stopped after session two on December 21. Both processes exited zero, used identical host, marked library and skeleton hashes, and produced all 12 vectors byte-identical to the observer in each session. Neither journal contained the DEINIT stop marker. Only the earlier single candidate test positively demonstrated the corrected branch.
+
+| Session | Shutdown | Matching vectors | Sampled peak |
+|---|---|---:|---:|
+| 1 | Clean, no marker | 12/12 | 47.5°C |
+| 2 | DSP bad state 0x8000040d | 12/12 | 50.5°C |
+
+The second journal reported zero handles at module close, the bad-state error at +257 µs, listener exit at +383 µs and library deinitialization at +3,178 µs. These are monotonic journal reception offsets. No memory pressure events were recorded by either service. The remaining eight sessions were skipped. No retry.
+
+At cee3789f, the listener logs this failure at the bail path only when is_process_exiting returns false, which requires observing INIT under the domain lock. The next2 calls can report DSP_AEE_EOFFSET + AEE_EBADSTATE before acquiring the next session reference. In domain_deinit, the host invokes adsp_current_process1_exit or adsp_current_process_exit before setting DEINIT. A response during that interval is plausible. The saved journal cannot identify when the exit request began or which next2 call returned the error. The [older archive](../results/shutdown.json) also contains this error. Keep it visible. Instrument request entry, return, state transition and both listener return sites before considering a separate fix.
+
+For offline verification under the guard, run `python3 scripts/repeat-close.py CASE OBSERVER` with the same artifacts as the first marked case plus journal, log and memory-events and memory-peak files from the isolated runner. The verifier distinguishes a clean session without a marker from a confirmed stop. The default rejected session two. The explicit offline option `--audit-badstate` exports its measurements and exits with status 2. A failed shutdown remains a stop condition.
