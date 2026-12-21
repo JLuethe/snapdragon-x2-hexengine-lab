@@ -18,3 +18,19 @@ The clean CDSP library linked at 39.9°C peak. The [CPU fixture](../scripts/test
 [Recorded counts](../results/deinit.csv) at 42.0°C peak show 2,762 errors in 2,762 baseline shutdown-first cases and zero in 2,689 candidate shutdown-first cases. Scheduling changes the totals. These counts describe the constructed fixture only. They do not estimate real-world frequency or prove every reverse request may be discarded during close.
 
 Before upstream submission verify the shutdown contract, capture a supervised session with domain-state logging, verify restart and legitimate error reporting through the real logger, and test multiple handles. No DSP run was attempted with this candidate. AI-assisted draft.
+
+## Full listener loop and exit notification
+
+[listener-loop.py](../scripts/listener-loop.py) extracts the complete listener function, reference routines and process-exit check from the same pinned archive. It compiles twice against the original headers, applying the narrow patch for the second build. It uses real nonblocking Linux event descriptors and intercepts syslog and FARF calls before delivery. The domain lookup, state transitions, next2 replies and zero-argument callback are simulated. No DSP or FastRPC library is loaded.
+
+Run from the lab root with a fresh private destination under N.
+
+```bash
+bash scripts/isolated-run.sh "$N/loop" 2 1 30 taskset -c 0 uclampset -m 0 -M 380 python3 scripts/listener-loop.py "$RPC/../.."
+```
+
+[Observed counts](../results/listener-loop.csv) at 40.9°C peak cover 100 repetitions per handle mode for each of six cases. Both versions delivered exactly one 0xff event per invocation across 1,200 invocations and invalidated the listener handle. Two pre-existing references survived every exit and were released afterwards. A successful callback held a third reference until the next iteration.
+
+- When teardown preceded acquisition or began inside a callback, the baseline logged 400 verification errors with code 107. The candidate reached its explicit stop branch 400 times with zero such errors.
+- Both preserved 200 missing-session errors with code 107, 200 active-session DSP bad-state errors and 200 failed-retry errors. Both dispatched 400 callbacks, including 200 that initiated teardown.
+- The earlier concurrent test covers acquisition ordering. This deterministic test covers the rest of the loop through cleanup. Neither demonstrates real transport shutdown, delivery to the journal, domain reinitialization or the DSP's expectations for an outstanding reverse call.

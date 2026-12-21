@@ -109,3 +109,7 @@ The first 0–3 pair regressed in both phases for an unknown reason. Keep the de
 ## 08:57 Pacific follow-up · Qwen4 accuracy
 
 [First divergent tokens](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/ff9c173/accelerators/THREAD-DRIFT.md) were all second choices under CPU replay, with gaps of 0.112, 0.252 and 1.075 logits. Investigate prompt 3 first. The two-thread control did not reproduce this change. The paired score capture host compiled and the analysis passed a saved CPU pair and rejected corrupt data. Peak for the follow-up was 43.2°C. N098 remains gated on supervised device diagnosis and a passing accuracy comparison.
+
+## 08:59 Pacific follow-up · FastRPC
+
+The [listener loop test](patches/listener-deinit.md#full-listener-loop-and-exit-notification) verified real Linux exit notifications with simulated DSP replies. Each build signaled 1,200 times. The candidate removed all 400 teardown verification errors while preserving 200 missing-session errors, 200 bad-state errors and 200 failed retries. Peak 40.9°C for the final fixture. The earlier five-case fixture peaked at 43.6°C. Device supervision is still required. No installed libraries changed.
