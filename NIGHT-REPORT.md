@@ -47,7 +47,7 @@ The selector permits an independently validated CPU alternative only during conf
 
 ## Morning closeout · December 21, 2026
 
-[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. Of the 120 overnight items, 112 have evidence at the requested scope and 8 remain open. Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
+[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. After the supervised follow-up, 115 of 120 overnight items have evidence at the requested scope and 5 remain open. See the [five-task tracker](ACCELERATION.md). Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
 
 ### Additional measurements
 
@@ -66,7 +66,6 @@ The selector permits an independently validated CPU alternative only during conf
 | N013 | Neither historical V2a log stored full generated IDs. The new evaluator can capture them for future comparisons. |
 | N076 | Direct and fallback SPIR-V variants audited. Capture the selected shader key per projection to verify live selection. |
 | N077 | Original Q4_K_M tensor types recovered. V2a matched V2b for both sampled matrices. Actual Q4_K_M pipeline identities and numerical outputs remain unavailable. |
-| N092–094 | Matched HMX/HVX inputs, selective DSP intermediate output and live allocator high-water marks require new instrumentation and supervised validation after shutdown diagnosis. |
 | N098 | Four-layer correctness failed. Capture paired logits and isolate all three changed choices with fixed CPU dispatch before timing full generation. |
 | N114 | Argsort remains gated on #35252 merging and contribution conditions. |
 
@@ -193,3 +192,9 @@ The [shutdown series](patches/listener-deinit.md#repeated-supervised-shutdown-te
 ## 14:18 Pacific supervised follow-up · Last-handle correction
 
 The [second FastRPC candidate](patches/listener-deinit.md#last-handle-exit-candidate) completed 10/10 independent Qwen2.5 sessions with 120/120 identical vectors. Five took the DEINIT branch. Five retained a bad-state diagnostic alongside a successful final exit. Both handles closed successfully in a separate two-handle probe. Device peaks were 52.5°C for the series and 53.2°C for the handle check. Offline verification reached 56.3°C. Free space 142.4 GiB. This is a private test library. Same-process restarts, overlapping closes and interpretation of coincident faults remain open.
+
+## 14:30 Pacific supervised follow-up · 115 of 120
+
+[Five active engineering objectives](ACCELERATION.md). N092, N093 and N094 now have live evidence. The parent tracker is at 92/120. On identical first-row inputs, HVX query peak error was 1.91e−6 and HMX 0.005168 versus CPU. Selective rounding reduced block 26 output distance to GEMV by 55.1% on one control. The VTCM trace measured full overlap of destination ranges on consecutive inputs. All four HexEngine sessions shut down cleanly.
+
+The Qwen4 control was stopped on DSP response timeouts at a sampled peak of 50.5°C. No retry. Its host library lacked Queue Monitor support. A combined build and offline preflight checks passed. No new end-to-end result. Remaining overnight items are N013, N076, N077, N098 and N114.

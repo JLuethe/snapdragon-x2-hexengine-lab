@@ -118,9 +118,9 @@ Use a separate run directory per experiment. Record revision, model digest, prom
 
 ## 10. Guarded device probes · parents 35, 39, 40, 54–60, 68, 70
 - [x] N091 Confirm clean device initialization and shutdown on a previously stable small fixture.
-- [ ] N092 If supported, measure one identical operation on HMX and HVX with matched inputs.
-- [ ] N093 Compare one selective-precision DSP operation with its CPU reference.
-- [ ] N094 Trace VTCM allocation high-water marks and reuse across two short calls.
+- [x] N092 If supported, measure one identical operation on HMX and HVX with matched inputs.
+- [x] N093 Compare one selective-precision DSP operation with its CPU reference.
+- [x] N094 Trace VTCM allocation high-water marks and reuse across two short calls.
 - [x] N095 Check persistent DSP program state using different consecutive inputs.
 - [x] N096 Validate the accuracy, balanced and performance presets against identical saved tokens.
 - [x] N097 Run a bounded changing-route projection through the Qwen4 queue after mock tests.
