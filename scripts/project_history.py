@@ -29,6 +29,28 @@ def efficiency(tokens,samples):
     if not math.isfinite(joules) or joules<=0: raise ValueError('meter energy')
     return tokens/joules
 
+def verified_energy(run):
+    """Validate calibration metadata, clock alignment and battery state before ranking."""
+    if not isinstance(run.get('calibration'),str) or not run['calibration'].strip():
+        raise ValueError('missing calibration receipt')
+    samples=run['samples']
+    times=run['host_seconds']
+    states=run['battery_state']
+    period=run['period_s']
+    if not math.isfinite(period) or period<=0 or len(times)!=len(samples) or len(states)!=len(samples):
+        raise ValueError('incomplete telemetry')
+    if len(samples)<2 or times[0]!=0 or samples[0][0]!=0 or times[-1]!=run['duration']:
+        raise ValueError('misaligned interval')
+    if any(s not in ('Full','Not charging') or s!=states[0] for s in states):
+        raise ValueError('battery state changed or battery active')
+    tolerance=min(.02,period*.1)
+    for i,((meter,_),host) in enumerate(zip(samples,times)):
+        if not math.isfinite(host) or abs(meter-host)>tolerance:
+            raise ValueError('clock drift')
+        if i and not 0<host-times[i-1]<=1.5*period:
+            raise ValueError('missing or unordered sample')
+    return efficiency(run['tokens'],samples)
+
 def regression(before,now,unit):
     if unit=='correct':return now<before
     if unit in LOW:return now>before*1.05
@@ -96,7 +118,7 @@ def collect(o,v,i,q,g):
         for run in json.loads(Path(meter).read_text()):
             if run['source']!='external' or not run['protocol'] or not run['model_sha256']:
                 raise ValueError('external measurement metadata')
-            yield ('External meter',run['model_sha256'],run['protocol'],run['backend'],'tok/J'),efficiency(run['tokens'],run['samples'])
+            yield ('External meter',run['model_sha256'],run['protocol'],run['backend'],'tok/J'),verified_energy(run)
     for variant,r in json.loads((v/'research/v3/eval.json').read_text()).items():
         for name,unit in [('tok_s','tok/s'),('ppl','PPL'),('correct','correct'),('rss_kib','KiB')]:
             yield ('Cascade',variant,'383 predictions / 4 answers t2',unit),r[name]

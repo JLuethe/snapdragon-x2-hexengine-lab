@@ -22,7 +22,7 @@ The launcher ranks allowed CPU cores by Linux capacity and selects two or four w
 A live loopback test returned four completion tokens from five input tokens and verified port closure. Peak 50.5°C. The meter importer passed synthetic integration and rejection tests. To import a time-aligned external USB-C meter trace, provide CSV columns seconds,volts,amps. Start at zero and stop exactly at the measured duration. Check that charging and battery discharge do not distort the measurement. Input power at the connector includes charging and conversion losses.
 
 ```sh
-python3 scripts/meter.py trace.csv "$duration" "$generated" "$sha256" "$protocol" "$backend" >external.json
+python3 scripts/meter.py trace.csv "$duration" "$generated" "$sha256" "$protocol" "$backend" --sync sync.json >external.json
 export X2_EXTERNAL_METER="$PWD/external.json"
 ```
 
@@ -106,3 +106,5 @@ The [general CPU routing candidate](https://github.com/JLuethe/a16-inkling-2-min
 All 24 local Python tests passed, including forward, reversed and drifted patches in an extracted source tree nested inside a checkout. The checker now prevents Git from silently skipping paths relative to an outer repository. The storage guard test supplies projected bytes directly to fit the test wrapper's file cap.
 
 Source markers, six OpenCL patches and the Inkling routing patch passed against llama.cpp 6a72ead8115d17ffe8d37bd32d49cd1135548f96. FastRPC and HexEngine checks used the pinned revisions above. These checks cover source context only. The [subgroup draft](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/ac8d764/candidates/subgroup-review.md) and [Vulkan reproducer](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/ac8d764/candidates/precision-review.md) are ready for local review. Neither was submitted.
+
+The meter importer now requires a synchronization sidecar. Supply the calibration receipt identifier in calibration, the nominal sample interval in period_s, and matching arrays host_seconds (monotonic elapsed time) and battery_state (Linux power supply status). Keep the actual calibration record locally. The importer checks the supplied metadata and cannot authenticate calibration. It rejects active charge/discharge, changing status, gaps above 1.5 periods and disagreement above the smaller of 20 ms and 10% of the sample interval. The history importer repeats these checks on external JSON. Legacy traces without this evidence cannot enter energy rankings.
