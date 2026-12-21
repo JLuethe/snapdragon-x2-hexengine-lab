@@ -31,3 +31,28 @@ Run the [memory screen](../scripts/model_budget.py) with the exact GGUF inputs b
 After shutdown investigation, start with the small Llama 1B Q4_0 and the OpenCL lab's b99e823 handoff.cpp in a fresh build directory. Use the isolated runner, AC and telemetry checks, 10 GiB RAM ceiling, 2 GiB growth and a 60 second timeout per case. Confirm exactly one device module in the load log. Use a fixed file of 64 decimal IDs, two cores, LAB_SHORT_CONTROL=1 and LAB_DIAGNOSTIC=1. Pass the model, backend name and ID file as the three arguments. Compare cpu-control, Vulkan0 and GPUOpenCL in separate runs. Set LAB_CPU_NORM_ATTN=1 initially. Verify actual dispatch and restored CPU positions, full-vector NMSE and both winners against the short controls before timing.
 
 For the supervised attention variant, remove LAB_CPU_NORM_ATTN entirely on the same short input. Confirm KQV placement by trace. Abort on a changed winner, failed numerical gate, device error, memory pressure or lost telemetry. Leave long contexts and previously unstable configurations disabled. No full-model or resident-attention job was launched by this recipe.
+
+## Query arithmetic replay across blocks
+
+[CPU replay](../scripts/query-replay.py) holds the recorded normalization output fixed for each path, then compares simulated Q4_K query projections against that path's archived first row. This separates the projection from earlier normalization differences. Each path uses its own input. No new device calls were made.
+
+The [192 comparisons](query-replay.csv) cover 16 choices per vector, two paths and six observations. Block 0 records A/B/A, so only two inputs are distinct. The additional check uses block 26 control, prose and code histories. Phase 0 is GEMV and phase 1 is batched HMX. The same choice minimized replay NMSE for each path across both blocks.
+
+| Block and path | Closest CPU replay | NMSE range against device | Worst absolute gap |
+|---|---|---:|---:|
+| 0 GEMV | Signed 8-bit groups of 256, FP32 weights and output | 1.91e−14 to 4.20e−14 | 3.06e−5 |
+| 26 GEMV | Same | 2.18e−14 to 2.59e−14 | 1.44e−6 |
+| 0 HMX | Recorded input, separate half rounding, half output | 9.32e−12 to 7.17e−11 | 4.89e−4 |
+| 26 HMX | Same | 9.21e−10 to 9.47e−10 | 4.89e−4 |
+
+The script first verifies that dequantizing the raw codes, scales and minimums in FP32 reproduces every weight returned by the loader. The f16 weight variant rounds that final weight. The staged variant rounds the group scale and minimum to binary16, then rounds the difference of code times scale and minimum. The separate variant additionally rounds the product before subtraction. All use a CPU FP32 matrix-vector product. Output rounding, where requested, precedes FP32 bias addition.
+
+For block 26 HMX, replaying with separate rounding and half output reduced the residual NMSE by about 141–153× relative to plain FP32 replay. This supports testing weight reconstruction as a source of divergence alongside activation quantization. It does not establish the DSP's internal instruction sequence or improve accuracy against a language reference. The selective normalization patch and matched-input test still need live traces.
+
+Run from the lab checkout with the existing private A/B/A directory, local block 26 traces, Qwen2.5 GGUF and pinned 9ce915e tools. Final replay peaked at 44.0°C. Earlier block 0 development peaked at 47.5°C.
+
+```bash
+bash scripts/isolated-run.sh "$N/query-check" 2 1 30 taskset -c 0 uclampset -m 0 -M 380 \
+  local/py/bin/python scripts/query-replay.py "$N/persistent-dsp"
+cmp "$N/query-check/out" results/query-replay.csv
+```

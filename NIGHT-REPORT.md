@@ -121,3 +121,7 @@ The [listener loop test](patches/listener-deinit.md#full-listener-loop-and-exit-
 ## 09:04 Pacific follow-up · Cascade regression capture
 
 The [updated evaluator](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/d47fa53/research/v3/README.md#exact-answer-regression-checks) preserves IDs before first-line formatting. Independent small Llama CPU controls matched all eight inputs and 64 greedy decisions. Five negative checks passed, including detection of an altered last token despite identical displayed answers. Peak 45.1°C. No historical V2a ID comparison is possible from the archived first lines alone. N013 remains open.
+
+## 09:07 Pacific follow-up · HexEngine query rounding
+
+[CPU arithmetic replay](results/dec21-device.md#query-arithmetic-replay-across-blocks) identified consistent candidates on blocks 0 and 26. Signed 8-bit activation groups closely reproduced GEMV. Rounding the Q4_K scale, minimum, product, difference and projection output separately to half precision reproduced HMX more closely than FP32 replay in all three block 26 histories. Peak 47.5°C across development. This is evidence about the saved first rows. N092 and N093 still require matched inputs and a selective DSP operation respectively.
