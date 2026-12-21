@@ -46,6 +46,50 @@
  {
   "key": [
    "Cascade",
+   "per-expert",
+   "383 predictions / 4 answers t2",
+   "KiB"
+  ],
+  "values": [
+   18315664.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "per-expert",
+   "383 predictions / 4 answers t2",
+   "PPL"
+  ],
+  "values": [
+   19.339688441793633
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "per-expert",
+   "383 predictions / 4 answers t2",
+   "correct"
+  ],
+  "values": [
+   4.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "per-expert",
+   "383 predictions / 4 answers t2",
+   "tok/s"
+  ],
+  "values": [
+   9.694437392414466
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
    "v1",
    "383 predictions / 4 answers t2",
    "KiB"
@@ -477,6 +521,118 @@
   ],
   "values": [
    0.458
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q40",
+   "cores 0-3",
+   "code",
+   "control",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   7.49571
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q40",
+   "cores 0-3",
+   "code",
+   "direct",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   7.689555
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q40",
+   "cores 0-3",
+   "prose",
+   "control",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   7.872945
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q40",
+   "cores 0-3",
+   "prose",
+   "direct",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   7.470745
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q4km",
+   "cores 6-9",
+   "code",
+   "control",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   11.23744
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q4km",
+   "cores 6-9",
+   "code",
+   "direct",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   12.14517
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q4km",
+   "cores 6-9",
+   "prose",
+   "control",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   11.19599
+  ]
+ },
+ {
+  "key": [
+   "Inkling",
+   "q4km",
+   "cores 6-9",
+   "prose",
+   "direct",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   11.746605
   ]
  },
  {
@@ -1346,6 +1502,68 @@
  {
   "key": [
    "SME",
+   "group",
+   "default",
+   "Llama pp128 cores 6-9",
+   "tok/s"
+  ],
+  "values": [
+   251.224,
+   246.475
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "group",
+   "grouped",
+   "Llama pp128 cores 6-9",
+   "tok/s"
+  ],
+  "values": [
+   51.3533
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "group",
+   "paired",
+   "Llama pp128 cores 6-9",
+   "tok/s"
+  ],
+  "values": [
+   173.571,
+   164.021
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "group",
+   "repack",
+   "Llama pp128 cores 0-3",
+   "tok/s"
+  ],
+  "values": [
+   194.278
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "group",
+   "sme",
+   "Llama pp128 cores 0-3",
+   "tok/s"
+  ],
+  "values": [
+   65.6307
+  ]
+ },
+ {
+  "key": [
+   "SME",
    "pair",
    "sme",
    "Llama 1B Q4_0",
@@ -1396,6 +1614,32 @@
   "values": [
    72.3504,
    72.2677
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "stream",
+   "repack",
+   "Llama pp128 cores 0-3",
+   "tok/s"
+  ],
+  "values": [
+   179.421,
+   190.692
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "stream",
+   "sme",
+   "Llama pp128 cores 0-3",
+   "tok/s"
+  ],
+  "values": [
+   24.8926,
+   21.2765
   ]
  },
  {
@@ -1478,6 +1722,237 @@
    729.174,
    730.122,
    724.555
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "first-off",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   648.61
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "first-off",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.0
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "first-off",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000150961098
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "first-on",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   514.679
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "first-on",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.0
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "first-on",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000150961098
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "museum-off",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   557.48
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "museum-off",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.0
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "museum-off",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   2.98856238e-05
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "museum-on",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   590.752
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "museum-on",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.0
+  ]
+ },
+ {
+  "key": [
+   "fused-model",
+   "museum-on",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   2.98856238e-05
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-capped-16",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   135.592
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-capped-16",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000688282284
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-capped-16",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000386202373
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-first-16",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   152.339
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-first-16",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000688282284
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-first-16",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000386202373
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-museum-16",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   143.844
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-museum-16",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000213038527
+  ]
+ },
+ {
+  "key": [
+   "vk-acc",
+   "fp-museum-16",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   8.18829759e-05
   ]
  }
 ]

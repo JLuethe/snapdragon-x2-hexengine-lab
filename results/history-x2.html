@@ -9,6 +9,10 @@ b{color:#ffb280}svg{width:100%}small{color:#a7ced7}</style>
 <article>Cascade · bank · 383 predictions / 4 answers t2<small>Baseline</small><span>19.2265 PPL</span></article>
 <article>Cascade · bank · 383 predictions / 4 answers t2<small>Baseline</small><span>4 correct</span></article>
 <article>Cascade · bank · 383 predictions / 4 answers t2<small>Baseline</small><span>9.51388 tok/s</span></article>
+<article>Cascade · per-expert · 383 predictions / 4 answers t2<small>Baseline</small><span>1.83157e+07 KiB</span></article>
+<article>Cascade · per-expert · 383 predictions / 4 answers t2<small>Baseline</small><span>19.3397 PPL</span></article>
+<article>Cascade · per-expert · 383 predictions / 4 answers t2<small>Baseline</small><span>4 correct</span></article>
+<article>Cascade · per-expert · 383 predictions / 4 answers t2<small>Baseline</small><span>9.69444 tok/s</span></article>
 <article>Cascade · v1 · 383 predictions / 4 answers t2<small>Baseline</small><span>1.80816e+07 KiB</span></article>
 <article>Cascade · v1 · 383 predictions / 4 answers t2<small>Baseline</small><span>18.8892 PPL</span></article>
 <article>Cascade · v1 · 383 predictions / 4 answers t2<small>Baseline</small><span>4 correct</span></article>
@@ -47,6 +51,14 @@ b{color:#ffb280}svg{width:100%}small{color:#a7ced7}</style>
 <article>Handoff · vkh · Llama 1B Q4_0 64 IDs · next_nmse<small>Baseline</small><span>0.000995709 NMSE</span></article>
 <article>Handoff · vkh · Llama 1B Q4_0 64 IDs · pp_nmse<small>Baseline</small><span>0.00117241 NMSE</span></article>
 <article>Handoff · vkh · Llama 1B Q4_0 64 IDs · transfer_ms<small>Baseline</small><span>0.458 ms</span></article>
+<article>Inkling · q40 · cores 0-3 · code · control · tg32<small>Baseline</small><span>7.49571 tok/s</span></article>
+<article>Inkling · q40 · cores 0-3 · code · direct · tg32<small>Baseline</small><span>7.68956 tok/s</span></article>
+<article>Inkling · q40 · cores 0-3 · prose · control · tg32<small>Baseline</small><span>7.87294 tok/s</span></article>
+<article>Inkling · q40 · cores 0-3 · prose · direct · tg32<small>Baseline</small><span>7.47074 tok/s</span></article>
+<article>Inkling · q4km · cores 6-9 · code · control · tg32<small>Baseline</small><span>11.2374 tok/s</span></article>
+<article>Inkling · q4km · cores 6-9 · code · direct · tg32<small>Baseline</small><span>12.1452 tok/s</span></article>
+<article>Inkling · q4km · cores 6-9 · prose · control · tg32<small>Baseline</small><span>11.196 tok/s</span></article>
+<article>Inkling · q4km · cores 6-9 · prose · direct · tg32<small>Baseline</small><span>11.7466 tok/s</span></article>
 <article>Inkling screen · Llama-3.2-1B-Q4_0 · standalone tg16 t4 cap380<small>Baseline</small><span>47.2562 tok/s</span></article>
 <article>Inkling screen · Qwen2.5-1.5B-Q4_K_M · standalone tg16 t4 cap380<small>Baseline</small><span>33.8479 tok/s</span></article>
 <article>Lab · Llama 3.2 1B Q4_0 · fa0390e7c0 · CPU F16 KV · paired · 512 IDs · 654db23f1e62 · decode 64<small>Baseline</small><span>34.159 tok/s</span></article>
@@ -110,13 +122,41 @@ b{color:#ffb280}svg{width:100%}small{color:#a7ced7}</style>
 <article>Qwen4 · htp-1-8 · overlap · tail · 458752<small>Baseline</small><span>509.618 μs</span></article>
 <article>Qwen4 · htp-1-8 · serial · tail · 458752<small>Baseline</small><span>510.295 μs</span></article>
 <article>Qwen4 · htp-1-8 · tail · 458752<small>Baseline</small><span>7.39556e-06 NMSE</span></article>
+<article>SME · group · default · Llama pp128 cores 6-9<svg viewBox="0 0 200 58"><polyline points="5.0,5.0 195.0,5.9" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>251.224 → 246.475 tok/s</span></article>
+<article>SME · group · grouped · Llama pp128 cores 6-9<small>Baseline</small><span>51.3533 tok/s</span></article>
+<article>SME · group · paired · Llama pp128 cores 6-9<svg viewBox="0 0 200 58"><polyline points="5.0,5.0 195.0,7.6" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>173.571 → 164.021 tok/s<b> Review</b></span></article>
+<article>SME · group · repack · Llama pp128 cores 0-3<small>Baseline</small><span>194.278 tok/s</span></article>
+<article>SME · group · sme · Llama pp128 cores 0-3<small>Baseline</small><span>65.6307 tok/s</span></article>
 <article>SME · pair · sme · Llama 1B Q4_0 · pp128 t4 cap380<svg viewBox="0 0 200 58"><polyline points="5.0,5.0 195.0,9.0" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>163.936 → 150.437 tok/s<b> Review</b></span></article>
 <article>SME · panel · repack · Llama 1B Q4_0 · pp128 t4 cap380<small>Baseline</small><span>188.837 tok/s</span></article>
 <article>SME · panel · sme · Llama 1B Q4_0 · pp128 t4 cap380<svg viewBox="0 0 200 58"><polyline points="5.0,5.0 195.0,8.4" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>157.813 → 146.777 tok/s<b> Review</b></span></article>
 <article>SME · panel · stock · Llama 1B Q4_0 · pp128 t4 cap380<svg viewBox="0 0 200 58"><polyline points="5.0,5.0 195.0,5.1" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>72.3504 → 72.2677 tok/s</span></article>
+<article>SME · stream · repack · Llama pp128 cores 0-3<svg viewBox="0 0 200 58"><polyline points="5.0,7.8 195.0,5.0" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>179.421 → 190.692 tok/s</span></article>
+<article>SME · stream · sme · Llama pp128 cores 0-3<svg viewBox="0 0 200 58"><polyline points="5.0,5.0 195.0,12.0" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>24.8926 → 21.2765 tok/s<b> Review</b></span></article>
 <article>Turnip · a5377922fc · Llama 1B Q4_0 · pp128 · t4 FA<small>Baseline</small><span>654.419 tok/s</span></article>
 <article>Turnip · a5377922fc · Llama 1B Q4_0 · pp32 · t4 FA<small>Baseline</small><span>489.74 tok/s</span></article>
 <article>Turnip · a5377922fc · Llama 1B Q4_0 · pp512 · t4 FA<svg viewBox="0 0 200 58"><polyline points="5.0,5.6 100.0,5.0 195.0,5.1" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>719.412 → 729.226 → 727.08 tok/s</span></article>
 <article>Turnip · d5e0eb68af · Llama 1B Q4_0 · pp128 · t4 FA<small>Baseline</small><span>659.378 tok/s</span></article>
 <article>Turnip · d5e0eb68af · Llama 1B Q4_0 · pp32 · t4 FA<small>Baseline</small><span>502.171 tok/s</span></article>
 <article>Turnip · d5e0eb68af · Llama 1B Q4_0 · pp512 · t4 FA<svg viewBox="0 0 200 58"><polyline points="5.0,5.1 100.0,5.0 195.0,5.4" stroke="#52d6bc" stroke-width="3" fill="none"/></svg><span>729.174 → 730.122 → 724.555 tok/s</span></article>
+<article>fused-model · first-off · gpu_ms<small>Baseline</small><span>648.61 ms</span></article>
+<article>fused-model · first-off · next_nmse<small>Baseline</small><span>0 NMSE</span></article>
+<article>fused-model · first-off · pp_nmse<small>Baseline</small><span>0.000150961 NMSE</span></article>
+<article>fused-model · first-on · gpu_ms<small>Baseline</small><span>514.679 ms</span></article>
+<article>fused-model · first-on · next_nmse<small>Baseline</small><span>0 NMSE</span></article>
+<article>fused-model · first-on · pp_nmse<small>Baseline</small><span>0.000150961 NMSE</span></article>
+<article>fused-model · museum-off · gpu_ms<small>Baseline</small><span>557.48 ms</span></article>
+<article>fused-model · museum-off · next_nmse<small>Baseline</small><span>0 NMSE</span></article>
+<article>fused-model · museum-off · pp_nmse<small>Baseline</small><span>2.98856e-05 NMSE</span></article>
+<article>fused-model · museum-on · gpu_ms<small>Baseline</small><span>590.752 ms</span></article>
+<article>fused-model · museum-on · next_nmse<small>Baseline</small><span>0 NMSE</span></article>
+<article>fused-model · museum-on · pp_nmse<small>Baseline</small><span>2.98856e-05 NMSE</span></article>
+<article>vk-acc · fp-capped-16 · gpu_ms<small>Baseline</small><span>135.592 ms</span></article>
+<article>vk-acc · fp-capped-16 · next_nmse<small>Baseline</small><span>0.000688282 NMSE</span></article>
+<article>vk-acc · fp-capped-16 · pp_nmse<small>Baseline</small><span>0.000386202 NMSE</span></article>
+<article>vk-acc · fp-first-16 · gpu_ms<small>Baseline</small><span>152.339 ms</span></article>
+<article>vk-acc · fp-first-16 · next_nmse<small>Baseline</small><span>0.000688282 NMSE</span></article>
+<article>vk-acc · fp-first-16 · pp_nmse<small>Baseline</small><span>0.000386202 NMSE</span></article>
+<article>vk-acc · fp-museum-16 · gpu_ms<small>Baseline</small><span>143.844 ms</span></article>
+<article>vk-acc · fp-museum-16 · next_nmse<small>Baseline</small><span>0.000213039 NMSE</span></article>
+<article>vk-acc · fp-museum-16 · pp_nmse<small>Baseline</small><span>8.1883e-05 NMSE</span></article>

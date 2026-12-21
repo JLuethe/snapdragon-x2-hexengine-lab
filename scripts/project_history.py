@@ -57,6 +57,34 @@ def collect(o,v,i,q,g):
     for (mode,key,unit),series in hybrid.items():
         if len(series)!=3:raise ValueError('incomplete hybrid cohort')
         yield ('Handoff',mode,'Llama 1B Q4_0 64 IDs',key,unit),statistics.median(numbers(series))
+    for file in ('fused-model','vk-acc'):
+        results=defaultdict(list)
+        for r in rows(o/f'results/overnight/{file}.csv'):
+            if int(r['round'])>0:
+                for field,unit in [('gpu_ms','ms'),('pp_nmse','NMSE'),('next_nmse','NMSE')]:
+                    results[file,r['mode'],field,unit].append(r[field])
+        for key,series in results.items():
+            if len(series)!=3: raise ValueError('incomplete precision measurements')
+            yield key,statistics.median(numbers(series))
+    for r in rows(o/'results/overnight/stream.csv'):
+        mode=r['run'].split('-')[1]
+        key=('SME',r['folder'],mode,'Llama pp128 cores '+r['cores'],'tok/s')
+        yield key,statistics.median(numbers(r[k] for k in 'abc'))
+    for model,cores in [('q40','0-3'),('q4km','6-9')]:
+        route=defaultdict(list)
+        for r in rows(i/f'benchmarks/route-{model}.csv'):
+            if int(r['round'])==0:continue
+            if int(r['changed_logits']) or int(r['tokens'])!=32:
+                raise ValueError('invalid direct-route comparison')
+            route[r['case'],r['route']].append(r['tok_s'])
+        if len(route)!=4:raise ValueError('incomplete direct-route cohort')
+        for (case,on),series in route.items():
+            if len(series)!=2:raise ValueError('need paired route samples')
+            yield ('Inkling',model,'cores '+cores,['prose','code'][int(case)],
+                   ['control','direct'][int(on)],'tg32','tok/s'),statistics.mean(numbers(series))
+    mixed=json.loads((v/'research/v3/mixed.json').read_text())['metrics']
+    for name,unit in [('tok_s','tok/s'),('ppl','PPL'),('correct','correct'),('rss_kib','KiB')]:
+        yield ('Cascade','per-expert','383 predictions / 4 answers t2',unit),mixed[name]
     meter=os.getenv('X2_EXTERNAL_METER')
     if meter:
         for run in json.loads(Path(meter).read_text()):
