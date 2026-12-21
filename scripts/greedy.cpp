@@ -11,6 +11,7 @@
 #include <vector>
 static void check(bool ok) { if (!ok) throw std::runtime_error("greedy probe"); }
 
+#include "trace-cpu.h"
 int main(int argc,char **argv) {
     check(argc==6);
     bool htp=std::string(argv[3])=="htp";
@@ -34,6 +35,7 @@ int main(int argc,char **argv) {
     c.flash_attn_type=LLAMA_FLASH_ATTN_TYPE_ENABLED;
     if(std::string(argv[5])=="q8") c.type_k=c.type_v=GGML_TYPE_Q8_0;
     else check(std::string(argv[5])=="f16");
+    if (std::getenv("X2_TRACE_DIR")) c.cb_eval=observe_cpu;
     auto ctx=llama_init_from_model(model,c);
     check(ctx);
     auto b=llama_batch_ext_init(ctx);
@@ -47,7 +49,18 @@ int main(int argc,char **argv) {
     int steps=std::stoi(argv[4]);
     check(f.eof() && !ids.empty() && ids.size()<=512 && steps>0 && steps<=64);
     std::puts("ready");std::fflush(stdout);
-    while(std::getchar()=='g') {
+    for(;;) {
+        int cmd=std::getchar();
+        if(cmd=='b') {
+            int count=0;
+            check(std::scanf("%d",&count)==1 && count>0 && count<=512);
+            ids.resize(count);
+            for(auto &id:ids) {
+                int value=-1;
+                check(std::scanf("%d",&value)==1 && value>=0 && value<width);
+                id=value;
+            }
+        } else if(cmd!='g') break;
         llama_memory_clear(llama_get_memory(ctx),true);
         llama_pos pos=0;
         int tok=-1;
@@ -62,6 +75,11 @@ int main(int argc,char **argv) {
             check(!llama_process(ctx,LLAMA_PROCESS_TYPE_DECODE,b));
             auto scores=llama_get_logits_ith(ctx,count-1);
             check(scores);
+            if (auto path=std::getenv("X2_CAPTURE")) {
+                std::ofstream out(path,std::ios::binary | std::ios::app);
+                out.write(reinterpret_cast<const char*>(scores),width*sizeof(float));
+                out.close(); check(out.good());
+            }
             auto best=std::max_element(scores,scores+width);
             check(std::isfinite(*best));
             tok=int(best-scores);

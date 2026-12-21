@@ -34,6 +34,13 @@ else:
     command=[f'local/{host}/host/hex2_main','local/q25/model.hex2',base,'--stdio-server','--ctx','4096']
     body=(json.dumps(dict(cmd='generate',id=1,prompt_ids=tokens,max_tokens=64,temp=0,stream=True))+
           '\n{"cmd":"quit","id":2}\n').encode()
+if env.get("X2_RESCORE"):
+    assert a.mode=="hmx" and not env.get("X2_CAPTURE")
+    command[0]="local/selective/host/hex2_main"
+if env.get("X2_CAPTURE"):
+    command[command.index("local/greedy") if cpu else 0]="local/branchpoint/"+("greedy" if cpu else "host/hex2_main")
+    if cpu and env.get("X2_F16"):
+        command[-1]="f16"
 start=monotonic()
 lines=subprocess.run(command,input=body,stdout=subprocess.PIPE,env=env,check=True).stdout.splitlines()
 if cpu:

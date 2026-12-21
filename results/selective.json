@@ -1,0 +1,112 @@
+[
+  {
+    "case": "harbor",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 1,
+    "same": true,
+    "scores": 64,
+    "contested": 14,
+    "flips": 0,
+    "peak": 58.9
+  },
+  {
+    "case": "puzzle",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 21,
+    "same": true,
+    "scores": 64,
+    "contested": 3,
+    "flips": 0,
+    "peak": 54.6
+  },
+  {
+    "case": "editor",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 18,
+    "same": true,
+    "scores": 64,
+    "contested": 1,
+    "flips": 0,
+    "peak": 55.4
+  },
+  {
+    "case": "lesson",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 16,
+    "same": true,
+    "scores": 64,
+    "contested": 5,
+    "flips": 0,
+    "peak": 53.9
+  },
+  {
+    "case": "budget",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 24,
+    "same": true,
+    "scores": 64,
+    "contested": 9,
+    "flips": 0,
+    "peak": 53.6
+  },
+  {
+    "case": "letter",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 33,
+    "same": true,
+    "scores": 64,
+    "contested": 9,
+    "flips": 0,
+    "peak": 53.1
+  },
+  {
+    "case": "types",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 21,
+    "same": true,
+    "scores": 64,
+    "contested": 8,
+    "flips": 0,
+    "peak": 53.5
+  },
+  {
+    "case": "weather",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 22,
+    "same": true,
+    "scores": 64,
+    "contested": 10,
+    "flips": 0,
+    "peak": 53.5
+  },
+  {
+    "case": "unit",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 2,
+    "same": true,
+    "scores": 64,
+    "contested": 6,
+    "flips": 0,
+    "peak": 52.3
+  },
+  {
+    "case": "museum",
+    "length": 64,
+    "cpu_match": false,
+    "prefix": 7,
+    "same": true,
+    "scores": 64,
+    "contested": 4,
+    "flips": 0,
+    "peak": 53.1
+  }
+]

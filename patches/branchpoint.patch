@@ -1,0 +1,17 @@
+--- a/host/hex2_main.c
++++ b/host/hex2_main.c
+@@ -1532,6 +1532,14 @@
+         double ts1 = now_s();
+         float logit = 0;
+         int tok = lm_sample(lm, &sampler, full, &logit);
++        if (getenv("X2_CAPTURE")) {
++            FILE *f = fopen(getenv("X2_CAPTURE"), "ab");
++            float *row = malloc(sizeof(float)*lm->V);
++            if (!f || !row || !full) abort();
++            for (uint32_t v=0; v<lm->V; ++v) row[v]=lm_logit(lm,v);
++            if (fwrite(row,sizeof(float),lm->V,f)!=lm->V || fclose(f)) abort();
++            free(row);
++        }
+         if (generated) {
+             double end = now_s();
+             sme_tot_ms += (end - ts0) * 1e3;

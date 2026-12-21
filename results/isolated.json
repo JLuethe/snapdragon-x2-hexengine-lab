@@ -1,0 +1,22 @@
+{
+  "attention": {
+    "fp16_inputs": 0.0028726666316827103,
+    "fp16_prescaled_reduction": 0.049959800056177846,
+    "unscaled_fp16_overflow": true,
+    "q8_kv": 0.13309881815208252,
+    "q8_k": 0.13278562716716674,
+    "q8_v": 0.008338453597652836
+  },
+  "rms_0": {
+    "reference_check": 8.74358468525598e-08,
+    "rounded_input": 0.00020291621254182166,
+    "rounded_output": 0.00019643526722730738,
+    "narrow_reduction": 0.00015863074244944688
+  },
+  "rms_26": {
+    "reference_check": 6.291695972014807e-09,
+    "rounded_input": 0.00022376300839561605,
+    "rounded_output": 0.0001936947750049855,
+    "narrow_reduction": 0.0001447193729060162
+  }
+}

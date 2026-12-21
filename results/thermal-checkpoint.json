@@ -1,0 +1,22 @@
+[
+  {
+    "name": "b-prime",
+    "sensors": 102,
+    "start_c": 59.4,
+    "free_gib": 22.2,
+    "peak_c": null,
+    "elapsed": null,
+    "telemetry_blocks": 0,
+    "reason": "wait for cooling below 58 C before starting"
+  },
+  {
+    "name": "sustained-steady",
+    "sensors": 102,
+    "start_c": 51.7,
+    "free_gib": 22.2,
+    "peak_c": 72.5,
+    "elapsed": 10.81,
+    "telemetry_blocks": 21,
+    "reason": "thermal stop at 72.5 C"
+  }
+]

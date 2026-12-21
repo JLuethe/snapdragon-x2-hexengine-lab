@@ -1,0 +1,42 @@
+--- a/host/hex2_main.c
++++ b/host/hex2_main.c
+@@ -175,6 +175,17 @@
+     return lm->s8[v] * (lm->a_scale[0] * (float)c0 + lm->a_scale[1] * (float)c1);
+ }
+ 
++/* Private greedy-only diagnostic. Keep the packed INT8 weights but use
++ * the untouched FP32 hidden vector for close contenders. */
++static float lab_dot(const lm_head_t *lm, uint32_t v) {
++    const size_t stride = (size_t)lm->dim * 16;
++    const int8_t *base = lm->b8 + (v / 16U) * stride + (v % 16U) * 4U;
++    float acc = 0.0f;
++    for (uint32_t d=0; d<lm->dim; ++d)
++        acc = fmaf((float)base[(d / 4U)*64U + d % 4U], lm->h[d], acc);
++    return acc * lm->s8[v];
++}
++
+ static int lm_argmax(lm_head_t *lm, int mode, float *best_val) {
+     if (mode == 3)
+         return hex2_lmsk_argmax(lm->sk, lm->h, lm->a_raw, lm->a_scale, lm->threads, best_val);
+@@ -184,6 +195,21 @@
+     for (uint32_t v = 0; v < lm->V; ++v) {
+         const float x = lm_logit(lm, v);
+         if (x > bv) { bv = x; bi = (int)v; }
++    }
++    if (best_val && getenv("X2_RESCORE") && lm->V == 151936 && lm->dim == 1536) {
++        int original = bi;
++        float threshold = bv - 0.25f;
++        float score = -INFINITY;
++        unsigned n = 0;
++        for (uint32_t v=0; v<lm->V; ++v) {
++            if (lm_logit(lm,v) < threshold) continue;
++            float candidate = lab_dot(lm,v);
++            if (!isfinite(candidate)) abort();
++            if (candidate > score) { bi = (int)v; score = candidate; }
++            ++n;
++        }
++        fprintf(stderr,"rescore %u %d\n",n,original!=bi);
++        bv = lm_logit(lm,bi);
+     }
+     if (best_val) *best_val = bv;
+     return bi;

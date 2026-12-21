@@ -1,0 +1,1002 @@
+[
+  {
+    "index": 0,
+    "kind": "add",
+    "question": "What is 12 + 7?",
+    "expected": "19",
+    "response": "19",
+    "correct": true,
+    "cpu_response": "19",
+    "cpu_correct": true
+  },
+  {
+    "index": 1,
+    "kind": "subtract",
+    "question": "What is 12 minus 7?",
+    "expected": "5",
+    "response": "5",
+    "correct": true,
+    "cpu_response": "5",
+    "cpu_correct": true
+  },
+  {
+    "index": 2,
+    "kind": "multiply",
+    "question": "What is 7 times 2?",
+    "expected": "14",
+    "response": "14",
+    "correct": true,
+    "cpu_response": "14",
+    "cpu_correct": true
+  },
+  {
+    "index": 3,
+    "kind": "min",
+    "question": "Give the smallest number in [12, 7, 19].",
+    "expected": "7",
+    "response": "7",
+    "correct": true,
+    "cpu_response": "7",
+    "cpu_correct": true
+  },
+  {
+    "index": 4,
+    "kind": "parity",
+    "question": "Is 12 even or odd?",
+    "expected": "even",
+    "response": "even",
+    "correct": true,
+    "cpu_response": "even",
+    "cpu_correct": true
+  },
+  {
+    "index": 5,
+    "kind": "lookup",
+    "question": "The cup is red. The tray is grey. What color is the cup?",
+    "expected": "red",
+    "response": "red",
+    "correct": true,
+    "cpu_response": "red",
+    "cpu_correct": true
+  },
+  {
+    "index": 6,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":12,\"n\":7}.",
+    "expected": "12",
+    "response": "12",
+    "correct": true,
+    "cpu_response": "12",
+    "cpu_correct": true
+  },
+  {
+    "index": 7,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the red grey",
+    "expected": "grey",
+    "response": "eye",
+    "correct": false,
+    "cpu_response": "eye",
+    "cpu_correct": false
+  },
+  {
+    "index": 8,
+    "kind": "logic",
+    "question": "Are there more than 7 apples in a box containing exactly 7 apples? Answer yes or no.",
+    "expected": "no",
+    "response": "No",
+    "correct": true,
+    "cpu_response": "No",
+    "cpu_correct": true
+  },
+  {
+    "index": 9,
+    "kind": "units",
+    "question": "How many minutes are in 1 hours?",
+    "expected": "60",
+    "response": "60",
+    "correct": true,
+    "cpu_response": "60",
+    "cpu_correct": true
+  },
+  {
+    "index": 10,
+    "kind": "add",
+    "question": "What is 15 + 8?",
+    "expected": "23",
+    "response": "23",
+    "correct": true,
+    "cpu_response": "23",
+    "cpu_correct": true
+  },
+  {
+    "index": 11,
+    "kind": "subtract",
+    "question": "What is 15 minus 8?",
+    "expected": "7",
+    "response": "7",
+    "correct": true,
+    "cpu_response": "7",
+    "cpu_correct": true
+  },
+  {
+    "index": 12,
+    "kind": "multiply",
+    "question": "What is 8 times 3?",
+    "expected": "24",
+    "response": "24",
+    "correct": true,
+    "cpu_response": "24",
+    "cpu_correct": true
+  },
+  {
+    "index": 13,
+    "kind": "min",
+    "question": "Give the smallest number in [15, 8, 23].",
+    "expected": "8",
+    "response": "8",
+    "correct": true,
+    "cpu_response": "8",
+    "cpu_correct": true
+  },
+  {
+    "index": 14,
+    "kind": "parity",
+    "question": "Is 15 even or odd?",
+    "expected": "odd",
+    "response": "odd",
+    "correct": true,
+    "cpu_response": "odd",
+    "cpu_correct": true
+  },
+  {
+    "index": 15,
+    "kind": "lookup",
+    "question": "The cup is blue. The tray is red. What color is the cup?",
+    "expected": "blue",
+    "response": "blue",
+    "correct": true,
+    "cpu_response": "blue",
+    "cpu_correct": true
+  },
+  {
+    "index": 16,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":15,\"n\":8}.",
+    "expected": "15",
+    "response": "15",
+    "correct": true,
+    "cpu_response": "15",
+    "cpu_correct": true
+  },
+  {
+    "index": 17,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the blue red",
+    "expected": "red",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 18,
+    "kind": "logic",
+    "question": "Are there more than 8 apples in a box containing exactly 15 apples? Answer yes or no.",
+    "expected": "yes",
+    "response": "No",
+    "correct": false,
+    "cpu_response": "No",
+    "cpu_correct": false
+  },
+  {
+    "index": 19,
+    "kind": "units",
+    "question": "How many minutes are in 2 hours?",
+    "expected": "120",
+    "response": "12",
+    "correct": false,
+    "cpu_response": "12",
+    "cpu_correct": false
+  },
+  {
+    "index": 20,
+    "kind": "add",
+    "question": "What is 18 + 9?",
+    "expected": "27",
+    "response": "27",
+    "correct": true,
+    "cpu_response": "27",
+    "cpu_correct": true
+  },
+  {
+    "index": 21,
+    "kind": "subtract",
+    "question": "What is 18 minus 9?",
+    "expected": "9",
+    "response": "9",
+    "correct": true,
+    "cpu_response": "9",
+    "cpu_correct": true
+  },
+  {
+    "index": 22,
+    "kind": "multiply",
+    "question": "What is 9 times 4?",
+    "expected": "36",
+    "response": "36",
+    "correct": true,
+    "cpu_response": "36",
+    "cpu_correct": true
+  },
+  {
+    "index": 23,
+    "kind": "min",
+    "question": "Give the smallest number in [18, 9, 27].",
+    "expected": "9",
+    "response": "9",
+    "correct": true,
+    "cpu_response": "9",
+    "cpu_correct": true
+  },
+  {
+    "index": 24,
+    "kind": "parity",
+    "question": "Is 18 even or odd?",
+    "expected": "even",
+    "response": "Even",
+    "correct": true,
+    "cpu_response": "odd",
+    "cpu_correct": false
+  },
+  {
+    "index": 25,
+    "kind": "lookup",
+    "question": "The cup is green. The tray is blue. What color is the cup?",
+    "expected": "green",
+    "response": "green",
+    "correct": true,
+    "cpu_response": "green",
+    "cpu_correct": true
+  },
+  {
+    "index": 26,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":18,\"n\":9}.",
+    "expected": "18",
+    "response": "18",
+    "correct": true,
+    "cpu_response": "18",
+    "cpu_correct": true
+  },
+  {
+    "index": 27,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the green blue",
+    "expected": "blue",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 28,
+    "kind": "logic",
+    "question": "Are there more than 9 apples in a box containing exactly 9 apples? Answer yes or no.",
+    "expected": "no",
+    "response": "No",
+    "correct": true,
+    "cpu_response": "No",
+    "cpu_correct": true
+  },
+  {
+    "index": 29,
+    "kind": "units",
+    "question": "How many minutes are in 3 hours?",
+    "expected": "180",
+    "response": "180",
+    "correct": true,
+    "cpu_response": "180",
+    "cpu_correct": true
+  },
+  {
+    "index": 30,
+    "kind": "add",
+    "question": "What is 21 + 10?",
+    "expected": "31",
+    "response": "31",
+    "correct": true,
+    "cpu_response": "31",
+    "cpu_correct": true
+  },
+  {
+    "index": 31,
+    "kind": "subtract",
+    "question": "What is 21 minus 10?",
+    "expected": "11",
+    "response": "11",
+    "correct": true,
+    "cpu_response": "11",
+    "cpu_correct": true
+  },
+  {
+    "index": 32,
+    "kind": "multiply",
+    "question": "What is 10 times 5?",
+    "expected": "50",
+    "response": "50",
+    "correct": true,
+    "cpu_response": "50",
+    "cpu_correct": true
+  },
+  {
+    "index": 33,
+    "kind": "min",
+    "question": "Give the smallest number in [21, 10, 31].",
+    "expected": "10",
+    "response": "10",
+    "correct": true,
+    "cpu_response": "10",
+    "cpu_correct": true
+  },
+  {
+    "index": 34,
+    "kind": "parity",
+    "question": "Is 21 even or odd?",
+    "expected": "odd",
+    "response": "odd",
+    "correct": true,
+    "cpu_response": "odd",
+    "cpu_correct": true
+  },
+  {
+    "index": 35,
+    "kind": "lookup",
+    "question": "The cup is orange. The tray is green. What color is the cup?",
+    "expected": "orange",
+    "response": "orange",
+    "correct": true,
+    "cpu_response": "orange",
+    "cpu_correct": true
+  },
+  {
+    "index": 36,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":21,\"n\":10}.",
+    "expected": "21",
+    "response": "21",
+    "correct": true,
+    "cpu_response": "21",
+    "cpu_correct": true
+  },
+  {
+    "index": 37,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the orange green",
+    "expected": "green",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 38,
+    "kind": "logic",
+    "question": "Are there more than 10 apples in a box containing exactly 21 apples? Answer yes or no.",
+    "expected": "yes",
+    "response": "No",
+    "correct": false,
+    "cpu_response": "No",
+    "cpu_correct": false
+  },
+  {
+    "index": 39,
+    "kind": "units",
+    "question": "How many minutes are in 4 hours?",
+    "expected": "240",
+    "response": "24",
+    "correct": false,
+    "cpu_response": "24",
+    "cpu_correct": false
+  },
+  {
+    "index": 40,
+    "kind": "add",
+    "question": "What is 24 + 11?",
+    "expected": "35",
+    "response": "35",
+    "correct": true,
+    "cpu_response": "35",
+    "cpu_correct": true
+  },
+  {
+    "index": 41,
+    "kind": "subtract",
+    "question": "What is 24 minus 11?",
+    "expected": "13",
+    "response": "13",
+    "correct": true,
+    "cpu_response": "13",
+    "cpu_correct": true
+  },
+  {
+    "index": 42,
+    "kind": "multiply",
+    "question": "What is 11 times 2?",
+    "expected": "22",
+    "response": "22",
+    "correct": true,
+    "cpu_response": "22",
+    "cpu_correct": true
+  },
+  {
+    "index": 43,
+    "kind": "min",
+    "question": "Give the smallest number in [24, 11, 35].",
+    "expected": "11",
+    "response": "11",
+    "correct": true,
+    "cpu_response": "11",
+    "cpu_correct": true
+  },
+  {
+    "index": 44,
+    "kind": "parity",
+    "question": "Is 24 even or odd?",
+    "expected": "even",
+    "response": "Even",
+    "correct": true,
+    "cpu_response": "Even",
+    "cpu_correct": true
+  },
+  {
+    "index": 45,
+    "kind": "lookup",
+    "question": "The cup is purple. The tray is orange. What color is the cup?",
+    "expected": "purple",
+    "response": "purple",
+    "correct": true,
+    "cpu_response": "purple",
+    "cpu_correct": true
+  },
+  {
+    "index": 46,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":24,\"n\":11}.",
+    "expected": "24",
+    "response": "24",
+    "correct": true,
+    "cpu_response": "24",
+    "cpu_correct": true
+  },
+  {
+    "index": 47,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the purple orange",
+    "expected": "orange",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 48,
+    "kind": "logic",
+    "question": "Are there more than 11 apples in a box containing exactly 11 apples? Answer yes or no.",
+    "expected": "no",
+    "response": "No",
+    "correct": true,
+    "cpu_response": "No",
+    "cpu_correct": true
+  },
+  {
+    "index": 49,
+    "kind": "units",
+    "question": "How many minutes are in 5 hours?",
+    "expected": "300",
+    "response": "300",
+    "correct": true,
+    "cpu_response": "300",
+    "cpu_correct": true
+  },
+  {
+    "index": 50,
+    "kind": "add",
+    "question": "What is 27 + 12?",
+    "expected": "39",
+    "response": "39",
+    "correct": true,
+    "cpu_response": "39",
+    "cpu_correct": true
+  },
+  {
+    "index": 51,
+    "kind": "subtract",
+    "question": "What is 27 minus 12?",
+    "expected": "15",
+    "response": "15",
+    "correct": true,
+    "cpu_response": "15",
+    "cpu_correct": true
+  },
+  {
+    "index": 52,
+    "kind": "multiply",
+    "question": "What is 12 times 3?",
+    "expected": "36",
+    "response": "36",
+    "correct": true,
+    "cpu_response": "36",
+    "cpu_correct": true
+  },
+  {
+    "index": 53,
+    "kind": "min",
+    "question": "Give the smallest number in [27, 12, 39].",
+    "expected": "12",
+    "response": "12",
+    "correct": true,
+    "cpu_response": "12",
+    "cpu_correct": true
+  },
+  {
+    "index": 54,
+    "kind": "parity",
+    "question": "Is 27 even or odd?",
+    "expected": "odd",
+    "response": "odd",
+    "correct": true,
+    "cpu_response": "odd",
+    "cpu_correct": true
+  },
+  {
+    "index": 55,
+    "kind": "lookup",
+    "question": "The cup is yellow. The tray is purple. What color is the cup?",
+    "expected": "yellow",
+    "response": "yellow",
+    "correct": true,
+    "cpu_response": "yellow",
+    "cpu_correct": true
+  },
+  {
+    "index": 56,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":27,\"n\":12}.",
+    "expected": "27",
+    "response": "27",
+    "correct": true,
+    "cpu_response": "27",
+    "cpu_correct": true
+  },
+  {
+    "index": 57,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the yellow purple",
+    "expected": "purple",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 58,
+    "kind": "logic",
+    "question": "Are there more than 12 apples in a box containing exactly 27 apples? Answer yes or no.",
+    "expected": "yes",
+    "response": "No",
+    "correct": false,
+    "cpu_response": "No",
+    "cpu_correct": false
+  },
+  {
+    "index": 59,
+    "kind": "units",
+    "question": "How many minutes are in 6 hours?",
+    "expected": "360",
+    "response": "360",
+    "correct": true,
+    "cpu_response": "360",
+    "cpu_correct": true
+  },
+  {
+    "index": 60,
+    "kind": "add",
+    "question": "What is 30 + 13?",
+    "expected": "43",
+    "response": "43",
+    "correct": true,
+    "cpu_response": "43",
+    "cpu_correct": true
+  },
+  {
+    "index": 61,
+    "kind": "subtract",
+    "question": "What is 30 minus 13?",
+    "expected": "17",
+    "response": "17",
+    "correct": true,
+    "cpu_response": "17",
+    "cpu_correct": true
+  },
+  {
+    "index": 62,
+    "kind": "multiply",
+    "question": "What is 13 times 4?",
+    "expected": "52",
+    "response": "52",
+    "correct": true,
+    "cpu_response": "52",
+    "cpu_correct": true
+  },
+  {
+    "index": 63,
+    "kind": "min",
+    "question": "Give the smallest number in [30, 13, 43].",
+    "expected": "13",
+    "response": "13",
+    "correct": true,
+    "cpu_response": "13",
+    "cpu_correct": true
+  },
+  {
+    "index": 64,
+    "kind": "parity",
+    "question": "Is 30 even or odd?",
+    "expected": "even",
+    "response": "odd",
+    "correct": false,
+    "cpu_response": "odd",
+    "cpu_correct": false
+  },
+  {
+    "index": 65,
+    "kind": "lookup",
+    "question": "The cup is black. The tray is yellow. What color is the cup?",
+    "expected": "black",
+    "response": "black",
+    "correct": true,
+    "cpu_response": "black",
+    "cpu_correct": true
+  },
+  {
+    "index": 66,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":30,\"n\":13}.",
+    "expected": "30",
+    "response": "30",
+    "correct": true,
+    "cpu_response": "30",
+    "cpu_correct": true
+  },
+  {
+    "index": 67,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the black yellow",
+    "expected": "yellow",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 68,
+    "kind": "logic",
+    "question": "Are there more than 13 apples in a box containing exactly 13 apples? Answer yes or no.",
+    "expected": "no",
+    "response": "No",
+    "correct": true,
+    "cpu_response": "No",
+    "cpu_correct": true
+  },
+  {
+    "index": 69,
+    "kind": "units",
+    "question": "How many minutes are in 7 hours?",
+    "expected": "420",
+    "response": "42",
+    "correct": false,
+    "cpu_response": "42",
+    "cpu_correct": false
+  },
+  {
+    "index": 70,
+    "kind": "add",
+    "question": "What is 33 + 14?",
+    "expected": "47",
+    "response": "47",
+    "correct": true,
+    "cpu_response": "47",
+    "cpu_correct": true
+  },
+  {
+    "index": 71,
+    "kind": "subtract",
+    "question": "What is 33 minus 14?",
+    "expected": "19",
+    "response": "19",
+    "correct": true,
+    "cpu_response": "19",
+    "cpu_correct": true
+  },
+  {
+    "index": 72,
+    "kind": "multiply",
+    "question": "What is 14 times 5?",
+    "expected": "70",
+    "response": "70",
+    "correct": true,
+    "cpu_response": "70",
+    "cpu_correct": true
+  },
+  {
+    "index": 73,
+    "kind": "min",
+    "question": "Give the smallest number in [33, 14, 47].",
+    "expected": "14",
+    "response": "14",
+    "correct": true,
+    "cpu_response": "14",
+    "cpu_correct": true
+  },
+  {
+    "index": 74,
+    "kind": "parity",
+    "question": "Is 33 even or odd?",
+    "expected": "odd",
+    "response": "odd",
+    "correct": true,
+    "cpu_response": "odd",
+    "cpu_correct": true
+  },
+  {
+    "index": 75,
+    "kind": "lookup",
+    "question": "The cup is pink. The tray is black. What color is the cup?",
+    "expected": "pink",
+    "response": "pink",
+    "correct": true,
+    "cpu_response": "pink",
+    "cpu_correct": true
+  },
+  {
+    "index": 76,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":33,\"n\":14}.",
+    "expected": "33",
+    "response": "33",
+    "correct": true,
+    "cpu_response": "33",
+    "cpu_correct": true
+  },
+  {
+    "index": 77,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the pink black",
+    "expected": "black",
+    "response": "black",
+    "correct": true,
+    "cpu_response": "black",
+    "cpu_correct": true
+  },
+  {
+    "index": 78,
+    "kind": "logic",
+    "question": "Are there more than 14 apples in a box containing exactly 33 apples? Answer yes or no.",
+    "expected": "yes",
+    "response": "No",
+    "correct": false,
+    "cpu_response": "No",
+    "cpu_correct": false
+  },
+  {
+    "index": 79,
+    "kind": "units",
+    "question": "How many minutes are in 8 hours?",
+    "expected": "480",
+    "response": "48",
+    "correct": false,
+    "cpu_response": "48",
+    "cpu_correct": false
+  },
+  {
+    "index": 80,
+    "kind": "add",
+    "question": "What is 36 + 15?",
+    "expected": "51",
+    "response": "51",
+    "correct": true,
+    "cpu_response": "51",
+    "cpu_correct": true
+  },
+  {
+    "index": 81,
+    "kind": "subtract",
+    "question": "What is 36 minus 15?",
+    "expected": "21",
+    "response": "21",
+    "correct": true,
+    "cpu_response": "21",
+    "cpu_correct": true
+  },
+  {
+    "index": 82,
+    "kind": "multiply",
+    "question": "What is 15 times 2?",
+    "expected": "30",
+    "response": "30",
+    "correct": true,
+    "cpu_response": "30",
+    "cpu_correct": true
+  },
+  {
+    "index": 83,
+    "kind": "min",
+    "question": "Give the smallest number in [36, 15, 51].",
+    "expected": "15",
+    "response": "15",
+    "correct": true,
+    "cpu_response": "15",
+    "cpu_correct": true
+  },
+  {
+    "index": 84,
+    "kind": "parity",
+    "question": "Is 36 even or odd?",
+    "expected": "even",
+    "response": "Even",
+    "correct": true,
+    "cpu_response": "Even",
+    "cpu_correct": true
+  },
+  {
+    "index": 85,
+    "kind": "lookup",
+    "question": "The cup is white. The tray is pink. What color is the cup?",
+    "expected": "white",
+    "response": "white",
+    "correct": true,
+    "cpu_response": "white",
+    "cpu_correct": true
+  },
+  {
+    "index": 86,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":36,\"n\":15}.",
+    "expected": "36",
+    "response": "36",
+    "correct": true,
+    "cpu_response": "36",
+    "cpu_correct": true
+  },
+  {
+    "index": 87,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the white pink",
+    "expected": "pink",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 88,
+    "kind": "logic",
+    "question": "Are there more than 15 apples in a box containing exactly 15 apples? Answer yes or no.",
+    "expected": "no",
+    "response": "No",
+    "correct": true,
+    "cpu_response": "No",
+    "cpu_correct": true
+  },
+  {
+    "index": 89,
+    "kind": "units",
+    "question": "How many minutes are in 9 hours?",
+    "expected": "540",
+    "response": "54",
+    "correct": false,
+    "cpu_response": "54",
+    "cpu_correct": false
+  },
+  {
+    "index": 90,
+    "kind": "add",
+    "question": "What is 39 + 16?",
+    "expected": "55",
+    "response": "55",
+    "correct": true,
+    "cpu_response": "55",
+    "cpu_correct": true
+  },
+  {
+    "index": 91,
+    "kind": "subtract",
+    "question": "What is 39 minus 16?",
+    "expected": "23",
+    "response": "23",
+    "correct": true,
+    "cpu_response": "23",
+    "cpu_correct": true
+  },
+  {
+    "index": 92,
+    "kind": "multiply",
+    "question": "What is 16 times 3?",
+    "expected": "48",
+    "response": "48",
+    "correct": true,
+    "cpu_response": "48",
+    "cpu_correct": true
+  },
+  {
+    "index": 93,
+    "kind": "min",
+    "question": "Give the smallest number in [39, 16, 55].",
+    "expected": "16",
+    "response": "16",
+    "correct": true,
+    "cpu_response": "16",
+    "cpu_correct": true
+  },
+  {
+    "index": 94,
+    "kind": "parity",
+    "question": "Is 39 even or odd?",
+    "expected": "odd",
+    "response": "odd",
+    "correct": true,
+    "cpu_response": "odd",
+    "cpu_correct": true
+  },
+  {
+    "index": 95,
+    "kind": "lookup",
+    "question": "The cup is grey. The tray is white. What color is the cup?",
+    "expected": "grey",
+    "response": "grey",
+    "correct": true,
+    "cpu_response": "grey",
+    "cpu_correct": true
+  },
+  {
+    "index": 96,
+    "kind": "json",
+    "question": "Return the value of k in {\"k\":39,\"n\":16}.",
+    "expected": "39",
+    "response": "39",
+    "correct": true,
+    "cpu_response": "39",
+    "cpu_correct": true
+  },
+  {
+    "index": 97,
+    "kind": "span",
+    "question": "Write the last word of this sentence: Owls sleep near the grey white",
+    "expected": "white",
+    "response": "moon",
+    "correct": false,
+    "cpu_response": "moon",
+    "cpu_correct": false
+  },
+  {
+    "index": 98,
+    "kind": "logic",
+    "question": "Are there more than 16 apples in a box containing exactly 39 apples? Answer yes or no.",
+    "expected": "yes",
+    "response": "No",
+    "correct": false,
+    "cpu_response": "No",
+    "cpu_correct": false
+  },
+  {
+    "index": 99,
+    "kind": "units",
+    "question": "How many minutes are in 10 hours?",
+    "expected": "600",
+    "response": "600",
+    "correct": true,
+    "cpu_response": "600",
+    "cpu_correct": true
+  }
+]

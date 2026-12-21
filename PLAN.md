@@ -1,6 +1,8 @@
 # Reproduction and contribution plan
 
 See the [ranked engineering checklist and measurements](RANKED.md) for the latest cross-project work.
+See [scaling and numerical validation](EXECUTION.md) for the follow-up experiments.
+
 ## 1. Establish the baseline
 
 Use [HexEngine revision 9ce915e](https://github.com/abdelkareemkobo/hexengine/tree/9ce915e13ab374f32b5641eaa917db656f88ef1c). Record the compiler, SDK, DSP firmware, llama.cpp revision, build flags, kernel, power profile, CPU affinity and starting temperature. Check that the DSP executes work and report any fallback or initialization failure.

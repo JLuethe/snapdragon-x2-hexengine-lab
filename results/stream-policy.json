@@ -1,0 +1,38 @@
+{
+  "train": {
+    "mixed": {
+      "median_rate": 139.07980375,
+      "wait_ms": 0.119,
+      "dma_ms": 0.7344999999999999
+    },
+    "small": {
+      "median_rate": 144.23758825,
+      "wait_ms": 0.027,
+      "dma_ms": 0.3905
+    },
+    "large": {
+      "median_rate": 144.07696825,
+      "wait_ms": 0.391,
+      "dma_ms": 0.25
+    }
+  },
+  "selected": "small",
+  "test": {
+    "mixed": {
+      "median_rate": 142.9831835,
+      "wait_ms": 0.28,
+      "dma_ms": 0.269
+    },
+    "small": {
+      "median_rate": 143.54578650000002,
+      "wait_ms": 0.0335,
+      "dma_ms": 0.389
+    },
+    "large": {
+      "median_rate": 139.6848185,
+      "wait_ms": 0.44399999999999995,
+      "dma_ms": 0.272
+    }
+  },
+  "change_pct": 0.3934749431565354
+}
