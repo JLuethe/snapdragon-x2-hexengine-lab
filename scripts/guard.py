@@ -56,6 +56,29 @@ def run(args):
         return guarded(args)
 
 
+def memory_check(root=Path("/proc"), groups=Path("/sys/fs/cgroup")):
+    """Fail closed on pressure in the service, its ancestors or the host."""
+    available = next((int(row.split()[1]) for row in (root / "meminfo").read_text().splitlines()
+                      if row.startswith("MemAvailable:")), 0)
+    if available < 6 * 1024**2:
+        raise RuntimeError("less than 6 GiB RAM available")
+    entry = (root / "self/cgroup").read_text().strip()
+    if not entry.startswith("0::/") or ".." in entry.split("/") or entry.startswith("0:://"):
+        raise RuntimeError("expected unified cgroup")
+    group = groups / entry[4:]
+    paths = [root / "pressure/memory"]
+    while group != groups:
+        paths.append(group / "memory.pressure")
+        group = group.parent
+    for path in paths:
+        fields = (path.read_text().splitlines() or [""])[0].split()
+        if len(fields) < 2 or fields[0] != "some" or not fields[1].startswith("avg10="):
+            raise RuntimeError("missing memory pressure telemetry")
+        pressure = float(fields[1].split("=")[1])
+        if not 0 <= pressure < 10:
+            raise RuntimeError(f"memory pressure stop at {pressure}% in {path}")
+
+
 def guarded(args):
     stop_c = vars(args).get("stop_c", LIMIT)
     if not 0 < stop_c <= LIMIT:
@@ -67,6 +90,9 @@ def guarded(args):
         raise ThermalStop(peak)
     if peak >= 58:
         raise RuntimeError("wait for cooling below 58 C before starting")
+    monitor_memory = vars(args).get("monitor_memory", False)
+    if monitor_memory:
+        memory_check()
     start = time.monotonic()
     deadline = start + args.seconds
     proc = subprocess.Popen(args.command, start_new_session=True)
@@ -81,6 +107,8 @@ def guarded(args):
             peak = max(peak, current)
             if current >= stop_c:
                 raise ThermalStop(current)
+            if monitor_memory:
+                memory_check()
             if time.monotonic() >= deadline:
                 raise RuntimeError("timeout")
             if proc.poll() is not None:
@@ -97,6 +125,8 @@ def guarded(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--monitor-memory", action="store_true",
+                        help="require 6 GiB available RAM and memory PSI avg10 below 10 percent")
     parser.add_argument("--metadata-only", action="store_true",
                         help="short, low-priority inspection on one core, never for benchmarks")
     parser.add_argument("--stop-c", type=int, default=LIMIT,
