@@ -165,3 +165,7 @@ The eight outstanding items above remain gated by missing historical tokens, una
 ## 09:28 Pacific checkpoint · FastRPC observation
 
 A [private observation build](patches/listener-deinit.md#observation-build-for-supervised-diagnosis) now distinguishes DEINIT from missing session state without clearing error 107. The simulated loop correctly reported 400 and 200 cases respectively. The journal parser rejected ambiguous cases and reproduced all 31 archived classifications. Sampled peak 42.8°C. No live cause established. The next device test still requires supervision.
+
+## 09:30 Pacific checkpoint · Qwen4 layer isolation
+
+The [same-input projection diagnostic](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/a65026a/accelerators/THREAD-DRIFT.md#same-input-projection-checks) compares CPU and worker tails before replacing selected layers. A CPU fixture verified all 16 combinations and the ordinary split path. Eight launch checks passed. Development peak 43.6°C, disk free 142.4 GiB. No model or DSP execution. After supervised shutdown validation, first verify paired logits with all CPU outputs retained. N098 remains open.
