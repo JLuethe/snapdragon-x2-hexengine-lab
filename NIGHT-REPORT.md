@@ -129,3 +129,7 @@ The [updated evaluator](https://github.com/JLuethe/nemotron-cascade-3-snapdragon
 ## 09:09 Pacific follow-up · Block 26 residuals
 
 [Feed-forward replay](results/block26.md#does-the-earlier-residual-matter) reproduced archived HMX first rows within 0.093 L2 on three histories. In the selective rounding simulation, using the GEMV residual for both normalization and addition reduced the gap to GEMV from 87.53–176.64 to 8.53–9.06. Changing normalization alone worsened the prose result. Compare both branches on a supervised capture before attributing the discrepancy to normalization. These were CPU simulations only. Peak 43.6°C.
+
+## 09:11 Pacific follow-up · Selective diagnostic
+
+The [extended private build](results/trace-preflight.md#block-26-output-check) covers block 26 input, normalization and output. Host and DSP library linked with the expected import set. Offline checks detected unpatched inputs and rejected five malformed captures. No device session ran. Peak 41.7°C. N093 and N094 remain pending supervised measurements.

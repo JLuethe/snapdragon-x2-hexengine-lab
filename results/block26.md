@@ -45,7 +45,7 @@ For prose, substituting the normalization input alone increased the distance. Fo
 
 ### Replay checks
 
-The [script](../scripts/ffn-rounding.py) reuses the [query rounding model](dec21-device.md#query-arithmetic-replay-across-blocks) on the three Q4_K projections. It checks all decoded weights against the GGUF reader. A 32-lane sum of squares followed by a tree reduction reproduced the recorded HMX normalization tiles exactly after FP16 conversion on all three rows.
+The [script](../scripts/ffn_rounding.py) reuses the [query rounding model](dec21-device.md#query-arithmetic-replay-across-blocks) on the three Q4_K projections. It checks all decoded weights against the GGUF reader. A 32-lane sum of squares followed by a tree reduction reproduced the recorded HMX normalization tiles exactly after FP16 conversion on all three rows.
 
 | History | FP32 replay vs HMX | Round only activation tiles vs HMX | Round tiles and weights vs HMX | Signed 8-bit activation replay vs GEMV |
 |---|---:|---:|---:|---:|
@@ -61,6 +61,6 @@ Reproduce from the lab root with the archived local traces and pinned Qwen2.5 en
 
 ```bash
 bash scripts/isolated-run.sh "$N/ffn-check" 3 1 40 taskset -c 0 uclampset -m 0 -M 380 \
-  local/py/bin/python scripts/ffn-rounding.py
+  local/py/bin/python scripts/ffn_rounding.py
 cmp "$N/ffn-check/out" results/ffn-rounding.csv
 ```

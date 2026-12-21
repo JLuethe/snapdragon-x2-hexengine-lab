@@ -19,3 +19,20 @@ Use scripts/vtcm_report.py LOG FIRST_PC for mailbox validation (0 or 291). The p
 ## Build validation
 
 All three host binaries and Hexagon libraries compiled privately. Import sets matched the baseline after sorting both lists under the C locale. The initial matched build introduced __truncsfhf2. It was rejected and replaced by exact integer packing for the bounded input codes. The CPU checker initially produced negative zero after floating-point negation. Negating integer codes before conversion mirrors the C implementation. scripts/check-matched-lanes.py on the final matched build compared all 255 signed codes and 3,072 lanes byte for byte against binary16. The six synthetic parser and numerical tests passed. Successful builds peaked at 48.4°C. These are host-side results.
+
+## Block 26 output check
+
+The optional residual build applies the same selective patch and records PC 296 after PCs 291 and 292. The three host indices for input selection, filenames and mailbox labels advance together after the third PC. A strict list check restricts this mode to 291,292,296 repeated three times. Each PC requires separate M=1 and M=64 prefix evaluations. This means 18 steps in one session, with no claim that all three vectors come from a single forward pass. The previous two-PC builds retain their shorter limits.
+
+For offline reproduction follow the private build procedure above with mode residual. Run the checks through the same isolated CPU runner.
+
+```bash
+bash scripts/isolated-run.sh "$N/residual-tests" 3 1 45 taskset -c 0 uclampset -m 0 -M 380 \
+  bash -ec 'local/py/bin/python scripts/test_vtcm_report.py
+            local/py/bin/python scripts/test_matched.py
+            local/py/bin/python scripts/check-residual.py'
+```
+
+The [CPU check](../scripts/check-residual.py) used synthetic mailbox values around previously recorded unpatched control, code and control vectors. It rejected a missing step, wrong mailbox PC, wrong trace PC, altered repeat and truncated vector. The [report](../scripts/residual_report.py) detected 1,529 and 1,528 prefill differences against the selective normalization formula. Decode had zero differences. Given the actual stored normalizations, predicted block outputs were within 0.089 L2. Substituting the selective CPU normalization raised these differences to 434.61 and 564.40 as expected for unpatched data. The six existing tests passed and the earlier 39-row CPU replay reproduced byte for byte. Peak 41.7°C for the private build and 37.0°C for analysis.
+
+No live test has been performed with this module. After supervised clearance and successful shorter diagnostics, use scripts/vtcm_report.py LOG residual and scripts/residual_report.py DIRECTORY on a completed capture. Check the device journal separately even on exit zero. Compare the PC 296 errors conditioned on recorded PC 292 and independently reconstructed PC 292. A clean PC 292 result with high error in both PC 296 columns points to the subsequent feed-forward operations or replay assumptions. Preserve raw vectors privately.

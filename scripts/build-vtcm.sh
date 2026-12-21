@@ -15,12 +15,15 @@ cp "$d/aba/host/hex2_main.c" "$d/host/"
 case ${2:-ring} in
     ring) ;;
     matched) python3 scripts/matched-input.py "$d";;
-    selective)
+    selective|residual)
         patch --fuzz=0 -p1 -d "$d" < patches/layer26.patch
         sed -i "s/0,1,0,1,0,1/291,292,291,292,291,292/" "$d/host/hex2_main.c"
         grep -q "291,292,291,292,291,292" "$d/host/hex2_main.c";;
     *) exit 2;;
 esac
 python3 scripts/vtcm-trace.py "$d"
+if [[ ${2:-ring} == residual ]]; then
+    python3 scripts/residual-host.py "$d/host/hex2_main.c"
+fi
 bash scripts/build.sh "$d"
 bash scripts/check-vtcm.sh "$d"
