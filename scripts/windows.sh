@@ -4,7 +4,7 @@ set -euo pipefail
 ulimit -c 0
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1
 : "${RPC:?}" "${ADSP_LIBRARY_PATH:?}"
-guard() { python3 scripts/guard.py --seconds 60 --growth-gib 1 -- "$@"; }
+guard() { python3 scripts/guard.py --stop-c 75 --seconds 60 --growth-gib 1 -- "$@"; }
 if [[ $1 == build ]]; then
     mkdir local/dual
     cp -a local/fixed/{host,include,dsp} local/dual/

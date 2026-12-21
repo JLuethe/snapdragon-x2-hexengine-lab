@@ -1,0 +1,16 @@
+{
+  "diagnostic": {
+    "listener_badstate_during_close": 4,
+    "session_not_initialized_during_close": 1
+  },
+  "paired": {
+    "listener_badstate_during_close": 5,
+    "no_error_seen": 3,
+    "session_not_initialized_during_close": 4
+  },
+  "windows": {
+    "listener_badstate_during_close": 5,
+    "no_error_seen": 3,
+    "session_not_initialized_during_close": 6
+  }
+}

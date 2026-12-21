@@ -42,7 +42,8 @@ def prepare(folder, model):
     sys.path.insert(0, str(Path('local/upstream/tools').resolve()))
     from gguf_to_tokenizer import EdgeTokenizer
     tok = EdgeTokenizer(model.resolve(), cache=folder/'tokenizer')
-    ids = tok.encode({'prose': PROSE, 'code': CODE}[folder.name])[:128]
+    from diverse import cases
+    ids = tok.encode({'prose': PROSE, 'code': CODE, **cases()}[folder.name])[:128]
     assert len(ids) == 128
     (folder/'input.ids').write_text(' '.join(map(str, ids))+'\n')
 
