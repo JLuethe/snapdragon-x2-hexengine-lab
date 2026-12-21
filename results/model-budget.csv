@@ -1,0 +1,10 @@
+architecture,backend,weights_bytes,estimate_bytes,ceiling_bytes,status
+nemotron_h_moe,cpu,18898091648,23193058944,35433480192,needs supervised preflight
+nemotron_h_moe,opencl,18898091648,60989242240,35433480192,reject
+nemotron_h_moe,vulkan,18898091648,42091150592,35433480192,reject
+qwen4exp,cpu,36239364384,40534331680,35433480192,reject
+qwen4exp,opencl,36239364384,113013060448,35433480192,reject
+qwen4exp,vulkan,36239364384,76773696064,35433480192,reject
+llama,cpu,773025920,5067993216,35433480192,needs supervised preflight
+llama,opencl,773025920,6614045056,35433480192,needs supervised preflight
+llama,vulkan,773025920,5841019136,35433480192,needs supervised preflight

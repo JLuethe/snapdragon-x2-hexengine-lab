@@ -1,0 +1,7 @@
+position,batch,changed,max_abs,nmse,winner_equal,changed_vs_clean_batch,changed_vs_other_suffix
+0,0,0,0,0,1,0,0
+0,1,0,0,0,1,0,0
+2,0,0,0,0,1,0,0
+2,1,151936,0.49796748,0.0021210349,1,151936,0
+5,0,0,0,0,1,151936,0
+5,1,151936,0.51711762,0.0019486633,1,0,0
