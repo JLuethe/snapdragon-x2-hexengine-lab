@@ -1,5 +1,13 @@
 # X2 local inference and measurements
 
+## December 21 UTC summary
+
+Keep optimized CPU generation and Cascade V2a as defaults. Inkling routing preserved logits, but the gains were small on longer responses. Vulkan precision helped without clearing the accuracy gate. For HexEngine, the strongest lead is activation quantization. See the [task ledger](X2-120.md) for remaining work.
+
+External power returned. Peak sampled workload temperature was 58.7°C. At the final storage check, 20.96 GiB remained free with the 8 GiB compressed swap device nearly full. Less than 1 GiB remained above the disk reserve. Large builds and full-model GPU comparisons are on hold. Long-context GPU tests still require supervision. No calibrated power trace was available.
+
+## Local launcher
+
 From this lab set H to this checkout, O to the OpenCL lab and V1 to the original b12973 Cascade checkout. M points to a local Llama 3.2 1B Q4_0 GGUF. Keep the sibling gguf-precision-lab checkout available for header inspection.
 
 ```sh
@@ -48,7 +56,7 @@ The [history view](results/history-x2.html) tracks 165 series including V4 and f
 
 ## Upstream review
 
-At 04:49 UTC on December 21, [llama.cpp #35252](https://github.com/ggml-org/llama.cpp/pull/35252) was open with one approval and a request for another review. The approved argsort follow-up remains conditional on merge. [HexEngine #2](https://github.com/abdelkareemkobo/hexengine/pull/2) was open without feedback. No additional submission.
+At 05:17 UTC on December 21, [llama.cpp #35252](https://github.com/ggml-org/llama.cpp/pull/35252) was open with one approval, 12 passing checks and a request for another review. The approved argsort follow-up remains conditional on merge. [HexEngine #2](https://github.com/abdelkareemkobo/hexengine/pull/2) was open without feedback. No additional submission.
 
 ## Subsequent checks
 
@@ -83,3 +91,18 @@ The [short screen](results/cpu-policy.csv) reversed the order of two and four wo
 Use four workers at 420 for this short 1B benchmark. The general server keeps 340 because different models and long requests have separate thermal behavior. A minute of measurements cannot establish a long-term thermal ceiling or efficiency optimum.
 
 The [general CPU routing candidate](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/60abbec/benchmarks/ROUTING.md) passed 896 instrumented operator comparisons across four formats. Keep it experimental until performance reproduces. The highest sampled workload temperature in this group of experiments was 58.7°C during the OpenCL test. Approximately 21.0 GiB remained free.
+
+## Follow-up experiments and decisions
+
+- [Inkling on mixed cores](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/c28dfd2/benchmarks/ROUTING.md) used pinned workers after an unpinned trial was stopped for unreliable placement. Weighting work by CPU capacity beat an equal split by 9.91% over 16 steps. Over 128 steps the generic, equal and weighted controls averaged 8.125, 7.481 and 8.175 tokens/s with identical logits. The 0.61% advantage over generic routing is too small to adopt. Predictive hints for 1, 4 and 16 cache lines produced no clear gain.
+- [Cascade fixed-route comparison](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/tree/399b1c6/research/v4) covered 134 candidates across four histories. V2a reduced output squared error by 13.99% on up and 5.79% on down relative to V2b, even as down weight error increased 17.4%. This supports testing activation-based selection. The experiment cannot attribute the entire perplexity difference to these experts.
+- [Qwen4](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/cb0e11f/accelerators/MULTI.md) stages 16.25 MiB of logical copies per pass. The pinned HTP backend lacks host pointer import. The query latency above excludes unfinished DSP work and copies, so it cannot explain the entire observed wait.
+- [Block 26 replay](results/block26.md) isolated six recorded inputs. Activation quantization alone changed the residual by median L2 576.51, versus 22.99 for rounding both accumulation stages every 32 products. Simulated FP16 cache storage improved all 12 key/value vectors at 512 versus 272 bytes per row. Validate activation precision first on device.
+- [OpenCL event chaining](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/78ef048/LAYOUT.md) cut host elapsed time 60–66% on an integer dot microbenchmark. Measure graph-level gains with all host reads and buffer lifetime dependencies preserved before changing dispatch.
+- [Matched projections](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/5ac8d3c/VULKAN-PRECISION.md) used real Qwen4 and Cascade weights with seeded activations. Vulkan FP32 requests reduced error in all eight batched cases. At 64 columns Cascade's state-space output took 1.28 ms on Vulkan FP32, 2.50 ms on OpenCL and 9.98 ms on two CPU cores. The CPU led both single-column Qwen4 cases. Transfers were excluded.
+
+## Compatibility checkpoint
+
+All 24 local Python tests passed, including forward, reversed and drifted patches in an extracted source tree nested inside a checkout. The checker now prevents Git from silently skipping paths relative to an outer repository. The storage guard test supplies projected bytes directly to fit the test wrapper's file cap.
+
+Source markers, six OpenCL patches and the Inkling routing patch passed against llama.cpp 6a72ead8115d17ffe8d37bd32d49cd1135548f96. FastRPC and HexEngine checks used the pinned revisions above. These checks cover source context only. The [subgroup draft](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/ac8d764/candidates/subgroup-review.md) and [Vulkan reproducer](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/ac8d764/candidates/precision-review.md) are ready for local review. Neither was submitted.

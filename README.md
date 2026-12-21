@@ -1,5 +1,7 @@
 # Snapdragon X2 HexEngine Lab
 
+**[X2 engineering report](X2-RUN.md)** · [120-task tracker](X2-120.md)
+
 **[Overnight results](MORNING.md)** · [Evidence by task](RUN-INDEX.md) · [Checklist](OVERNIGHT-BACKLOG.md) · [Paired streaming](results/paired.md)
 
 Can we reproduce [Kobo's HexEngine](https://github.com/abdelkareemkobo/hexengine) results on a second ASUS Zenbook A16 while preserving model quality?
