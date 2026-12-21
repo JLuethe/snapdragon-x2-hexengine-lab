@@ -37,3 +37,5 @@ See the [100-task project index](PROJECTS.md) for priorities, evidence and stret
 ## Expanded engineering checks
 
 See [the 35–100 checklist and results](X2-35-100.md) for the expanded request, with separate numbering from PROJECTS.md.
+
+[Seven follow-up experiments and current decisions](PRIORITIES.md)

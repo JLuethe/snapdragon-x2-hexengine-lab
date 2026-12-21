@@ -48,3 +48,5 @@ For the diagnostic run, create a second checkout at the pinned commit in local/f
 The guard's metadata-only mode is reserved for short read-only checks and small reports while a build runs. It pins a separate low-priority process to one core for at most 30 seconds. Benchmarks and builds must use the default exclusive mode.
 
 [Expanded engineering report and checkpoints for tasks 35–100](X2-35-100.md)
+
+[Current results for the seven follow-up experiments](PRIORITIES.md)
