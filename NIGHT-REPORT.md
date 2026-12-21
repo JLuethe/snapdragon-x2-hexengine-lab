@@ -125,3 +125,7 @@ The [updated evaluator](https://github.com/JLuethe/nemotron-cascade-3-snapdragon
 ## 09:07 Pacific follow-up · HexEngine query rounding
 
 [CPU arithmetic replay](results/dec21-device.md#query-arithmetic-replay-across-blocks) identified consistent candidates on blocks 0 and 26. Signed 8-bit activation groups closely reproduced GEMV. Rounding the Q4_K scale, minimum, product, difference and projection output separately to half precision reproduced HMX more closely than FP32 replay in all three block 26 histories. Peak 47.5°C across development. This is evidence about the saved first rows. N092 and N093 still require matched inputs and a selective DSP operation respectively.
+
+## 09:09 Pacific follow-up · Block 26 residuals
+
+[Feed-forward replay](results/block26.md#does-the-earlier-residual-matter) reproduced archived HMX first rows within 0.093 L2 on three histories. In the selective rounding simulation, using the GEMV residual for both normalization and addition reduced the gap to GEMV from 87.53–176.64 to 8.53–9.06. Changing normalization alone worsened the prose result. Compare both branches on a supervised capture before attributing the discrepancy to normalization. These were CPU simulations only. Peak 43.6°C.

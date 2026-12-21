@@ -30,3 +30,37 @@ python3 scripts/precision-report.py
 ```
 
 Sampled peak 42.8°C for the block replay and 40.3°C for the cache simulation.
+
+## Does the earlier residual matter?
+
+Yes. In [39 CPU simulations](ffn-rounding.csv), the effect depended on both uses of the incoming residual. It feeds RMS normalization for the gate and up projections and is added back after the down projection. The table reports first-row L2 distance to the archived GEMV output at PC 296. Each column uses the same simulated selective rounding of the normalized gate and up input before conversion to a half tile.
+
+| History | Both inputs from HMX | GEMV for normalization only | GEMV for addition only | Both inputs from GEMV |
+|---|---:|---:|---:|---:|
+| Control | 135.19 | 63.36 | 76.70 | 9.06 |
+| Prose | 87.53 | 117.45 | 32.86 | 8.72 |
+| Code | 176.64 | 169.36 | 10.74 | 8.53 |
+
+For prose, substituting the normalization input alone increased the distance. For code, substituting only the skip connection removed most of it. Consistently reducing the gap required changing both uses together. Treat the substitutions as controls for upstream error propagation. They need stored GEMV data and cannot serve as a deployed fix. The next device comparison should capture PC 291 alongside PC 292 and PC 296. A close normalization match alone cannot establish block output agreement.
+
+### Replay checks
+
+The [script](../scripts/ffn-rounding.py) reuses the [query rounding model](dec21-device.md#query-arithmetic-replay-across-blocks) on the three Q4_K projections. It checks all decoded weights against the GGUF reader. A 32-lane sum of squares followed by a tree reduction reproduced the recorded HMX normalization tiles exactly after FP16 conversion on all three rows.
+
+| History | FP32 replay vs HMX | Round only activation tiles vs HMX | Round tiles and weights vs HMX | Signed 8-bit activation replay vs GEMV |
+|---|---:|---:|---:|---:|
+| Control | 3.131 | 4.377 | 0.088 | 0.0088 |
+| Prose | 2.457 | 4.094 | 0.093 | 0.0059 |
+| Code | 3.363 | 4.679 | 0.072 | 0.0025 |
+
+Each column uses the corresponding path's own recorded PC 291 residual and PC 292 normalized input. The FP32 replay uses decoded GGUF weights. The tile model rounds gate, up, SwiGLU and down outputs to FP16. Weight rounding also rounds scale, minimum, product and subtraction separately. The GEMV approximation rounds activations in groups of 256 before both stages. CPU matrix products use FP32 and SiLU uses NumPy. Only the first row is available for the overflow guard, which uses two rows on device. No simulated row required scaling.
+
+In the CSV input 0 denotes the GEMV trace and 1 the HMX trace. The first table uses input 1 before_tile, swap_norm, swap_skip and input 0 before_tile respectively. The after_tile control rounds the already stored half input. The l2_float column compares with the FP32 replay for the indicated input. These values measure agreement with historical device outputs. The selective operation itself still requires a device capture.
+
+Reproduce from the lab root with the archived local traces and pinned Qwen2.5 environment. Final peak 37.0°C, development peak 43.6°C.
+
+```bash
+bash scripts/isolated-run.sh "$N/ffn-check" 3 1 40 taskset -c 0 uclampset -m 0 -M 380 \
+  local/py/bin/python scripts/ffn-rounding.py
+cmp "$N/ffn-check/out" results/ffn-rounding.csv
+```
