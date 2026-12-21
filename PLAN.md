@@ -26,3 +26,7 @@ For each upstream candidate, prepare a minimal reproducer, exact revision, expec
 ## 4. Extended unattended backlog
 
 Use the [additional work queue](OVERNIGHT-BACKLOG.md) alongside the original overnight plan. Start with the interrupted CPU sweeps and runner checks. If HexEngine is blocked, prioritize Cascade V2. Keep model-specific code and results in the owning projects.
+
+## 5. Cross-project research
+
+See the [100-task project index](PROJECTS.md) for priorities, evidence and stretch goals.
