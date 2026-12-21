@@ -153,3 +153,11 @@ The interrupted candidate peaked at 1,185,259,520 bytes charged to its service. 
 ## 09:22 Pacific follow-up · Vulkan precision
 
 [Direct quantized matrix shader audit](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/8322407/VULKAN-PRECISION.md#direct-quantized-matrix-shaders) validated 12 offline specializations. Mixed dot products can return FP32 and then round to FP16. The new private diagnostic captures a shader identifier alongside the pipeline name. The parser accepted 24 synthetic dispatches and rejected 12 malformed sets. Peak 45.5°C. N076 and N077 still lack per-dispatch device records.
+
+## 09:26 Pacific checkpoint · IQ4 and remaining gates
+
+[IQ4_NL and IQ4_XS](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/fb11612/SME-K.md#batched-iq4-tiles) matched the ARM reference on 49,152 outputs after correcting the NL pair reduction. The earlier NL panel changed 17,986 of 24,576 values on these longer rows. Batching eight SME products improved median tile throughput by 13.1–16.6% across the eight format and size combinations against identical arithmetic with separate streaming regions. This excludes input quantization and model execution. Peak 42.4°C.
+
+The overnight list stands at 112/120. Parent task 47 brings the original tracker to 91/120, closing 13 of the 42 originally open objectives. At 17:26 UTC #35252 remained open with one approval and HexEngine #2 had no reviews. No new submission. Storage remaining 142.5 GiB. No benchmark service running.
+
+The eight outstanding items above remain gated by missing historical tokens, unavailable original weights, supervised device work, failed split accuracy and the upstream merge. Start the next supervised session with FastRPC teardown tracing and confirm clean shutdown before DSP comparisons. Check parent memory pressure before loading any models. Keep the upstream CPU generation path enabled.
