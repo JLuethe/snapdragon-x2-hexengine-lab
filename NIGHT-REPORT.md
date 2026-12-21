@@ -1,4 +1,4 @@
-# Snapdragon X2 · December 21 working report
+# Snapdragon X2 · December 21 morning report
 
 ## Interruption and recovery
 
@@ -44,3 +44,37 @@ The growth column gives the additional disk budget passed to the guard, includin
 [The offline registry](results/registry.csv) ranks only the archived exact 512-input, 65-output fixtures. Run scripts/registry.py with the OpenCL lab results/x2/league.csv as argument. It estimates warm time from median first-token latency and throughput for 64 further tokens. It excludes startup. The fastest matching fixture used the HexEngine sketch on both models. Independent generation diverged on other prompts. No recommendation transfers to another prompt or backend revision. Mixed routes require measured handoff time and end-to-end agreement. No such route was eligible. The live launcher remains CPU-only.
 
 The selector permits an independently validated CPU alternative only during configuration preflight. Tests cover missing libraries, unsupported configurations, stale CPU revisions and power loss during fallback. The 28 platform and safety tests passed. No calibrated meter trace exists. Energy cells remain blank and meter validation used synthetic inputs. See [meter requirements](X2-RUN.md).
+
+## Morning closeout · December 21, 2026
+
+[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. Of the 120 overnight items, 109 have evidence at the requested scope and 11 remain open. Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
+
+### Additional measurements
+
+- [Hexagon](results/dec21-device.md) restored all four A vectors exactly after changing the first token to B. FastRPC error 107 during close ended hardware work despite process exit zero. This supersedes the earlier clean initialization check. No retry. Offline, the control's first projected winner change appeared at block 26. The best replay by winner count still disagreed at 50 of 1,344 positions. Use CPU for correctness.
+- [Qwen4](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/3918c7d/accelerators/MULTI.md) staged 1.625 MiB across four layers. Both held-out cases failed continuation agreement. The latency replay rejected the split. No host import or real overlapping expert execution was demonstrated.
+- [Vulkan](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/2c52f09/VULKAN-PRECISION.md) passed the strict precision gate on just one of four held-out prompts with blocks 3, 5 and 13. Reject this mask. For the V2a SSM projection at width 64 including transfers with resident weights, Vulkan took 1.28–1.34 ms, OpenCL 3.16–9.73 ms and CPU 10.08–10.10 ms. Vulkan also had higher NMSE than OpenCL (0.000101 versus 0.0000142). These are two run medians per backend on one matrix.
+- [OpenCL](https://github.com/JLuethe/snapdragon-x2-opencl-lab/commit/b99e823) matched the synchronous control at widths 1, 16 and 64 with a Q8 upload event. Discarded an initial trace with two backend libraries loaded. A single-module 15-layer, 64-ID probe without GPU attention recorded 168 projection rows across 56 groups. K and V crossed a graph boundary from Q despite the shared address. Keep separate packed buffers. Prompt NMSE was 0.000151 and next-step NMSE zero. No model speedup claimed.
+- [SME](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/b9797ba/SME-K.md) lost to repacking in all 20 shape comparisons including eight held out. The isolated opt-in panel remains experimental.
+- [Short Llama 1B CPU runs](results/short-cpu.csv) used forward and reverse orders, eight samples per process and two processes per setting. With four workers, increasing the utilization cap from 340 to 420 moved pp128 from 204.13 to 255.54 tokens/s and tg32 from 62.16 to 71.51. At 420 the two process medians spanned 255.23–255.86 and 71.38–71.64 respectively. Two workers at 420 gave 128.20 and 40.98. Peak 56.7°C. Longer steady-state limits and joules per token remain unknown.
+- [Inkling](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/3de1c4d/benchmarks/SPECULATION.md) scheduling and acceptance simulations do not establish device gains. A supplementary hint validation stopped on memory pressure at 10.59% and 43.2°C with zero cgroup OOM kills. Its new bounds checks compiled but full inference remains unvalidated. The [rollback control](results/draft-gates.md) verified discarded-token independence in six Qwen2.5 trials. Changing batch shape still changed logits.
+
+### Outstanding overnight items and next experiments
+
+| Items | Missing evidence and next step |
+|---|---|
+| N013 | The archive lacks complete prior V2a token IDs. Preserve the new baseline for future comparisons. |
+| N059 | No SME variant passed the selection criteria. Retain repacking until a candidate wins. |
+| N071 | Old Vulkan failures lack margins. Capture logits and operation IDs on a supervised repeat. |
+| N076 | Ten offline SPIR-V variants explain plausible precision paths. Capture pipeline identity per projection to verify live selection. |
+| N077 | V2a matched V2b for both sampled matrices. The original Q4_K_M comparison needs unavailable baseline evidence. |
+| N087 | The historical draft estimate includes scheduling in residual time. Separate verification timing is missing. |
+| N092–094 | Matched HMX/HVX inputs, selective DSP intermediate output and live allocator high-water marks require new instrumentation and supervised validation after shutdown diagnosis. |
+| N098 | Four-layer correctness failed. Resolve the remaining divergence with fixed CPU dispatch before timing full generation. |
+| N114 | Argsort remains gated on #35252 merging and contribution conditions. |
+
+The older extended checklist still lacks the original event timestamps for I02. No calibrated power samples, replacement weights or previously unstable GPU runs were used. Local case directories retain raw outputs and logs. Published files contain summaries and numeric samples. The last storage reading was 143.4 GiB free. The highest recorded sample remains 67.4°C with the interruption gap described above.
+
+### GitHub
+
+The active checks at 15:23, 15:47, 16:11 and 16:19 UTC found #35252 open with one approval and a second review requested. HexEngine #2 remained open without comments or reviews. No new upstream PR or external response was sent. Reviewed work is published in this lab, the linked OpenCL, Qwen4 and Inkling repositories, [GGUF Precision Lab](https://github.com/JLuethe/gguf-precision-lab/commit/c45b9bd) and [Cascade](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/commit/399b1c6). Unrelated Qwen4 edits stayed local.
