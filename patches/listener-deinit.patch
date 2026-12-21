@@ -1,0 +1,53 @@
+--- a/inc/fastrpc_common.h
++++ b/inc/fastrpc_common.h
+@@ -180,6 +180,8 @@
+   *  used to identify whether there are any active remote calls for a specific domain
+   */
+ int fastrpc_session_get(int domain);
++/* Same reference contract, with a separate indication of domain teardown. */
++int fastrpc_listener_get(int domain, bool *deinitializing);
+ /**
+   * @brief decrements the reference count of the domain.
+   *  used to identify whether there are any active remote calls for a specific domain
+--- a/src/fastrpc_apps_user.c
++++ b/src/fastrpc_apps_user.c
+@@ -678,12 +678,19 @@
+ }
+
+ int fastrpc_session_get(int domain) {
++  return fastrpc_listener_get(domain, NULL);
++}
++
++int fastrpc_listener_get(int domain, bool *deinitializing) {
++  if (deinitializing)
++    *deinitializing = false;
+   int ref = -1;
+   struct handle_list *hl = hlist_lookup(domain);
+   do {
+     if (hl) {
+       pthread_mutex_lock(&hl->mut);
+       if (hl->state == FASTRPC_DOMAIN_STATE_DEINIT) {
++        if (deinitializing) *deinitializing = true;
+         pthread_mutex_unlock(&hl->mut);
+         return AEE_ENOTINITIALIZED;
+       }
+--- a/src/listener_android.c
++++ b/src/listener_android.c
+@@ -187,7 +187,16 @@
+         goto bail;
+       }
+     }
+-    FASTRPC_GET_REF(domain);
++    /* next2 can succeed while domain_deinit is waiting to join us. */
++    bool deinitializing = false;
++    nErr = fastrpc_listener_get(domain, &deinitializing);
++    if (nErr == AEE_ENOTINITIALIZED && deinitializing) {
++      FARF(RUNTIME_HIGH, "Listener stopping during deinit of domain %d", domain);
++      nErr = AEE_SUCCESS;
++      goto bail;
++    }
++    VERIFY(AEE_SUCCESS == nErr);
++    ref = 1;
+     if (__builtin_smul_overflow(inBufsLenReq, 2, &bufs_len)) {
+       FARF(ERROR,
+            "Error: %s: overflow occurred while multiplying input buffer size: "

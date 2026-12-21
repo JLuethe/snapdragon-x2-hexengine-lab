@@ -78,3 +78,7 @@ The older extended checklist still lacks the original event timestamps for I02. 
 ### GitHub
 
 The active checks at 15:23, 15:47, 16:11 and 16:19 UTC found #35252 open with one approval and a second review requested. HexEngine #2 remained open without comments or reviews. No new upstream PR or external response was sent. Reviewed work is published in this lab, the linked OpenCL, Qwen4 and Inkling repositories, [GGUF Precision Lab](https://github.com/JLuethe/gguf-precision-lab/commit/c45b9bd) and [Cascade](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/commit/399b1c6). Unrelated Qwen4 edits stayed local.
+
+## Follow-up after the device stop
+
+The [narrow FastRPC candidate](patches/listener-deinit.md) built from clean source. A mocked two-thread listener test reproduced error 107 in 2,762 baseline shutdown-first cases and eliminated it in 2,689 candidate shutdown-first cases. Injected bad-state and retry failures retained their codes. No device retest or system library change. The hardware gate remains closed.
