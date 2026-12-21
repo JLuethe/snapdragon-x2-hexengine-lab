@@ -1,5 +1,7 @@
 """Run one foreground lab command under sampled X2 limits. No automatic retry."""
 import argparse
+from collections import deque
+import json
 import fcntl
 import os
 from pathlib import Path
@@ -53,13 +55,24 @@ def run(args):
         args.command = ["taskset", "-c", "3", "nice", "-n", "15", *args.command]
     with open(Path.home() / name, "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return guarded(args)
+        history = deque(maxlen=61) if vars(args).get("memory_history") else None
+        try:
+            return guarded(args, history)
+        finally:
+            # Finish process-group cleanup before any diagnostic disk writes.
+            if history:
+                with (args.output / "pressure.jsonl").open("x") as f:
+                    for sample in history:
+                        print(json.dumps(sample, allow_nan=False), file=f)
 
 
-def memory_check(root=Path("/proc"), groups=Path("/sys/fs/cgroup")):
+def memory_check(root=Path("/proc"), groups=Path("/sys/fs/cgroup"), history=None):
     """Fail closed on pressure in the service, its ancestors or the host."""
     available = next((int(row.split()[1]) for row in (root / "meminfo").read_text().splitlines()
                       if row.startswith("MemAvailable:")), 0)
+    if history is not None:
+        sample = {"monotonic_ns": time.monotonic_ns(), "available_kib": available, "psi": {}}
+        history.append(sample)
     if available < 6 * 1024**2:
         raise RuntimeError("less than 6 GiB RAM available")
     entry = (root / "self/cgroup").read_text().strip()
@@ -70,8 +83,12 @@ def memory_check(root=Path("/proc"), groups=Path("/sys/fs/cgroup")):
     while group != groups:
         paths.append(group / "memory.pressure")
         group = group.parent
-    for path in paths:
-        fields = (path.read_text().splitlines() or [""])[0].split()
+    for index, path in enumerate(paths):
+        raw = path.read_text()
+        if history is not None:
+            scope = "host" if not index else "service" if index == 1 else f"parent_{index-1}"
+            sample["psi"][scope] = raw.strip()
+        fields = (raw.splitlines() or [""])[0].split()
         if len(fields) < 2 or fields[0] != "some" or not fields[1].startswith("avg10="):
             raise RuntimeError("missing memory pressure telemetry")
         pressure = float(fields[1].split("=")[1])
@@ -79,7 +96,7 @@ def memory_check(root=Path("/proc"), groups=Path("/sys/fs/cgroup")):
             raise RuntimeError(f"memory pressure stop at {pressure}% in {path}")
 
 
-def guarded(args):
+def guarded(args, history=None):
     stop_c = vars(args).get("stop_c", LIMIT)
     if not 0 < stop_c <= LIMIT:
         raise ValueError("stop temperature must be positive and at most 80 C")
@@ -92,7 +109,7 @@ def guarded(args):
         raise RuntimeError("wait for cooling below 58 C before starting")
     monitor_memory = vars(args).get("monitor_memory", False)
     if monitor_memory:
-        memory_check()
+        memory_check(history=history)
     start = time.monotonic()
     deadline = start + args.seconds
     proc = subprocess.Popen(args.command, start_new_session=True)
@@ -108,7 +125,7 @@ def guarded(args):
             if current >= stop_c:
                 raise ThermalStop(current)
             if monitor_memory:
-                memory_check()
+                memory_check(history=history)
             if time.monotonic() >= deadline:
                 raise RuntimeError("timeout")
             if proc.poll() is not None:
@@ -127,6 +144,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--monitor-memory", action="store_true",
                         help="require 6 GiB available RAM and memory PSI avg10 below 10 percent")
+    parser.add_argument("--memory-history", action="store_true",
+                        help="retain up to 61 memory samples locally after cleanup")
     parser.add_argument("--metadata-only", action="store_true",
                         help="short, low-priority inspection on one core, never for benchmarks")
     parser.add_argument("--stop-c", type=int, default=LIMIT,
@@ -136,6 +155,8 @@ if __name__ == "__main__":
     parser.add_argument("--seconds", type=int, required=True)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.memory_history and not args.monitor_memory:
+        parser.error("--memory-history requires --monitor-memory")
     if args.command[:1] == ["--"]:
         args.command = args.command[1:]
     if args.seconds <= 0 or args.growth_gib < 0 or not args.command:

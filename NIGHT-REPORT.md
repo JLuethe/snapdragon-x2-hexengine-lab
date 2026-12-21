@@ -145,3 +145,7 @@ On cores 6–9, four capped threads, four alternating pairs and FP16 KV, the Lla
 Parent 48 now has separate kernels, bringing the parent tracker to 90 of 120. The [NEON decode experiment](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/7f660f4/SME-REPACK.md#separate-single-token-kernel) matched upstream in all 80 timed graph pairs. Median paired throughput changes ranged from −10.33% to +1.59%. Keep upstream decode. Build and graph peak 47.1°C.
 
 The stock Qwen2.5 check completed. The combined candidate stopped before its first token on 12.4% application-slice memory pressure at 41.1°C. No test-group OOM kills. Neither a retry nor the subsequent Llama case ran. The two-model results above use the earlier module and upstream decode. Full-model validation of the new generation kernel remains open.
+
+## 09:18 Pacific follow-up · Memory pressure evidence
+
+The interrupted candidate peaked at 1,185,259,520 bytes charged to its service. The service recorded zero high, maximum, OOM and OOM-kill events. The 12.4% reading belonged to its shared parent. The available record cannot identify which process caused the stalls. No retry. [The updated guard](ISOLATION.md#memory-pressure-history) now keeps the last 61 memory checks per case, including host and ancestor readings. All 37 tests passed at a sampled peak of 44.8°C. The test service produced nine local samples. All stop thresholds remain unchanged.

@@ -32,6 +32,6 @@ systemd-run --user --quiet --collect --wait --unit="$unit" --working-directory="
         echo "$rc" >"$dest/exit.tmp"
         mv "$dest/exit.tmp" "$dest/exit"
         exit "$rc"
-    ' case "$dest" "$here/guard.py" --monitor-memory --stop-c 75 --growth-gib "$growth" \
+    ' case "$dest" "$here/guard.py" --monitor-memory --memory-history --stop-c 75 --growth-gib "$growth" \
     --output "$dest" --seconds "$seconds" -- "$@"
 test "$(cat "$dest/exit")" = 0
