@@ -63,7 +63,7 @@ The selector permits an independently validated CPU alternative only during conf
 
 | Items | Missing evidence and next step |
 |---|---|
-| N013 | The archive lacks complete prior V2a token IDs. Preserve the new baseline for future comparisons. |
+| N013 | Neither historical V2a log stored full generated IDs. The new evaluator can capture them for future comparisons. |
 | N076 | Ten offline SPIR-V variants explain plausible precision paths. Capture pipeline identity per projection to verify live selection. |
 | N077 | Original Q4_K_M tensor types recovered. V2a matched V2b for both sampled matrices. Actual Q4_K_M pipeline identities and numerical outputs remain unavailable. |
 | N092–094 | Matched HMX/HVX inputs, selective DSP intermediate output and live allocator high-water marks require new instrumentation and supervised validation after shutdown diagnosis. |
@@ -117,3 +117,7 @@ The [listener loop test](patches/listener-deinit.md#full-listener-loop-and-exit-
 ## 09:02 Pacific follow-up · Cascade dispatch
 
 [Recovered conversion metadata](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/58487cf/VULKAN-PRECISION.md#cascade-q4_k_m-conversion-evidence) matched V2a on all 401 shapes. Formats changed for 150 tensors. Both audited projections changed to Q8_0 from Q4_K and Q5_0 respectively. Among the 22 offline shader variants, Q4_K floating-input vector shaders used FP32 fused multiply-add and Q5_0 and Q8_0 used FP32 dots. No device or replacement weights were used. Peak 44.0°C. N077 remains open for actual dispatch evidence.
+
+## 09:04 Pacific follow-up · Cascade regression capture
+
+The [updated evaluator](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/d47fa53/research/v3/README.md#exact-answer-regression-checks) preserves IDs before first-line formatting. Independent small Llama CPU controls matched all eight inputs and 64 greedy decisions. Five negative checks passed, including detection of an altered last token despite identical displayed answers. Peak 45.1°C. No historical V2a ID comparison is possible from the archived first lines alone. N013 remains open.
