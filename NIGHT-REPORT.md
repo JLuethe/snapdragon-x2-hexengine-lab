@@ -173,3 +173,7 @@ The [same-input projection diagnostic](https://github.com/JLuethe/S16-Qwen4-35B-
 ## 09:32 Pacific checkpoint · Cascade token verification
 
 The [Cascade checker](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/6703fdd/research/v3/README.md#pair-identity-and-stopping-decisions) now separates emitted IDs from end decisions and checks paired launch settings. New captures also fingerprint four library files. Replaying the saved small Llama controls matched 64 decisions and rejected nine invalid pairs, with synthetic library identities for the new format. Peak 37.0°C. The original V2a logs still lack token histories for N013.
+
+## 09:34 Pacific checkpoint · VTCM
+
+[Extended weight-ring tracing](results/trace-preflight.md#weight-ring-reuse-across-inputs) now measures each slot separately so a future trace can distinguish shared target addresses from gaps between transfers. Private host and DSP build and import checks passed. Seven parser tests passed. Peak 37.8°C and 142.4 GiB free. N094 still needs a supervised capture. Both upstream PRs remained open at 17:32 UTC.
