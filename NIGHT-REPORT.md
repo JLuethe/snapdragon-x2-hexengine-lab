@@ -181,3 +181,7 @@ The [Cascade checker](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/b
 ## 14:09 Pacific supervised follow-up · FastRPC
 
 [Live observation](patches/listener-deinit.md#supervised-observation-on-december-21) established that the listener saw DEINIT under the mutex in one error 107 shutdown. After resolving a private build's shell lookup failure, the DSP returned all 12 vectors byte-identical to the prior capture. Process exit zero masked the journal failure. Device work stopped at that point. Peak 45.9°C, 142.4 GiB free. No candidate fix or additional accelerator test ran. Both upstream requests remained open at 22:08 UTC.
+
+## 14:11 Pacific supervised follow-up · FastRPC correction
+
+[One live candidate session](patches/listener-deinit.md#supervised-correction-test-on-december-21) took the explicit DEINIT stop branch and completed shutdown without error 107. All 12 vectors matched the observer byte for byte. Peak 49.8°C, 142.4 GiB free. Five offline negative checks passed. This was an isolated library test. Restart and multiple-handle behavior remain unverified.

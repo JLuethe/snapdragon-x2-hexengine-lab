@@ -65,4 +65,28 @@ The supervised diagnostic used the [persistent host](../scripts/persistent-host.
 | Observer | e7c249f834203c64303e391d70dbfc8edc766cac1c9100ee8fc446a5e508f526 |
 | DSP skeleton | 52df89152c78fab50d0902fa7853c9057cbb71a4169df3091a3c0cc166c8a0ad |
 
-The correction remains untested on hardware. A separate supervised test should keep a visible marker on the candidate stop branch, preserve unrelated failures and compare the same 12 vectors. A quiet journal alone cannot prove that the branch executed.
+A quiet journal alone cannot prove that the correction branch executed. The following supervised test records an explicit marker.
+
+## Supervised correction test on December 21
+
+One guarded session reached the corrected branch and shut down cleanly. The [marked build](../scripts/build-deinit.sh) applies the candidate patch and changes its existing stop message from RUNTIME_HIGH to ALWAYS for this test. The observer and candidate used the same host and DSP skeleton hashes shown above. The private marked libcdsprpc SHA-256 was 773176306d065cf07400b9762a0d38a07ea3e935560d0c51b18961efaf647e5d. No system library was replaced.
+
+| Check | Observer | Marked candidate |
+|---|---|---|
+| Last module closed with zero handles | Yes | Yes |
+| Listener saw DEINIT | Yes | Yes |
+| Error 107 | Present | Absent |
+| Listener, device and domain closed in order | Yes | Yes |
+| Process exit | 0 | 0 |
+| Vectors identical to prior reference | 12/12 | 12/12 |
+
+The [journal offsets](../results/corrected-close.csv) put the explicit stop message 146 µs after module close, followed by listener exit at 175 µs. These are journal timestamps. The measurement does not establish shutdown speed. The same Qwen2.5 inputs, diagnostic settings and resource limits applied. The guard sampled 102 sensors, starting and peaking at 49.8°C. Service memory peaked at 736,088,064 bytes without memory high, maximum or OOM events.
+
+For a fresh private build append the argument `marked` after the output directory in the build-deinit.sh invocation above. The following checks work offline on the saved evidence, with C and O pointing to the marked and observation case directories respectively. Each needs its own PID-filtered events.jsonl as described above. Run each under the isolated guard.
+
+```bash
+python3 scripts/observed-close.py --marked "$C" "$O"
+python3 scripts/check-marked-close.py "$C" "$O"
+```
+
+Five negative checks rejected a missing, duplicate or wrong-domain marker, an injected error 107 and a one-bit vector change. One successful shutdown does not establish reliability across restarts or multiple handles. Check those cases and the reverse-call contract before proposing adoption.
