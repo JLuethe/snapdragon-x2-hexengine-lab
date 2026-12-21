@@ -265,6 +265,50 @@
  },
  {
   "key": [
+   "Cascade",
+   "v4",
+   "383 predictions / 4 answers t2",
+   "KiB"
+  ],
+  "values": [
+   18289720.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v4",
+   "383 predictions / 4 answers t2",
+   "PPL"
+  ],
+  "values": [
+   19.332773293929954
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v4",
+   "383 predictions / 4 answers t2",
+   "correct"
+  ],
+  "values": [
+   4.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v4",
+   "383 predictions / 4 answers t2",
+   "tok/s"
+  ],
+  "values": [
+   9.922612921660662
+  ]
+ },
+ {
+  "key": [
    "GGUF example",
    "cascade-mixed",
    "bytes"
@@ -1383,6 +1427,84 @@
   ],
   "values": [
    622.206
+  ]
+ },
+ {
+  "key": [
+   "OpenCL packed inputs",
+   "seed",
+   "off",
+   "15 layers pp64",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.0
+  ]
+ },
+ {
+  "key": [
+   "OpenCL packed inputs",
+   "seed",
+   "off",
+   "15 layers pp64",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000150961098
+  ]
+ },
+ {
+  "key": [
+   "OpenCL packed inputs",
+   "seed",
+   "off",
+   "15 layers pp64",
+   "warm_median_ms",
+   "ms"
+  ],
+  "values": [
+   524.913
+  ]
+ },
+ {
+  "key": [
+   "OpenCL packed inputs",
+   "seed",
+   "on",
+   "15 layers pp64",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.0
+  ]
+ },
+ {
+  "key": [
+   "OpenCL packed inputs",
+   "seed",
+   "on",
+   "15 layers pp64",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000150961098
+  ]
+ },
+ {
+  "key": [
+   "OpenCL packed inputs",
+   "seed",
+   "on",
+   "15 layers pp64",
+   "warm_median_ms",
+   "ms"
+  ],
+  "values": [
+   498.741
   ]
  },
  {

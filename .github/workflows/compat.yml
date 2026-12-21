@@ -21,7 +21,10 @@ jobs:
             git clone -q --depth 1 "https://github.com/$repo.git"
             git -C "${repo#*/}" rev-parse HEAD
           done
+      - name: Check experimental backend interfaces
+        run: python3 scripts/contracts.py "$RUNNER_TEMP/llama.cpp"
       - name: Check upstream contexts
+        if: always()
         run: |
           bash scripts/compat.sh "$RUNNER_TEMP"/{snapdragon-x2-opencl-lab,llama.cpp,fastrpc,hexengine}
   history:
@@ -35,6 +38,7 @@ jobs:
         run: |
           set -eu
           python3 -m unittest discover -s scripts -p test_project_history.py
+          python3 -m unittest discover -s scripts -p test_meter.py
           fetch_record() {
             mkdir -p "$(dirname "$2/$3")"
             curl -fsSL "https://raw.githubusercontent.com/JLuethe/$1/${4:-main}/$3" -o "$2/$3"
@@ -44,6 +48,8 @@ jobs:
           done
           fetch_record nemotron-cascade-3-snapdragon v research/v3/eval.json
           fetch_record nemotron-cascade-3-snapdragon v research/v3/mixed.json
+          fetch_record nemotron-cascade-3-snapdragon v research/v4/eval.json
+          fetch_record snapdragon-x2-opencl-lab o results/fanout.csv
           for file in draft route-q40 route-q4km; do
             fetch_record a16-inkling-2-mini-base i "benchmarks/$file.csv"
           done

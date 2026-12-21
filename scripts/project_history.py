@@ -82,6 +82,12 @@ def collect(o,v,i,q,g):
             if len(series)!=2:raise ValueError('need paired route samples')
             yield ('Inkling',model,'cores '+cores,['prose','code'][int(case)],
                    ['control','direct'][int(on)],'tg32','tok/s'),statistics.mean(numbers(series))
+    for row in rows(o/'results/fanout.csv'):
+        for metric,unit in [('warm_median_ms','ms'),('pp_nmse','NMSE'),('next_nmse','NMSE')]:
+            yield ('OpenCL packed inputs',row['case'],row['fusion'],'15 layers pp64',metric,unit),row[metric]
+    v4=json.loads((v/'research/v4/eval.json').read_text())
+    for name,unit in [('tok_s','tok/s'),('ppl','PPL'),('correct','correct'),('rss_kib','KiB')]:
+        yield ('Cascade','v4','383 predictions / 4 answers t2',unit),v4[name]
     mixed=json.loads((v/'research/v3/mixed.json').read_text())['metrics']
     for name,unit in [('tok_s','tok/s'),('ppl','PPL'),('correct','correct'),('rss_kib','KiB')]:
         yield ('Cascade','per-expert','383 predictions / 4 answers t2',unit),mixed[name]
