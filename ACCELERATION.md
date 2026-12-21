@@ -29,3 +29,23 @@ The initial runtime lacked Queue Monitor support and timed out. After supervised
 Four selective splits matched CPU greedy output on all four prompts through 16 tokens. Layers 1 and 3 changed 166 expert sets despite identical generated IDs. These prompts also informed selection. Test unseen histories before claiming general accuracy.
 
 N098 is complete as a short comparison. Across 12 pairs the six-thread CPU delivered 9.87 output tokens/s including prefill and the split delivered 9.21. The split lost 6.64% in aggregate and 1.16% at the paired median. The 15% objective remains open. The two selected CPU projection intervals total roughly 4.4 ms by their individual medians in diagnostic runs. Prioritize decode profiling and larger operations. Keep CPU defaults.
+
+## Matched query precision replay
+
+[Conversion ablation](results/matched-precision.csv) on the two opposite first rows of the saved block 0 query capture. The repeated A checks replay stability. The script verifies the FP32 values at both inputs, reconstructs Q4_K, accumulates products in binary64, then rounds to FP32. It tests four weight conversions and three output storage points against actual HMX output including bias.
+
+The closest of the twelve combinations on each row rounds scale and minimum, rounds the product before subtracting the minimum, rounds the weight, then rounds the projection to FP16 **before** adding bias. This reproduced 1,484 of 1,536 values exactly on each row. Peak residual was 0.00024414. L2 distance to the device fell from 0.01936 with a full-precision replay to 0.000588. Against the high-precision reference the same candidate had error 0.01935. Matching the hardware explains much of its error without improving it.
+
+Rounding only the final weights and storing before bias gave L2 distance 0.02087 to hardware. Distinguish the dequantization steps before attributing this to HMX accumulation. These two inputs share magnitudes. They cannot identify a unique arithmetic implementation. Compare the remaining 52 outputs on unrelated inputs and other layers before changing precision defaults.
+
+Run `local/py/bin/python scripts/matched_precision.py MATCHED_CAPTURE` under isolated-run.sh with the matching Qwen2.5 model. No new DSP workload was used.
+
+The [accumulation screen](results/matched-accumulation.csv) holds that closest weight path and pre-bias rounding fixed. Summing groups of 16–512 products in FP32 left the same mismatch count of 52. Rounding each group's subtotal to FP16 before a wider sum gave 651–694 mismatches for the first fixture. Rounding the running accumulator after each group gave 554–1,272. A single group of 1,536 is the final rounding control. None of these tested accumulation rules resolves the residual. Use scripts/matched_accumulation.py with the same capture.
+
+## Layer sensitivity in CPU replay
+
+[All 28 Qwen2.5 query matrices](results/query-layers.csv) received the same seven test vectors. Row 0 is the synthetic matched lane. Rows 1–3 are recorded block 0 prefill inputs from the persistent session. Rows 4–6 come from block 26 control, prose and code traces. These rows are probes, not each block's natural activation distribution. Use this screen to prioritize hardware captures.
+
+Blocks 4, 21, 1 and 26 had the highest mean staged conversion NMSE on rows 0–3. On the other three probes the four averaged 1.444e−7, versus 6.481e−8 for the remaining blocks. Across all blocks on those three probes, staged error was 7.617e−8. Keeping weights in full precision while retaining the rounded projection lowered it to 5.839e−9. Keeping only the projection in full precision yielded 7.022e−8. The first intervention is more promising in this simulation. It has no measured DSP cost or answer-quality result.
+
+An initial NumPy matrix-product implementation exited with SIGILL before producing data. The failing instruction was not identified. The replacement uses bounded FP64 reductions and OPENBLAS_CORETYPE=ARMV8. Run `local/py/bin/python scripts/query_layers.py PERSISTENT_CAPTURE` with that environment under isolated-run.sh. The CPU replay peaked at 42.4°C.
