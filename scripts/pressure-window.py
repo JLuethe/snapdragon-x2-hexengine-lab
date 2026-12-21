@@ -19,7 +19,7 @@ def report(folder):
         raise ValueError('bad pressure window')
     stats=[int((folder/'exit').read_text()),round(int((folder/'memory-peak').read_text())/2**30,3),
            round(min(s['available_kib'] for s in samples)/2**20,3),int(events['high']),int(events['oom_kill'])]
-    for field in ('host','service','parent_1'):
+    for field in sorted(samples[0]['psi']):
         rows=[s for s in samples if field in s['psi']]
         if len(rows)<2:
             raise ValueError('missing scope')

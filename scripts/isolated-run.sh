@@ -33,6 +33,9 @@ systemd-run --user --quiet --collect --wait --unit="$unit" --working-directory="
                     cat "$group/$name" >"$dest/$name.$1"
                 fi
             done
+            if [[ -r /proc/vmstat ]]; then
+                grep -E "^(compact_(stall|success|fail)|allocstall_[a-z0-9_]+|thp_fault_(alloc|fallback)) " /proc/vmstat >"$dest/host.vmstat.$1" || true
+            fi
         }
         pressure_snapshot before
         rc=0

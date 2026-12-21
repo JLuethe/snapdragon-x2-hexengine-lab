@@ -1,0 +1,2 @@
+{"policy": "default", "bytes": 134217728, "elapsed_ms": 5.005235, "huge_kib": 129024, "minor_faults": 576}
+{"policy": "disable", "bytes": 134217728, "elapsed_ms": 52.863468, "huge_kib": 0, "minor_faults": 32769}
