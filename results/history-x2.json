@@ -1,0 +1,1483 @@
+[
+ {
+  "key": [
+   "Cascade",
+   "bank",
+   "383 predictions / 4 answers t2",
+   "KiB"
+  ],
+  "values": [
+   18361820.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "bank",
+   "383 predictions / 4 answers t2",
+   "PPL"
+  ],
+  "values": [
+   19.226541375262247
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "bank",
+   "383 predictions / 4 answers t2",
+   "correct"
+  ],
+  "values": [
+   4.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "bank",
+   "383 predictions / 4 answers t2",
+   "tok/s"
+  ],
+  "values": [
+   9.51387516933583
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v1",
+   "383 predictions / 4 answers t2",
+   "KiB"
+  ],
+  "values": [
+   18081588.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v1",
+   "383 predictions / 4 answers t2",
+   "PPL"
+  ],
+  "values": [
+   18.889221398969198
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v1",
+   "383 predictions / 4 answers t2",
+   "correct"
+  ],
+  "values": [
+   4.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v1",
+   "383 predictions / 4 answers t2",
+   "tok/s"
+  ],
+  "values": [
+   9.889824267094484
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2a",
+   "383 predictions / 4 answers t2",
+   "KiB"
+  ],
+  "values": [
+   18704508.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2a",
+   "383 predictions / 4 answers t2",
+   "PPL"
+  ],
+  "values": [
+   18.826702177629414
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2a",
+   "383 predictions / 4 answers t2",
+   "correct"
+  ],
+  "values": [
+   4.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2a",
+   "383 predictions / 4 answers t2",
+   "tok/s"
+  ],
+  "values": [
+   9.825378461296607
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2b",
+   "383 predictions / 4 answers t2",
+   "KiB"
+  ],
+  "values": [
+   17946012.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2b",
+   "383 predictions / 4 answers t2",
+   "PPL"
+  ],
+  "values": [
+   19.276368462499683
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2b",
+   "383 predictions / 4 answers t2",
+   "correct"
+  ],
+  "values": [
+   4.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v2b",
+   "383 predictions / 4 answers t2",
+   "tok/s"
+  ],
+  "values": [
+   9.721259589680823
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v3",
+   "383 predictions / 4 answers t2",
+   "KiB"
+  ],
+  "values": [
+   18194372.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v3",
+   "383 predictions / 4 answers t2",
+   "PPL"
+  ],
+  "values": [
+   19.226541375262247
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v3",
+   "383 predictions / 4 answers t2",
+   "correct"
+  ],
+  "values": [
+   4.0
+  ]
+ },
+ {
+  "key": [
+   "Cascade",
+   "v3",
+   "383 predictions / 4 answers t2",
+   "tok/s"
+  ],
+  "values": [
+   9.752030250797837
+  ]
+ },
+ {
+  "key": [
+   "GGUF example",
+   "cascade-mixed",
+   "bytes"
+  ],
+  "values": [
+   18898091424.0
+  ]
+ },
+ {
+  "key": [
+   "GGUF example",
+   "cascade-q4km",
+   "bytes"
+  ],
+  "values": [
+   24515129760.0
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "alloc2",
+   "Llama 1B Q4_0 64 IDs",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   197.942
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "alloc2",
+   "Llama 1B Q4_0 64 IDs",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000565428013
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "alloc2",
+   "Llama 1B Q4_0 64 IDs",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000387316377
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "alloc2",
+   "Llama 1B Q4_0 64 IDs",
+   "transfer_ms",
+   "ms"
+  ],
+  "values": [
+   4.745
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "mask",
+   "Llama 1B Q4_0 64 IDs",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   214.694
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "mask",
+   "Llama 1B Q4_0 64 IDs",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000565428013
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "mask",
+   "Llama 1B Q4_0 64 IDs",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000387316377
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "mask",
+   "Llama 1B Q4_0 64 IDs",
+   "transfer_ms",
+   "ms"
+  ],
+  "values": [
+   2.128
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk32",
+   "Llama 1B Q4_0 64 IDs",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   200.843
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk32",
+   "Llama 1B Q4_0 64 IDs",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000947396641
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk32",
+   "Llama 1B Q4_0 64 IDs",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.000382913933
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk32",
+   "Llama 1B Q4_0 64 IDs",
+   "transfer_ms",
+   "ms"
+  ],
+  "values": [
+   2.349
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk8",
+   "Llama 1B Q4_0 64 IDs",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   148.515
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk8",
+   "Llama 1B Q4_0 64 IDs",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.00099570869
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk8",
+   "Llama 1B Q4_0 64 IDs",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.00117240983
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vk8",
+   "Llama 1B Q4_0 64 IDs",
+   "transfer_ms",
+   "ms"
+  ],
+  "values": [
+   0.427
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vkh",
+   "Llama 1B Q4_0 64 IDs",
+   "gpu_ms",
+   "ms"
+  ],
+  "values": [
+   144.675
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vkh",
+   "Llama 1B Q4_0 64 IDs",
+   "next_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.00099570869
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vkh",
+   "Llama 1B Q4_0 64 IDs",
+   "pp_nmse",
+   "NMSE"
+  ],
+  "values": [
+   0.00117240983
+  ]
+ },
+ {
+  "key": [
+   "Handoff",
+   "vkh",
+   "Llama 1B Q4_0 64 IDs",
+   "transfer_ms",
+   "ms"
+  ],
+  "values": [
+   0.458
+  ]
+ },
+ {
+  "key": [
+   "Inkling screen",
+   "Llama-3.2-1B-Q4_0",
+   "standalone tg16 t4 cap380",
+   "tok/s"
+  ],
+  "values": [
+   47.2562
+  ]
+ },
+ {
+  "key": [
+   "Inkling screen",
+   "Qwen2.5-1.5B-Q4_K_M",
+   "standalone tg16 t4 cap380",
+   "tok/s"
+  ],
+  "values": [
+   33.8479
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   34.159
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   698.486
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   1758120.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   397.512
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   96.011
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   853.279
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   1694340.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   389.137
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   164.492
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   101.049
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   2381404.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   126.877
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   210.06
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   99.614
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   2381104.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   268.152
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   44.115
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   156.81
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   311756.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 654db23f1e62",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   450.983
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Hexagon \u00b7 CPU attention",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp2048",
+   "tok/s"
+  ],
+  "values": [
+   2877.63
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Hexagon \u00b7 CPU attention",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp4096",
+   "tok/s"
+  ],
+  "values": [
+   1809.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Hexagon \u00b7 CPU attention",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   93.36
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "OpenCL \u00b7 tile128",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp2048",
+   "tok/s"
+  ],
+  "values": [
+   739.938
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "OpenCL \u00b7 tile128",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp4096",
+   "tok/s"
+  ],
+  "values": [
+   642.047
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "OpenCL \u00b7 tile128",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   61.35
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Oryon CPU",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp2048",
+   "tok/s"
+  ],
+  "values": [
+   1408.87
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Oryon CPU",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp4096",
+   "tok/s"
+  ],
+  "values": [
+   978.521
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Oryon CPU",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   172.498
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Vulkan",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp2048",
+   "tok/s"
+  ],
+  "values": [
+   683.524
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Vulkan",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "pp4096",
+   "tok/s"
+  ],
+  "values": [
+   618.236
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Llama 3.2 1B Q4_0",
+   "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+   "Vulkan",
+   "llama-bench \u00b7 warm \u00b7 12 threads",
+   "tg32",
+   "tok/s"
+  ],
+  "values": [
+   91.614
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   46.277
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   1178.408
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   2115584.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU F16 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   775.257
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   74.046
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   1344.822
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   2116384.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "CPU Q8 KV",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   769.75
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   132.132
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   156.731
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   2670808.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine INT8",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   167.264
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   158.151
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   155.368
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   2670908.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "HexEngine sketch",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   310.182
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "decode 64",
+   "tok/s"
+  ],
+  "values": [
+   32.092
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "first token",
+   "ms"
+  ],
+  "values": [
+   194.779
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "process RSS",
+   "KiB"
+  ],
+  "values": [
+   277064.0
+  ]
+ },
+ {
+  "key": [
+   "Lab",
+   "Qwen2.5 1.5B Q4_K_M",
+   "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+   "Hexagon",
+   "paired \u00b7 512 IDs \u00b7 e8fd8be5fd8f",
+   "startup",
+   "ms"
+  ],
+  "values": [
+   622.206
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "cpu-1-4",
+   "overlap",
+   "tail",
+   "229376",
+   "\u03bcs"
+  ],
+  "values": [
+   2115.897
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "cpu-1-4",
+   "serial",
+   "tail",
+   "229376",
+   "\u03bcs"
+  ],
+  "values": [
+   2114.256
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "cpu-1-4",
+   "tail",
+   "229376",
+   "NMSE"
+  ],
+  "values": [
+   0.0
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "htp-1-4",
+   "overlap",
+   "tail",
+   "229376",
+   "\u03bcs"
+  ],
+  "values": [
+   455.764
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "htp-1-4",
+   "serial",
+   "tail",
+   "229376",
+   "\u03bcs"
+  ],
+  "values": [
+   473.185
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "htp-1-4",
+   "tail",
+   "229376",
+   "NMSE"
+  ],
+  "values": [
+   1.3847458526738564e-06
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "htp-1-8",
+   "overlap",
+   "tail",
+   "458752",
+   "\u03bcs"
+  ],
+  "values": [
+   509.618
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "htp-1-8",
+   "serial",
+   "tail",
+   "458752",
+   "\u03bcs"
+  ],
+  "values": [
+   510.295
+  ]
+ },
+ {
+  "key": [
+   "Qwen4",
+   "htp-1-8",
+   "tail",
+   "458752",
+   "NMSE"
+  ],
+  "values": [
+   7.395556931450999e-06
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "pair",
+   "sme",
+   "Llama 1B Q4_0",
+   "pp128 t4 cap380",
+   "tok/s"
+  ],
+  "values": [
+   163.936,
+   150.437
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "panel",
+   "repack",
+   "Llama 1B Q4_0",
+   "pp128 t4 cap380",
+   "tok/s"
+  ],
+  "values": [
+   188.837
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "panel",
+   "sme",
+   "Llama 1B Q4_0",
+   "pp128 t4 cap380",
+   "tok/s"
+  ],
+  "values": [
+   157.813,
+   146.777
+  ]
+ },
+ {
+  "key": [
+   "SME",
+   "panel",
+   "stock",
+   "Llama 1B Q4_0",
+   "pp128 t4 cap380",
+   "tok/s"
+  ],
+  "values": [
+   72.3504,
+   72.2677
+  ]
+ },
+ {
+  "key": [
+   "Turnip",
+   "a5377922fc65d365f423e58a6999dbbfddbda2bd",
+   "Llama 1B Q4_0",
+   "pp128",
+   "t4 FA",
+   "tok/s"
+  ],
+  "values": [
+   654.419
+  ]
+ },
+ {
+  "key": [
+   "Turnip",
+   "a5377922fc65d365f423e58a6999dbbfddbda2bd",
+   "Llama 1B Q4_0",
+   "pp32",
+   "t4 FA",
+   "tok/s"
+  ],
+  "values": [
+   489.74
+  ]
+ },
+ {
+  "key": [
+   "Turnip",
+   "a5377922fc65d365f423e58a6999dbbfddbda2bd",
+   "Llama 1B Q4_0",
+   "pp512",
+   "t4 FA",
+   "tok/s"
+  ],
+  "values": [
+   719.412,
+   729.226,
+   727.08
+  ]
+ },
+ {
+  "key": [
+   "Turnip",
+   "d5e0eb68afd59d5b1270378611f51b24e396de95",
+   "Llama 1B Q4_0",
+   "pp128",
+   "t4 FA",
+   "tok/s"
+  ],
+  "values": [
+   659.378
+  ]
+ },
+ {
+  "key": [
+   "Turnip",
+   "d5e0eb68afd59d5b1270378611f51b24e396de95",
+   "Llama 1B Q4_0",
+   "pp32",
+   "t4 FA",
+   "tok/s"
+  ],
+  "values": [
+   502.171
+  ]
+ },
+ {
+  "key": [
+   "Turnip",
+   "d5e0eb68afd59d5b1270378611f51b24e396de95",
+   "Llama 1B Q4_0",
+   "pp512",
+   "t4 FA",
+   "tok/s"
+  ],
+  "values": [
+   729.174,
+   730.122,
+   724.555
+  ]
+ }
+]

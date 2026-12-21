@@ -24,3 +24,34 @@ jobs:
       - name: Check upstream contexts
         run: |
           bash scripts/compat.sh "$RUNNER_TEMP"/{snapdragon-x2-opencl-lab,llama.cpp,fastrpc,hexengine}
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Collect published measurements
+        run: |
+          set -eu
+          python3 -m unittest discover -s scripts -p test_project_history.py
+          fetch_record() {
+            mkdir -p "$(dirname "$2/$3")"
+            curl -fsSL "https://raw.githubusercontent.com/JLuethe/$1/main/$3" -o "$2/$3"
+          }
+          for file in paired hybrid64 vulkan; do
+            fetch_record snapdragon-x2-opencl-lab o "results/overnight/$file.csv"
+          done
+          fetch_record nemotron-cascade-3-snapdragon v research/v3/eval.json
+          fetch_record a16-inkling-2-mini-base i benchmarks/draft.csv
+          fetch_record S16-Qwen4-35B-A3B q accelerators/async-tail-real.csv
+          for file in cascade-mixed cascade-q4km; do
+            fetch_record gguf-precision-lab g "examples/$file.json"
+          done
+          python3 scripts/project_history.py o v i q g report results/history-x2.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: x2-history
+          path: |
+            report.html
+            report.json
