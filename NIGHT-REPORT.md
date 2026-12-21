@@ -82,3 +82,5 @@ The active checks at 15:23, 15:47, 16:11 and 16:19 UTC found #35252 open with on
 ## Follow-up after the device stop
 
 The [narrow FastRPC candidate](patches/listener-deinit.md) built from clean source. A mocked two-thread listener test reproduced error 107 in 2,762 baseline shutdown-first cases and eliminated it in 2,689 candidate shutdown-first cases. Injected bad-state and retry failures retained their codes. No device retest or system library change. The hardware gate remains closed.
+
+[Three private diagnostic builds](results/trace-preflight.md) passed import checks. The pre-existing block 26 prefill normalization traces agreed with the CPU reference rounded to FP16 on 4,608 of 4,608 values. The selective and matched-input experiments still require supervised hardware measurements. No device was opened. Storage after these builds was 143.3 GiB free.
