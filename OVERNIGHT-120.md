@@ -124,7 +124,7 @@ Use a separate run directory per experiment. Record revision, model digest, prom
 - [x] N095 Check persistent DSP program state using different consecutive inputs.
 - [x] N096 Validate the accuracy, balanced and performance presets against identical saved tokens.
 - [x] N097 Run a bounded changing-route projection through the Qwen4 queue after mock tests.
-- [ ] N098 Only after correctness passes, compare short end-to-end Qwen4 CPU and split runs if memory permits.
+- [x] N098 Only after correctness passes, compare short end-to-end Qwen4 CPU and split runs if memory permits.
 - [x] N099 Check OpenCL event chaining on a previously stable operation against synchronous output.
 - [x] N100 Report device gaps separately from CPU replays, including every skipped test and reason.
 
@@ -155,3 +155,5 @@ Use a separate run directory per experiment. Record revision, model digest, prom
 ## Hold for supervision or external equipment
 
 Do not run previously unstable GPU attention, long-context GPU trials, earlier thermal failures, firmware or kernel changes. Stop on a device fault. Full validation of energy rankings requires a verified meter. BF16-dependent quantization needs a separate restore decision. Do not count preparation or simulated results as completed hardware work.
+
+[Qwen4 results](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/ebbe1c2/accelerators/THREAD-DRIFT.md#supervised-layer-isolation-and-timing) cover changing expert sets and paired 16-token inference on four arithmetic prompts. The speed target remains open.

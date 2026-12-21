@@ -47,7 +47,7 @@ The selector permits an independently validated CPU alternative only during conf
 
 ## Morning closeout · December 21, 2026
 
-[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. After the supervised follow-up, 115 of 120 overnight items have evidence at the requested scope and 5 remain open. See the [five-task tracker](ACCELERATION.md). Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
+[Overnight checklist](OVERNIGHT-120.md) and [parent objectives](X2-120.md) track different scopes. After the supervised follow-up, 116 of 120 overnight items have evidence at the requested scope and 4 remain open. See the [five-task tracker](ACCELERATION.md). Checked items include negative results, offline analyses and simulations explicitly requested in the plan. No inference default changed.
 
 ### Additional measurements
 
@@ -66,7 +66,6 @@ The selector permits an independently validated CPU alternative only during conf
 | N013 | Neither historical V2a log stored full generated IDs. The new evaluator can capture them for future comparisons. |
 | N076 | Direct and fallback SPIR-V variants audited. Capture the selected shader key per projection to verify live selection. |
 | N077 | Original Q4_K_M tensor types recovered. V2a matched V2b for both sampled matrices. Actual Q4_K_M pipeline identities and numerical outputs remain unavailable. |
-| N098 | Four-layer correctness failed. Capture paired logits and isolate all three changed choices with fixed CPU dispatch before timing full generation. |
 | N114 | Argsort remains gated on #35252 merging and contribution conditions. |
 
 The older extended checklist still lacks the original event timestamps for I02. No calibrated power samples, replacement weights or previously unstable GPU runs were used. Local case directories retain raw outputs and logs. Published files contain summaries and numeric samples. At this checkpoint storage was 143.4 GiB free. The highest recorded sample remains 67.4°C with the interruption gap described above.
@@ -198,3 +197,7 @@ The [second FastRPC candidate](patches/listener-deinit.md#last-handle-exit-candi
 [Five active engineering objectives](ACCELERATION.md). N092, N093 and N094 now have live evidence. The parent tracker is at 92/120. On identical first-row inputs, HVX query peak error was 1.91e−6 and HMX 0.005168 versus CPU. Selective rounding reduced block 26 output distance to GEMV by 55.1% on one control. The VTCM trace measured full overlap of destination ranges on consecutive inputs. All four HexEngine sessions shut down cleanly.
 
 The Qwen4 control was stopped on DSP response timeouts at a sampled peak of 50.5°C. No retry. Its host library lacked Queue Monitor support. A combined build and offline preflight checks passed. No new end-to-end result. Remaining overnight items are N013, N076, N077, N098 and N114.
+
+## 14:41 Pacific supervised Qwen4 follow-up · 116 of 120
+
+[Qwen4 results](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/ebbe1c2/accelerators/THREAD-DRIFT.md#supervised-layer-isolation-and-timing) close N098 and parent tasks 39 and 40 at short scope (94/120 parent objectives). After approval, 28 sessions with the corrected Queue Monitor runtime completed cleanly. Four selective splits preserved four 16-token continuations. Layers 1 and 3 changed 166 tail expert sets while preserving tokens. Three sessions showed lower aggregate throughput at 9.21 versus 9.87 output tokens/s including prompt time. Keep the CPU default. Next test unseen prompts and profile decode. Follow-up peak 52.5°C, 141.0 GiB free. N013, N076, N077 and N114 remain open.

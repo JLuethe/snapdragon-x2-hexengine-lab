@@ -5,7 +5,7 @@ Use one guarded session at a time. Require external power, 102 valid temperature
 - [x] **HMX versus HVX** (N092). Inject identical first rows into the same Qwen2.5 query projection, verify their bytes and compare both outputs with CPU FP32 over A/B/A.
 - [ ] **Selective DSP precision** (N093). Verify block 26 normalization on its actual residual, compare downstream error and measure paired throughput only if accuracy improves.
 - [x] **VTCM profiling** (N094). Capture the grant, reserved space, issued weight DMA extents and overlap across calls. Separate address reuse from physical traffic.
-- [ ] **Qwen4 layer isolation**. Verify the all-CPU output control and isolate each of four substituted projection tails with paired logits on identical histories.
+- [x] **Qwen4 layer isolation**. Verify the all-CPU output control and isolate each of four substituted projection tails with paired logits on identical histories.
 - [ ] **Qwen4 asynchronous execution** (N098). Require passing accuracy on changing routes and independent generation before timing alternating end-to-end runs. Target at least 15% faster generation than the optimized CPU under matched conditions.
 
 The first three tasks use the [trace builds](results/trace-preflight.md). The Qwen4 implementation belongs in its [own project](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/a65026a/accelerators/THREAD-DRIFT.md). Record measurements separately from target attainment.
@@ -24,4 +24,8 @@ The [control comparison](results/live-block26.csv) checked byte equality of the 
 
 ## Qwen4 checkpoint
 
-The [layer isolation run](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/6d577c9/accelerators/THREAD-DRIFT.md#supervised-queue-preflight) stopped on response timeouts. The private HexEngine library lacked the Qwen4 Queue Monitor changes. Five CPU score arrays matched before the stop. No complete mask-zero comparison, individual layer attribution or speed result. A combined private build and launcher checks passed offline. Supervised device validation is next. Do not count the 15% target as achieved.
+The initial runtime lacked Queue Monitor support and timed out. After supervised approval, the combined FastRPC build completed 28 guarded sessions. [Qwen4 results](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/ebbe1c2/accelerators/THREAD-DRIFT.md#supervised-layer-isolation-and-timing) cover all 16 substitution masks. Each individual layer changed prompt 0. Layers 0, 1 and 3 together were sufficient to change prompts 2 and 3. No subset changed prompt 1 through five tokens.
+
+Four selective splits matched CPU greedy output on all four prompts through 16 tokens. Layers 1 and 3 changed 166 expert sets despite identical generated IDs. These prompts also informed selection. Test unseen histories before claiming general accuracy.
+
+N098 is complete as a short comparison. Across 12 pairs the six-thread CPU delivered 9.87 output tokens/s including prefill and the split delivered 9.21. The split lost 6.64% in aggregate and 1.16% at the paired median. The 15% objective remains open. The two selected CPU projection intervals total roughly 4.4 ms by their individual medians in diagnostic runs. Prioritize decode profiling and larger operations. Keep CPU defaults.
