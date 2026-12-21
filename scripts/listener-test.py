@@ -11,6 +11,7 @@ body=user[user.index('bool fastrpc_listener_shutdown(int domain) {'):]
 body=body[:body.index('int fastrpc_session_put(int domain) {')]
 wake=next(x for x in listener.splitlines() if 'if (fastrpc_listener_shutdown(domain))' in x)
 test=r'''
+#define _XOPEN_SOURCE 700
 #include <stdbool.h>
 #include <assert.h>
 #include <pthread.h>
@@ -27,6 +28,28 @@ int badstate(int domain){
     int nErr=77;
 ''' + wake + '''
     return nErr;
+}
+static pthread_barrier_t rendezvous;
+static void meet(void){
+    int rc=pthread_barrier_wait(&rendezvous);
+    assert(!rc || rc==PTHREAD_BARRIER_SERIAL_THREAD);
+}
+static void *listener_thread(void *unused){
+    (void)unused;
+    for(int i=0;i<2000;i++){
+        int d=i%2;
+        bool stop=false;
+        meet();
+        assert(!fastrpc_listener_get(d,&stop) && !stop);
+        assert(!fastrpc_session_get(1-d));
+        meet();
+        meet();
+        assert(!badstate(d) && badstate(1-d)==77);
+        assert(!fastrpc_listener_get(d,&stop) && stop);
+        assert(fastrpc_session_get(d)==11);
+        meet();
+    }
+    return NULL;
 }
 int main(void) {
     for(int i=0;i<2;i++) assert(!pthread_mutex_init(&sessions[i].mut,NULL));
@@ -55,6 +78,29 @@ int main(void) {
         s->listener_shutdown=false;
     }
     puts("10000 controlled cycles passed");
+    pthread_t thread;
+    assert(!pthread_barrier_init(&rendezvous,NULL,2));
+    assert(!pthread_create(&thread,NULL,listener_thread,NULL));
+    for(int i=0;i<2000;i++){
+        struct handle_list *s=&sessions[i%2], *peer=&sessions[1-i%2];
+        s->state=peer->state=0;
+        s->listener_shutdown=peer->listener_shutdown=false;
+        assert(!s->ref && !peer->ref);
+        meet();
+        meet();
+        pthread_mutex_lock(&s->mut);
+        assert(s->ref==1 && peer->ref==1);
+        s->listener_shutdown=true;
+        s->state=FASTRPC_DOMAIN_STATE_DEINIT;
+        pthread_mutex_unlock(&s->mut);
+        meet();
+        meet();
+        assert(s->ref==1 && peer->ref==1);
+        s->ref=peer->ref=0;
+    }
+    assert(!pthread_join(thread,NULL));
+    assert(!pthread_barrier_destroy(&rendezvous));
+    puts("2000 threaded teardown cycles passed");
 }
 '''
 with tempfile.TemporaryDirectory() as folder:

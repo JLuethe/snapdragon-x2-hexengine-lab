@@ -34,3 +34,18 @@ The scheduled compatibility job now scans llama.cpp interface markers for routed
 - [Qwen4](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/801408b/accelerators/MULTI.md) had no consistent positive timing window across four archived prompts. The partition screen estimates a CPU cost and includes DSP time in the join. Keep CPU execution.
 - [OpenCL](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/83b7744/FANOUT.md) reused the packed gate input on 52 up projections across four passes, with identical reported errors to the control. QKV reuse remains open.
 - [HexEngine short answers](results/score-by-task.csv) re-score the first 100 archived generations. CPU and DSP agree on 99 texts but both miss 20 answers. Most misses are span extraction, logic and unit conversion. The score uses normalized exact answers. The diagnostic base already matched upstream 9ce915e when checked.
+
+## Repeatability, speed and precision
+
+- [Fresh DSP sessions](results/repeat.csv) reproduced 100/100 prior token sequences, 80/100 normalized correct answers and 99/100 text matches against the archived CPU. These are the same 100 prompts. Run scripts/repeat-answers.sh one batch at a time with the pinned listener candidate and use scripts/repeat-report.py. All ten shutdown journals passed the classifier. Peak 52.9°C. The extracted FastRPC listener fixture also passed 10,000 sequential and 2,000 two-thread cycles across two simulated domains. It does not cover all concurrent application lifecycles.
+- [Inkling routing](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/1345aeb/benchmarks/ROUTING.md) changed zero logits in 50 short prompt pairs and one story tested at both 128 and 512 steps. Story gains were 2.7% and 2.8%. Dynamic routing across two CPU clusters regressed.
+- [Vulkan](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/71ed493/VULKAN-PRECISION.md) increased two-step numerical passes from 47 to 81 per 100 with FP32 accumulation requests on 16 blocks. Only three of six 12-token continuations were identical. On the 64-token seed, the first block alone passed. Omitting block 5 hurt most.
+- [Cascade routing](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/tree/7b2b5c1/research/v4) predicted a requested expert at the next token in 2,992/8,809 cases. Full-expert prefetch remains unjustified.
+- [FastRPC](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/1881e08/accelerators/MULTI.md) took a median 62.892 µs across 50 read-only hardware queries independent of inference.
+- [SME](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/eb31f43/SME-BANK.md) retained weights across calls and measured roughly 95 ns streaming setup and ZA clear overhead. Variability precludes a deployment decision.
+
+The [history view](results/history-x2.html) tracks 165 series including V4 and fused OpenCL. Direct measurements and historical controls have distinct scopes. The [checklist](X2-120.md) keeps pending tasks open.
+
+## Upstream review
+
+At 04:49 UTC on December 21, [llama.cpp #35252](https://github.com/ggml-org/llama.cpp/pull/35252) was open with one approval and a request for another review. The approved argsort follow-up remains conditional on merge. [HexEngine #2](https://github.com/abdelkareemkobo/hexengine/pull/2) was open without feedback. No additional submission.
