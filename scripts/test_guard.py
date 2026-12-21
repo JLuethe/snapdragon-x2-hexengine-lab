@@ -28,12 +28,10 @@ class GuardTests(unittest.TestCase):
                     guard.check([sensor],self.root)
 
     def test_space(self):
-        sparse = self.root/'large'
-        with sparse.open('wb') as f:
-            f.truncate(2*guard.GIB)
+        # check() takes projected bytes directly, even under a file size cap.
         with patch.object(guard.shutil,'disk_usage',return_value=Mock(free=22*guard.GIB)):
             with self.assertRaisesRegex(RuntimeError,'space'):
-                guard.check([Mock(read_text=lambda:'40000')],self.root,sparse.stat().st_size)
+                guard.check([Mock(read_text=lambda:'40000')],self.root,2*guard.GIB)
 
     def test_atomic(self):
         save(self.path,'k',[1])

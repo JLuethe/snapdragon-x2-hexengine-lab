@@ -5,7 +5,12 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 o=$(realpath "$1")
 status=0
 check_patch(){
-    local src=$1 patch=$2
+    local src patch=$2
+    src=$(realpath -e "$1") || return 1
+    # An extracted tree can live inside the lab checkout. Git otherwise
+    # interprets paths from the outer repository and silently skips files.
+    local -x GIT_CEILING_DIRECTORIES
+    GIT_CEILING_DIRECTORIES=$(dirname "$src")
     if git -C "$src" apply --check "$patch" 2>/dev/null; then
         echo "applies $(basename "$patch")"
     elif git -C "$src" apply --reverse --check "$patch" 2>/dev/null; then
