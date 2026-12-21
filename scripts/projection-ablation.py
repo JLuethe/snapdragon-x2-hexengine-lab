@@ -32,6 +32,12 @@ def test():
     np.testing.assert_array_equal(codec(x,'q8')[:6], [127,-127,1,-1,2,-2])
     np.testing.assert_array_equal(codec(x,'clip96')[:2], [96,-96])
     np.testing.assert_array_equal(codec(x,'half_scale'), quant(x))
+    x *= 8192  # representable FP16 scale, maximum absolute input 1,040,384
+    for mode in ("q8","half_scale","clip96"):
+        y = codec(x, mode)
+        assert np.isfinite(y).all()
+        limit = 96 if mode == "clip96" else 127
+        np.testing.assert_array_equal(y[:6], np.array([limit,-limit,1,-1,2,-2])*8192)
 
 
 def main():
