@@ -1,0 +1,26 @@
+name: Snapdragon patch compatibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+permissions:
+  contents: read
+jobs:
+  contexts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read current public sources
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          for repo in JLuethe/snapdragon-x2-opencl-lab ggml-org/llama.cpp qualcomm/fastrpc abdelkareemkobo/hexengine; do
+            git clone -q --depth 1 "https://github.com/$repo.git"
+            git -C "${repo#*/}" rev-parse HEAD
+          done
+      - name: Check upstream contexts
+        run: |
+          bash scripts/compat.sh "$RUNNER_TEMP"/{snapdragon-x2-opencl-lab,llama.cpp,fastrpc,hexengine}
