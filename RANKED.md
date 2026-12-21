@@ -19,7 +19,7 @@ Checked items cover the stated experiments. See the [project index](PROJECTS.md)
 
 1. The Qwen4 block-zero split removed four of sixteen CPU rows. The host interval through join was 4.895 ms versus 6.106 ms for CPU. All 29 generated IDs matched. Overall latency improved in two of four pairs. Hold wider deployment pending a safe worker lifetime and more evidence.
 2. [Cascade precision and caching](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/blob/269c62e/research/v2/ADAPTIVE.md) reduced weighted error on held-out rows by 50.37% at a projected cost of 438 MiB. Five whole tensors are an immediately expressible alternative, saving 29.86% error. Full-model quality remains unknown. Keep V2a intact and defer a second GGUF until storage permits.
-3. [Scaled SME and GPU tests](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/f6c7187/UPSTREAM.md) include block scales and Q4 unpack. At core 6 the SME tile took 2.01 µs versus 3.59 µs for simple NEON.
+3. [Scaled SME and GPU tests](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/77cf97b/UPSTREAM.md) include block scales and Q4 unpack. At core 6 the SME tile took 2.01 µs versus 3.59 µs for simple NEON.
 4. Discounted expert usage saved 933 logical V2b loads versus 33,427 LRU loads at 16 slots. Prefetch cost more. Collect independent traces before adding a runtime policy.
 5. The fastest observed CPU split has only a 1.2% lead over the default. Keep the default.
 6. OpenCL local stride padding had inconsistent effects. The previous matched 1B pp2048 medians remain 740 GPU versus 1,409 CPU tokens/s. No new long-context GPU run.
