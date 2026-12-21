@@ -9,7 +9,7 @@ with socket.socket() as sock:
     port=sock.getsockname()[1]
 base=f'http://127.0.0.1:{port}'
 p=subprocess.Popen([sys.executable,str(Path(__file__).with_name('inference.py')),sys.argv[1],
-                    '--serve','--port',str(port),'--seconds','90'])
+                    '--serve','--port',str(port),'--seconds','90',*sys.argv[2:]])
 try:
     for _ in range(80):
         if p.poll() is not None:raise RuntimeError('server exited')

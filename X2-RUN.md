@@ -49,3 +49,37 @@ The [history view](results/history-x2.html) tracks 165 series including V4 and f
 ## Upstream review
 
 At 04:49 UTC on December 21, [llama.cpp #35252](https://github.com/ggml-org/llama.cpp/pull/35252) was open with one approval and a request for another review. The approved argsort follow-up remains conditional on merge. [HexEngine #2](https://github.com/abdelkareemkobo/hexengine/pull/2) was open without feedback. No additional submission.
+
+## Subsequent checks
+
+- [Warm routing and PMU counts](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/6dd169a/benchmarks/ROUTING.md) show changes from −0.27% to +0.85% across the two formats and prompts. Large cold-control ratios do not repeat. Whole-process bus events were lower on the Q4_0 expert model. CPU cluster placement matters.
+- [Suffix verification](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/5d3901e/benchmarks/SPECULATION.md) matched ordinary greedy tokens in eight comparisons without snapshots. Adaptive depth was 18.8% faster on repetitive text and much slower elsewhere. Enabling recurrent snapshots produced a coding mismatch at token 55. Reject this variant.
+- [SME K-block arithmetic](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/080d3fa/SME-K.md) matched the ARM Q4_K and IQ4_XS vector-dot reference in 24,576 outputs. The Qwen2.5 model achieved 53.15 prompt tokens/s versus 44.97 without repacking and 76.02 with upstream repacking.
+- The minimum seed mask for Vulkan passed only 51/100 broader checks. Keep the CPU accuracy control.
+
+## Blockers and boundaries
+
+The available storage margin above the 20 GiB reserve is around 1 GiB. Preserve existing models and volatile weights. Full-size alternate checkpoints, large GPU placements and model downloads need a separate resource plan. Known unstable long-context GPU attention and kernel changes remain supervised. No firmware, kernel or power-profile changes were made. Real energy rankings require verified external meter readings. The remaining scheduler and speculative backend integrations need correct, faster candidates first.
+
+## Launcher and follow-up results
+
+Use python3 scripts/inference.py "$M" --dashboard for a live terminal view over SSH. Redirecting it prints one snapshot. An optional --fallback-server may point at another trusted local CPU server. It is used only if the primary executable is missing or inaccessible. An integration test provided a missing primary and served four completion tokens from the configured alternative, peak 48.4°C. Runtime failures terminate the group.
+
+[Native n-grams](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/b6506a3/benchmarks/SPECULATION.md) matched all four controls. Total request time changed by only about 0.02 seconds in 31.4 seconds. The [Qwen4 buffer audit](https://github.com/JLuethe/S16-Qwen4-35B-A3B/blob/cb0e11f/accelerators/MULTI.md) found no supported host-pointer import path for the existing mapping, leaving 16.25 MiB of logical copies in a 40-block pass.
+
+[Q8_0 OpenCL](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/2b236a9/candidates/README.md) matched all 9,648 oracle values on the X2. [Vulkan projection selection](https://github.com/JLuethe/snapdragon-x2-opencl-lab/blob/2b236a9/VULKAN-PRECISION.md) passed both errors on 67/100 attention-only and 69/100 feed-forward-only trials. Eight patch context checks passed locally against llama.cpp 5ceda6d, FastRPC cee3789 and HexEngine 9ce915e.
+
+## Repeated CPU trials
+
+The [short screen](results/cpu-policy.csv) reversed the order of two and four workers pinned from core 6 and uclamp maximum 250, 340 and 420. Each row records the median of three b12973 llama-bench samples with upstream repacking, Llama 3.2 1B Q4_0. Four workers at 420 led both passes. Peak 45.1°C across the screen. The cap is a scheduler input and does not directly set CPU frequency.
+
+[Longer runs](results/sustained.csv) used 48 repetitions per workload, four performance cores. Each cell gives first, middle and last medians of 16 observations. Run scripts/cpu-policy.sh then scripts/cpu-policy-report.py, and scripts/sustained.sh then scripts/sustained-report.py in the original lab environment.
+
+| Cap | pp128 tokens/s | tg32 tokens/s | Elapsed | Peak |
+|---|---|---|---:|---:|
+|340|203.87 / 204.23 / 203.91|62.11 / 62.13 / 62.14|55.84 s|40.3°C|
+|420|255.20 / 256.11 / 255.66|71.38 / 71.42 / 71.50|46.43 s|43.4°C|
+
+Use four workers at 420 for this short 1B benchmark. The general server keeps 340 because different models and long requests have separate thermal behavior. A minute of measurements cannot establish a long-term thermal ceiling or efficiency optimum.
+
+The [general CPU routing candidate](https://github.com/JLuethe/a16-inkling-2-mini-base/blob/60abbec/benchmarks/ROUTING.md) passed 896 instrumented operator comparisons across four formats. Keep it experimental until performance reproduces. The highest sampled workload temperature in this group of experiments was 58.7°C during the OpenCL test. Approximately 21.0 GiB remained free.

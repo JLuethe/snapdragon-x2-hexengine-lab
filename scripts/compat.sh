@@ -15,7 +15,7 @@ check_patch(){
         status=1
     fi
 }
-for patch in "$o"/patches/{address-space,argsort,moe,uniform}.patch "$o"/candidates/portable-mv.patch; do
+for patch in "$o"/patches/{address-space,argsort,moe,uniform}.patch "$o"/candidates/portable-{mv,q8}.patch; do
     check_patch "$2" "$patch"
 done
 check_patch "$3" "$here/patches/listener-stop.patch"
