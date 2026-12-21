@@ -26,7 +26,8 @@ start, = re.findall(r'Preflight \d+ sensors, ([\d.]+) C',log)
 peak, = re.findall(r'Sampled peak ([\d.]+) C',log)
 if not 0<float(start)<58 or not float(start)<=float(peak)<75:
     raise ValueError('invalid temperatures')
-print('badstate' if args.audit_badstate else 'clean',int('deinit_stop' in events),12,start,peak,int((folder/'memory-peak').read_text()),
-      events.get('deinit_stop',''),events.get('badstate',''),events['listener_exit'],events['library_done'],sep=',')
+status = 'badstate' if args.audit_badstate else 'confirmed_exit' if 'confirmed_exit' in events else 'clean'
+print(status,int('deinit_stop' in events),12,start,peak,int((folder/'memory-peak').read_text()),
+      events.get('deinit_stop',''),events.get('badstate', events.get('confirmed_exit','')),events['listener_exit'],events['library_done'],sep=',')
 if args.audit_badstate:
     sys.exit(2)

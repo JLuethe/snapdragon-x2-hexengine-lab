@@ -189,3 +189,7 @@ The [Cascade checker](https://github.com/JLuethe/nemotron-cascade-3-snapdragon/b
 ## 14:13 Pacific supervised follow-up · Repeatability
 
 The [shutdown series](patches/listener-deinit.md#repeated-supervised-shutdown-tests) stopped after two of ten sessions. One clean shutdown, then DSP bad state 0x8000040d. Neither took the error 107 correction branch. Both matched all 12 vectors, with no memory pressure events. Peak 50.5°C on device and 51.3°C during offline verification. No further device runs. Keep the correction private pending investigation of the separate failure.
+
+## 14:18 Pacific supervised follow-up · Last-handle correction
+
+The [second FastRPC candidate](patches/listener-deinit.md#last-handle-exit-candidate) completed 10/10 independent Qwen2.5 sessions with 120/120 identical vectors. Five took the DEINIT branch. Five retained a bad-state diagnostic alongside a successful final exit. Both handles closed successfully in a separate two-handle probe. Device peaks were 52.5°C for the series and 53.2°C for the handle check. Offline verification reached 56.3°C. Free space 142.4 GiB. This is a private test library. Same-process restarts, overlapping closes and interpretation of coincident faults remain open.

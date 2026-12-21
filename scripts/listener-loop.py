@@ -10,7 +10,7 @@ stub = r"""
 static struct handle_list session;
 static int missing, verifies, errors, stops, calls, dispatches, reply, style;
 static int events, delivered, close107, absent107, badstate, failed_retry, stop_count;
-static int close_during_callback, reason, deinit_count, missing_count;
+static int confirmed, last_close, exit_rc, close_during_callback, reason, deinit_count, missing_count;
 static struct handle_list *hlist_lookup(int d) {
     assert(d == 0);
     return missing ? NULL : &session;
@@ -38,6 +38,7 @@ static void capture(int priority, const char *fmt, ...) {
 #undef FARF
 #define FARF(level,fmt,...) do { \
     if(!strcmp(#level,"ERROR")) errors++; \
+    if(strstr(fmt,"during confirmed last close")) confirmed++; \
     if(strstr(fmt,"Listener stopping during deinit")) stops++; \
 } while(0)
 #define IS_VALID_TEST_DOMAIN(d) ((d)==0)
@@ -82,7 +83,21 @@ static void run(int closing, int absent, int response) {
     if(closing) session.state=FASTRPC_DOMAIN_STATE_DEINIT;
     calls=dispatches=errors=stops=verifies=reason=0;
     reply=response;
+#if LAST
+    if(last_close) begin_listener_close(&session,last_close==1);
+    int before=confirmed;
+#endif
     listener(&me);
+#if LAST
+    if(last_close) {
+        int expected=last_close==1 && response==0;
+        assert(session.listener_badstate_pending==expected);
+        finish_listener_close(&session,0,exit_rc);
+        assert(confirmed-before==(expected && !exit_rc));
+        assert(!session.listener_badstate_pending && !session.last_close_pending);
+        assert(session.state==FASTRPC_DOMAIN_STATE_DEINIT);
+    }
+#endif
     eventfd_t v;
     assert(!eventfd_read(me.eventfd,&v) && v==0xff);
     assert(eventfd_read(me.eventfd,&v)==-1 && errno==EAGAIN);
@@ -103,7 +118,8 @@ static void run(int closing, int absent, int response) {
     assert(stops==(PATCHED && at_close && !response && !absent));
     assert(verifies==(!response && (absent || (at_close && !PATCHED))));
     assert(dispatches==(!response && !closing && !absent));
-    assert(errors==(!at_close && !absent));
+    if(last_close==1) assert(errors==((response!=0)+(exit_rc!=0)));
+    else assert(errors==(!at_close && !absent));
     assert(calls==1+dispatches+(response==70));
     missing=0;
     assert(fastrpc_session_put(0)==1 && !fastrpc_session_put(0));
@@ -120,9 +136,25 @@ int main(void) {
             close_during_callback=1;
             run(0,0,0);
             close_during_callback=0;
+#if LAST
+            last_close=1;
+            run(0,0,0); // good reply followed by bad state, successful exit
+            exit_rc=70;
+            run(0,0,0); // failed process exit must still report the problem
+            exit_rc=0;
+            run(0,0,70); // retry failures are not deliberate stops
+            run(0,0,DSP_AEE_EOFFSET+AEE_EBADSTATE); // no successful reply
+            last_close=2;
+            run(0,0,0); // cleanup other than last handle
+            last_close=0;
+#endif
         }
     assert(!pthread_mutex_destroy(&session.mut));
-    printf("%s,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",OBSERVE?"observe":PATCHED?"candidate":"baseline",events,
+#if LAST
+    assert(confirmed==200);
+    fprintf(stderr,"confirmed last-close stops: %d\n",confirmed);
+#endif
+    printf("%s,%d,%d,%d,%d,%d,%d,%d,%d,%d\n",LAST?"last-close":OBSERVE?"observe":PATCHED?"candidate":"baseline",events,
            delivered,close107,absent107,badstate,failed_retry,stop_count,deinit_count,missing_count);
 }
 """
@@ -138,10 +170,14 @@ with tempfile.TemporaryDirectory() as folder:
                                        'src/fastrpc_apps_user.c','inc'])
     subprocess.run(['tar','-xf','-','-C',tree],input=archive,check=True)
     print('variant,notifications,dispatches,closing_107,missing_107,bad_state,retry_failure,deinit_stops,deinit_seen,missing_seen',flush=True)
-    for patched, observe in ((0,0),(1,0),(0,1)):
+    last = sys.argv[2:] == ['--last-close']
+    for patched, observe in ([(1,0)] if last else [(0,0),(1,0),(0,1)]):
         if patched:
             subprocess.run(['patch','-s','--fuzz=0','-p1','-d',tree],
                            input=Path('patches/listener-deinit.patch').read_bytes(),check=True)
+        if last:
+            subprocess.run(['patch','-s','--fuzz=0','-p1','-d',tree],
+                           input=Path('patches/listener-last-close.patch').read_bytes(),check=True)
         if observe:
             subprocess.run(['patch','-s','--fuzz=0','-p1','-d',tree],
                            input=Path('patches/listener-observe.patch').read_bytes(),check=True)
@@ -150,10 +186,12 @@ with tempfile.TemporaryDirectory() as folder:
         code = loop[:loop.index('DECLARE_HASH_TABLE(listener')] + stub
         code += segment(user,'int fastrpc_session_get(int domain) {','int fastrpc_session_dev(')
         code += segment(user,'bool is_process_exiting(int domain) {','\n}')+'\n}\n'
+        if last:
+            code += segment(user,'static void begin_listener_close(', 'static void domain_deinit(int domain, bool last_close) {')
         code += segment(loop,'#define RPC_FREEIF','extern int apps_remotectl_skel_invoke') + driver
         exe = tree/'check'
         subprocess.run(['cc','-std=gnu11','-O1','-pthread','-DLE_ENABLE','-DUSE_SYSLOG',
                         '-DENABLE_UPSTREAM_DRIVER_INTERFACE','-DDEFAULT_DOMAIN_ID=3',
-                        f'-DPATCHED={patched}',f'-DOBSERVE={observe}','-I',tree/'inc','-x','c','-','-o',exe],
+                        f'-DLAST={int(last)}',f'-DPATCHED={patched}',f'-DOBSERVE={observe}','-I',tree/'inc','-x','c','-','-o',exe],
                        input=code,text=True,check=True)
         subprocess.run([exe],timeout=8,check=True)

@@ -15,12 +15,18 @@ def check(folder, reference, marked=False, allow_clean=False, badstate=False):
     lines = [e['MESSAGE'] for e in events]
     text = '\n'.join(f'hex2_main[{pid}]: {line}' for line in lines)
     result = classify(text, 100000)
+    confirmed = [line for line in lines if 'Listener badstate' in line]
+    if confirmed:
+        if (not marked or not allow_clean or result != 'no_error_seen' or
+                'Listener stopping' in text or len(confirmed) != 1 or
+                not confirmed[0].endswith('Listener badstate 0x8000040d during confirmed last close of domain 100000')):
+            raise ValueError('unexpected last-close status')
     if badstate:
         if marked or result != 'listener_badstate_during_close' or 'Listener stopping' in text:
             raise ValueError('expected a separate bad-state failure')
         markers, labels = ['Error 0x8000040d:'], ['badstate']
     elif marked and allow_clean and result == 'no_error_seen' and 'Listener stopping' not in text:
-        markers, labels = [], ['clean_unmarked']
+        markers, labels = [], ['confirmed_exit' if confirmed else 'clean_unmarked']
     elif marked:
         stops = [line for line in lines if 'Listener stopping during deinit' in line]
         if (result != 'no_error_seen' or len(stops) != 1 or
@@ -56,9 +62,15 @@ def check(folder, reference, marked=False, allow_clean=False, badstate=False):
     if same != 12:
         raise ValueError(f'only {same}/12 vectors match')
     print(f'{same}/12 identical vectors. {labels}: {result}', file=sys.stderr)
-    return [(name, t-times[0]) for name,t in zip(
+    rows = [(name, t-times[0]) for name,t in zip(
         ['module_close',*(labels if markers else []),'listener_exit','device_close','domain_done','library_done'],
         times, strict=True)]
+    if confirmed:
+        t = int(events[lines.index(confirmed[0])]['__MONOTONIC_TIMESTAMP'])
+        if not times[0] < t < times[-3]:
+            raise ValueError('last close outside shutdown interval')
+        rows.append(('confirmed_exit', t-times[0]))
+    return rows
 
 
 if __name__ == '__main__':
