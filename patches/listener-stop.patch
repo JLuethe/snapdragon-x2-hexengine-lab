@@ -1,0 +1,98 @@
+--- a/inc/fastrpc_internal.h
++++ b/inc/fastrpc_internal.h
+@@ -643,6 +643,7 @@
+ 	bool pd_dump;
+ 	int first_revrpc_done;
+ 	int disable_exit_logs;
++	bool listener_shutdown; /* protected by mut */
+ 	struct fastrpc_dsp_capabilities cap_info;
+ 	int trace_marker_fd;
+ 	/* Capability flag to check if mapping DMA handle through reverse RPC is supported */
+--- a/inc/fastrpc_common.h
++++ b/inc/fastrpc_common.h
+@@ -180,6 +180,8 @@
+   *  used to identify whether there are any active remote calls for a specific domain
+   */
+ int fastrpc_session_get(int domain);
++int fastrpc_listener_get(int domain, bool *stopped);
++bool fastrpc_listener_shutdown(int domain);
+ /**
+   * @brief decrements the reference count of the domain.
+   *  used to identify whether there are any active remote calls for a specific domain
+--- a/src/fastrpc_apps_user.c
++++ b/src/fastrpc_apps_user.c
+@@ -677,15 +677,31 @@
+   return;
+ }
+ 
++bool fastrpc_listener_shutdown(int domain) {
++  struct handle_list *hl = hlist_lookup(domain);
++  if (!hl) return false;
++  pthread_mutex_lock(&hl->mut);
++  bool closing = hl->listener_shutdown;
++  pthread_mutex_unlock(&hl->mut);
++  return closing;
++}
++
+ int fastrpc_session_get(int domain) {
++  return fastrpc_listener_get(domain, NULL);
++}
++
++/* Only the listener may receive a successful stop with no reference. */
++int fastrpc_listener_get(int domain, bool *stopped) {
++  if (stopped) *stopped = false;
+   int ref = -1;
+   struct handle_list *hl = hlist_lookup(domain);
+   do {
+     if (hl) {
+       pthread_mutex_lock(&hl->mut);
+       if (hl->state == FASTRPC_DOMAIN_STATE_DEINIT) {
++        if (stopped && hl->listener_shutdown) *stopped = true;
+         pthread_mutex_unlock(&hl->mut);
+-        return AEE_ENOTINITIALIZED;
++        return (stopped && *stopped) ? AEE_SUCCESS : AEE_ENOTINITIALIZED;
+       }
+       hl->ref++;
+       ref = hl->ref;
+@@ -3492,6 +3508,9 @@
+     FASTRPC_ATRACE_BEGIN_L("%s called for handle 0x%x, domain %d, dev %d",
+                            __func__, handle, domain, olddev);
+ 
++    pthread_mutex_lock(&hlist_lookup(domain)->mut);
++    hlist_lookup(domain)->listener_shutdown = true;
++    pthread_mutex_unlock(&hlist_lookup(domain)->mut);
+     handle = get_adsp_current_process1_handle(domain);
+     if (handle != INVALID_HANDLE) {
+       adsp_current_process1_exit(handle);
+@@ -4577,6 +4596,7 @@
+   }
+   fastrpc_perf_init(hlist_lookup(domain)->dev, domain);
+   get_dsp_dma_reverse_rpc_map_capability(domain);
++  hlist_lookup(domain)->listener_shutdown = false;
+   hlist_lookup(domain)->state = FASTRPC_DOMAIN_STATE_INIT;
+   hlist_lookup(domain)->ref = 0;
+   pthread_mutex_unlock(&hlist_lookup(domain)->mut);
+--- a/src/listener_android.c
++++ b/src/listener_android.c
+@@ -166,7 +166,8 @@
+         result = -1;
+         goto invoke;
+       } else if (nErr == (DSP_AEE_EOFFSET + AEE_EBADSTATE)) {
+-          /* UserPD in irrecoverable bad state. Exit listener */
++          /* A deliberate process exit can wake next2 before DEINIT. */
++          if (fastrpc_listener_shutdown(domain)) nErr = AEE_SUCCESS;
+           goto bail;
+       }
+       /* For any other error, retry once and exit if error seen again */
+@@ -187,7 +188,10 @@
+         goto bail;
+       }
+     }
+-    FASTRPC_GET_REF(domain);
++    bool stopped = false;
++    VERIFY(AEE_SUCCESS == (nErr = fastrpc_listener_get(domain, &stopped)));
++    if (stopped) goto bail;
++    ref = 1;
+     if (__builtin_smul_overflow(inBufsLenReq, 2, &bufs_len)) {
+       FARF(ERROR,
+            "Error: %s: overflow occurred while multiplying input buffer size: "

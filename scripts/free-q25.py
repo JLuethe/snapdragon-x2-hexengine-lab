@@ -9,6 +9,8 @@ from time import monotonic
 p=argparse.ArgumentParser()
 p.add_argument('case')
 p.add_argument('mode',choices=['cpu','hmx','first','two'])
+p.add_argument('--candidate',action='store_true')
+p.add_argument('--share',type=float,choices=[0.15625,0.2,0.21875],default=0.2)
 a=p.parse_args()
 ids=Path('local/windows/q25')/a.case/'input.ids'
 tokens=list(map(int,ids.read_text().split()))
@@ -21,9 +23,9 @@ if cpu:
     command=['uclampset','-m','0','-M','480','taskset','-c','0-11','local/greedy',base,ids,'cpu','63','q8']
     body=b'gq'
 else:
-    rpc=Path('local/timed-rpc/src/.libs').resolve()
+    rpc=Path('local/listener-stop/src/.libs' if a.candidate else 'local/timed-rpc/src/.libs').resolve()
     assert (rpc/'libcdsprpc.so.1').exists()
-    env.update(LD_LIBRARY_PATH=str(rpc),HEX2_CPU_FRAC='0.20',HEX2_LM_MODE='int8')
+    env.update(LD_LIBRARY_PATH=str(rpc),HEX2_CPU_FRAC=str(a.share),HEX2_LM_MODE='int8')
     if a.mode=='first':
         env['HEX2_LAB_FIRST_GEMV']='1'
     if a.mode=='two':
@@ -46,4 +48,4 @@ else:
     assert done['tokens']==answer and done['prompt_tokens']==128
     prefill=done['prefill_ms']
 assert 0<len(answer)<=64
-print(json.dumps(dict(case=a.case,mode=a.mode,ids=answer,prefill_ms=prefill,elapsed=monotonic()-start)))
+print(json.dumps(dict(case=a.case,mode=a.mode,ids=answer,prefill_ms=prefill,rate=None if cpu else done['tok_s'],elapsed=monotonic()-start)))

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snapdragon X2 inference lab</title>
+<style>
+body{background:#101821;color:#ecf1f4;font:16px/1.6 system-ui;max-width:990px;margin:6vh auto;padding:1rem}
+h1{line-height:1.12}small,footer{color:#afbdcc}select{font:inherit;max-width:100%;padding:.6rem;color:inherit;background:#1d2d3d;border:1px solid #758292;border-radius:7px}
+article{margin:1.35rem 0}strong{float:right;color:#73ead3}i{display:block;background:#309e91;height:9px;border-radius:5px;margin:.35rem 0}
+footer{border-top:1px solid #526979;padding:1rem 0}a{color:#73ead3}
+</style>
+<small>NATIVE LINUX / SNAPDRAGON X2</small><h1>Inference measurements</h1>
+<label for="group">Model, protocol and metric</label><br><select id="group"></select>
+<p id="rule"></p><main></main>
+<footer>Each group compares one workload. The benchmark uses different builds and has no per-run accuracy check. Paired runs verify one greedy continuation. Startup includes loading. First token and decode use a warm request. Process RSS excludes unmapped accelerator memory. Power measurements were unavailable. <a href="league.csv">Download CSV</a></footer>
+<script>
+const data=MEASUREMENTS;
+const select=document.querySelector('select'),main=document.querySelector('main');
+const key=r=>[r.model,r.protocol,r.metric].join(' / ');
+for(const k of new Set(data.map(key))) select.add(new Option(k,k));
+function show(){
+ const rows=data.filter(r=>key(r)===select.value),rate=rows[0].unit==='tok/s';
+ rows.sort((a,b)=>(rate?-1:1)*(a.median-b.median));
+ const max=Math.max(...rows.map(r=>r.median));
+ document.querySelector('#rule').textContent='Median of three runs · '+(rate?'higher':'lower')+' is better · observed range below each bar';
+ main.replaceChildren();
+ for(const r of rows){
+  const card=document.createElement('article'),v=document.createElement('strong'),bar=document.createElement('i'),note=document.createElement('small');
+  v.textContent=r.median+' '+r.unit;bar.style.width=100*r.median/max+'%';
+  note.textContent=[r.low+' – '+r.high,r.quality,r.revision,r.peak_c?r.peak_c+' °C peak':'no temperature recorded here'].join(' · ');
+  card.append(v,r.backend,bar,note);main.append(card);
+ }
+}
+select.onchange=show;show();
+</script></html>
