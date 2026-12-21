@@ -84,3 +84,7 @@ The active checks at 15:23, 15:47, 16:11 and 16:19 UTC found #35252 open with on
 The [narrow FastRPC candidate](patches/listener-deinit.md) built from clean source. A mocked two-thread listener test reproduced error 107 in 2,762 baseline shutdown-first cases and eliminated it in 2,689 candidate shutdown-first cases. Injected bad-state and retry failures retained their codes. No device retest or system library change. The hardware gate remains closed.
 
 [Three private diagnostic builds](results/trace-preflight.md) passed import checks. The pre-existing block 26 prefill normalization traces agreed with the CPU reference rounded to FP16 on 4,608 of 4,608 values. The selective and matched-input experiments still require supervised hardware measurements. No device was opened. Storage after these builds was 143.3 GiB free.
+
+### 08:34 Pacific checkpoint
+
+The [Inkling depth harness](https://github.com/JLuethe/a16-inkling-2-mini-base/commit/e15c26d) linked with separate draft, verifier and recovery timers. The cost calculation passed a synthetic example and five rejection checks. The [Vulkan diagnostic](https://github.com/JLuethe/snapdragon-x2-opencl-lab/commit/90e4e22) linked both dispatch markers. Its report paired 24 synthetic markers and rejected six malformed sets. These tools still need guarded measurements. The highest observed sample in this follow-up was 53.2°C during compilation. No additional overnight boxes closed. Both upstream requests were unchanged at 16:22 and 16:34 UTC.
