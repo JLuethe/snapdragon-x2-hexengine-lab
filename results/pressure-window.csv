@@ -1,0 +1,13 @@
+case,exit,peak_gib,min_available_gib,high_events,oom_kill,scope,retained_seconds,peak_avg10_pct,stalled_seconds
+cascade,1,15.829,37.5,0,0,host,12.009,11.6,1.7563
+cascade,1,15.829,37.5,0,0,service,11.809,0.36,0.355
+cascade,1,15.829,37.5,0,0,parent_1,11.809,0.0,0.3542
+qwen3,1,8.958,34.936,0,0,host,6.207,9.41,1.0502
+qwen3,1,8.958,34.936,0,0,service,6.207,8.69,1.3144
+qwen3,1,8.958,34.936,0,0,parent_1,6.207,11.05,1.2682
+qwen4,0,21.624,38.003,0,0,host,12.008,6.38,0.0651
+qwen4,0,21.624,38.003,0,0,service,12.008,0.65,0.0693
+qwen4,0,21.624,38.003,0,0,parent_1,12.008,0.7,0.0747
+inkling,0,17.049,38.085,0,0,host,12.009,0.0,0.0005
+inkling,0,17.049,38.085,0,0,service,12.009,0.0,0.0
+inkling,0,17.049,38.085,0,0,parent_1,12.009,0.0,0.0004
