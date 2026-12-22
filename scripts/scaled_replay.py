@@ -30,17 +30,26 @@ def snapshot(layer):
                    if row.startswith(('VmRSS:', 'RssAnon:', 'RssFile:'))})
 
 
-def run(lib, source, retain):
+def shape_plan(divisor):
+    if divisor not in (8,32):
+        raise ValueError('unsupported scale')
+    for layer,name,k,m,q in tensors():
+        # At 1/32 the output row count is not divisible by eight.
+        k,m=(k//2,m//16) if layer<0 and divisor==32 else (k,m//divisor)
+        if k%256 or m%8:
+            raise ValueError('unsupported matrix')
+        yield layer,name,k,m,q
+
+
+def run(lib, source, retain, divisor):
     lib.repack_next.argtypes=[c.c_void_p,c.c_size_t]
     lib.release_arena.restype=None
     rows=[]
-    for layer,name,k,m,q in tensors():
-        # Output row count /32 is not divisible by 8. Halve K and divide M by 16.
-        k,m=(k//2,m//16) if layer<0 else (k,m//32)
+    for layer,name,k,m,q in shape_plan(divisor):
         if lib.add_matrix(k,m,q):
             raise ValueError('matrix rejected')
         rows.append((layer,name,k*m//256*(144 if q==4 else 210)))
-    if sum(r[2] for r in rows)!=145954176:
+    if sum(r[2] for r in rows)!=4670533632//divisor:
         raise ValueError('unexpected footprint')
     print(json.dumps(snapshot(-2)),flush=True)
     if lib.begin_repack():
@@ -91,5 +100,8 @@ if __name__=='__main__':
     p.add_argument('library')
     p.add_argument('source', choices=['anon','file','mapped','disk','clean'])
     p.add_argument('--retain',action='store_true')
+    p.add_argument('--eighth',action='store_true',help='separate supervised 2 GiB envelope')
     args=p.parse_args()
-    run(c.CDLL(args.library),args.source,args.retain)
+    if args.eighth and args.source not in ('clean','disk'):
+        p.error('larger scale restricted to private disk fixtures')
+    run(c.CDLL(args.library),args.source,args.retain,8 if args.eighth else 32)
