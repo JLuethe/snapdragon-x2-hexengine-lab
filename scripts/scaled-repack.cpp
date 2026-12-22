@@ -1,4 +1,4 @@
-// Fixed 1/32, 1/8 or 1/4 element count. Keep one destination arena, allow one source at a time.
+// Fixed 1/32, 1/8, 1/4 or 3/8 element count. Keep one destination arena, allow one source at a time.
 #include "ggml.h"
 #include "ggml-alloc.h"
 #include "ggml-backend.h"
@@ -14,7 +14,7 @@ static size_t total_bytes;
 
 extern "C" int add_matrix(int k,int m,int bits){
     if(arena || weights.size()>=253 || (bits!=4 && bits!=6) ||
-       (k!=2048 && k!=4096 && k!=12288) || m<=0 || m%8 || m>37984)return 1;
+       (k!=2048 && k!=4096 && k!=12288) || m<=0 || m%8 || m>56976)return 1;
     if(!ctx)ctx=ggml_init({1<<20,nullptr,true});
     auto t=ggml_new_tensor_2d(ctx,bits==6?GGML_TYPE_Q6_K:GGML_TYPE_Q4_K,k,m);
     weights.push_back(t);
@@ -24,7 +24,7 @@ extern "C" int begin_repack(){
     if(arena || weights.size()!=253)return 1;
     size_t size=0;
     for(auto w:weights)size+=ggml_nbytes(w);
-    if(size!=145954176 && size!=583816704 && size!=1167633408)return 2;
+    if(size!=145954176 && size!=583816704 && size!=1167633408 && size!=1751450112)return 2;
     total_bytes=size;
     auto reg=ggml_backend_cpu_reg();
     auto extra=reinterpret_cast<ggml_backend_dev_get_extra_bufts_t>(
@@ -105,4 +105,21 @@ extern "C" int source_finish(){
     fclose(backing);
     mapping=nullptr;
     return 0;
+}
+
+// Private test arena only. Leave allocator metadata and adjacent pages untouched.
+extern "C" int arena_base_pages(){
+    if(!arena || slot || sysconf(_SC_PAGESIZE)!=4096)return 1;
+    const auto base=reinterpret_cast<uintptr_t>(ggml_backend_buffer_get_base(arena));
+    const size_t size=ggml_backend_buffer_get_size(arena);
+    if(!base || size<total_bytes || size>UINTPTR_MAX-base)return 2;
+    const auto first=(base+4095)&~uintptr_t(4095);
+    const auto end=(base+size)&~uintptr_t(4095);
+    if(end<=first)return 3;
+    return madvise(reinterpret_cast<void *>(first),end-first,MADV_NOHUGEPAGE);
+}
+
+extern "C" const void *packed_data(size_t i,size_t n){
+    if(!arena || slot!=253 || i>=slot || ggml_nbytes(weights[i])!=n)return nullptr;
+    return weights[i]->data;
 }
