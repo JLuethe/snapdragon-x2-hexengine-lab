@@ -60,7 +60,7 @@ def run(path, scale, mode):
     libc = c.CDLL(None)
     if mode == 'base' and libc.prctl(41,1,0,0,0):
         raise RuntimeError('child THP control')
-    if mode not in ('default','base','arena') or libc.prctl(42,0,0,0,0) != int(mode=='base'):
+    if mode not in ('default','base','arena','hybrid') or libc.prctl(42,0,0,0,0) != int(mode=='base'):
         raise RuntimeError('unexpected page policy')
     from replay import GGUFReader, np
     f = Path('local/models/Qwen3-8B-Q4_K_M.gguf')
@@ -81,6 +81,8 @@ def run(path, scale, mode):
     try:
         if mode=='arena' and lib.arena_base_pages():
             raise RuntimeError('cannot restrict THP advice to the packed arena')
+        if mode=='hybrid' and lib.arena_hybrid_pages():
+            raise RuntimeError('cannot restrict THP advice to the arena tail')
         sample('arena',-2)
         for layer in range(-1,36):
             group = [r for r in rows if r[0]==layer]
