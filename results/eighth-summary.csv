@@ -1,0 +1,4 @@
+case,peak_bytes,end_service_bytes,end_file_bytes,setup_and_output_psi_us,repack_psi_us,reread_psi_us,compact_stalls,thp_fallback
+disk-retain-eighth,1197522944,1197522944,583864320,2659,0,0,0,0
+disk-release-eighth,1199239168,1199230976,583864320,3454,0,0,0,0
+clean-release-eighth,676401152,613752832,1081344,3129,0,0,0,0
