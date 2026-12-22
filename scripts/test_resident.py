@@ -1,5 +1,9 @@
 import unittest
 from types import SimpleNamespace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from allocator_report import control
 from repack_plan import tensors
 from resident_repack import plan
 from resident_report import sequence
@@ -33,6 +37,24 @@ class Resident(unittest.TestCase):
         self.model.mm.size -= 1
         with self.assertRaises(ValueError):
             plan(self.model,'3of8')
+
+    def test_hybrid_report(self):
+        with TemporaryDirectory() as tmp, patch('allocator_report.summarize') as summary:
+            root = Path(tmp)
+            folder = root/'resident-3of8-hybrid'
+            folder.mkdir()
+            command = folder/'command'
+            modes = ('default','hybrid','arena')
+            row = (list(range(18)), [], ['same'])
+            summary.return_value = row
+            command.write_text('probe.so 3of8 default')
+            with self.assertRaisesRegex(ValueError, 'missing hybrid'):
+                list(control(root, modes))
+            command.write_text('probe.so 3of8 hybrid ')
+            self.assertEqual([r[0] for r in control(root, modes)][1:], list(modes))
+            summary.side_effect = [row, (row[0], [], ['different'])]
+            with self.assertRaisesRegex(ValueError, 'different packed'):
+                list(control(root, modes))
 
     def test_checkpoint_order(self):
         steps = sequence(True)

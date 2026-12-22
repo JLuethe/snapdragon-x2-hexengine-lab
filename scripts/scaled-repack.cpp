@@ -108,15 +108,26 @@ extern "C" int source_finish(){
 }
 
 // Private test arena only. Leave allocator metadata and adjacent pages untouched.
-extern "C" int arena_base_pages(){
+static int arena_base_pages_from(size_t offset){
     if(!arena || slot || sysconf(_SC_PAGESIZE)!=4096)return 1;
     const auto base=reinterpret_cast<uintptr_t>(ggml_backend_buffer_get_base(arena));
     const size_t size=ggml_backend_buffer_get_size(arena);
     if(!base || size<total_bytes || size>UINTPTR_MAX-base)return 2;
-    const auto first=(base+4095)&~uintptr_t(4095);
+    if(offset>=size || size-offset<8192)return 3;
+    const auto first=(base+offset+4095)&~uintptr_t(4095);
     const auto end=(base+size)&~uintptr_t(4095);
     if(end<=first)return 3;
     return madvise(reinterpret_cast<void *>(first),end-first,MADV_NOHUGEPAGE);
+}
+
+extern "C" int arena_base_pages(){
+    return arena_base_pages_from(0);
+}
+
+// Keep the allocator policy on the first three quarters of the packed payload.
+// Never force huge pages on a host that has disabled them.
+extern "C" int arena_hybrid_pages(){
+    return arena_base_pages_from(total_bytes-total_bytes/4);
 }
 
 extern "C" const void *packed_data(size_t i,size_t n){

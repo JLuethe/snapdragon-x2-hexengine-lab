@@ -23,11 +23,13 @@ def mappings(root):
                 yield mode,kind,stage,hg,eligible,kib,peak
 
 
-def control(root):
+def control(root, modes=('default','arena','glibc0')):
     yield 'case peak_c peak_bytes source_ms pack_ms service_us compactions thp_alloc digest_match'.split()
     expected = None
-    for mode in ('default','arena','glibc0'):
+    for mode in modes:
         folder = root/f'resident-3of8-{mode}'
+        if mode == 'hybrid' and not (folder/'command').read_text().strip().endswith(' 3of8 hybrid'):
+            raise ValueError('missing hybrid control')
         if mode == 'glibc0' and 'GLIBC_TUNABLES=glibc.malloc.hugetlb=0' not in (folder/'command').read_text():
             raise ValueError('missing allocator control')
         values,_,hashes = summarize(folder,True)
@@ -39,5 +41,6 @@ def control(root):
 
 
 if __name__ == '__main__':
-    fn = {'mappings':mappings,'control':control}[sys.argv[1]]
+    fn = {'mappings':mappings, 'control':control,
+          'hybrid':lambda root: control(root, ('default','hybrid','arena'))}[sys.argv[1]]
     csv.writer(sys.stdout,lineterminator='\n').writerows(fn(Path(sys.argv[2])))

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 root=$(realpath "${1:?existing scaled build}")
-[[ $2 =~ ^(4|8|3of8)$ && $3 =~ ^(default|base|arena|glibc0)$ ]]
+[[ $2 =~ ^(4|8|3of8)$ && $3 =~ ^(default|base|arena|hybrid|glibc0)$ ]]
 test "$(cat "$root/build/exit")" = 0
 d="$root/resident-$2-$3"
 mode=$3
