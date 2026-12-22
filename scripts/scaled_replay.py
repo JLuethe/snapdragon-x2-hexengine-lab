@@ -18,7 +18,10 @@ def snapshot(layer):
     buddy=[list(map(int,row.split()[4:])) for row in Path('/proc/buddyinfo').read_text().splitlines()]
     if mmap.PAGESIZE!=4096 or not buddy:
         raise ValueError('requires 4 KiB base pages and buddy data')
-    return dict(layer=layer, time_ns=sample['monotonic_ns'],
+    service=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split('::/')[1]
+    stat=dict(line.split() for line in (service/'memory.stat').read_text().splitlines())
+    return dict(current=int((service/'memory.current').read_text()),file_bytes=int(stat['file']),
+                anon_bytes=int(stat['anon']),layer=layer, time_ns=sample['monotonic_ns'],
                 psi_us={k:int(v.splitlines()[0].split('total=')[1]) for k,v in sample['psi'].items()},
                 huge_capacity=sum(n<<(i-9) for row in buddy for i,n in enumerate(row) if i>=9),
                 free_pages=sum(n<<i for row in buddy for i,n in enumerate(row)),
@@ -42,9 +45,20 @@ def run(lib, source, retain):
     print(json.dumps(snapshot(-2)),flush=True)
     if lib.begin_repack():
         raise RuntimeError('repack arena unavailable')
+    if source in ('mapped','disk','clean'):
+        lib.source_step.argtypes=[c.c_size_t,c.c_int]
+        if lib.source_begin(int(source!='mapped')):
+            raise RuntimeError('read-only source unavailable')
     held=[]
     try:
         for layer,name,size in rows:
+            if source in ('mapped','disk','clean'):
+                if lib.source_step(size, 0 if retain else 2 if source=='clean' else 1):
+                    raise RuntimeError('mapped repacking failed')
+                if layer<0 or name=='ffn_up':
+                    print(json.dumps(snapshot(layer)),flush=True)
+                    time.sleep(.05)
+                continue
             if source=='file':
                 with tempfile.TemporaryFile() as f:
                     f.truncate(size)
@@ -66,13 +80,16 @@ def run(lib, source, retain):
         for buf in held:
             buf.close()
         lib.release_arena()
+    # Validate the source after freeing packed storage to avoid charging both again.
+    if source in ("mapped","disk","clean") and lib.source_finish():
+        raise RuntimeError("readback failed")
     print(json.dumps(snapshot(36)),flush=True)
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('library')
-    p.add_argument('source', choices=['anon','file'])
+    p.add_argument('source', choices=['anon','file','mapped','disk','clean'])
     p.add_argument('--retain',action='store_true')
     args=p.parse_args()
     run(c.CDLL(args.library),args.source,args.retain)

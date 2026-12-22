@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 d=${1:?directory from build-scaled.sh}
-src=${2:?anon or file}
+src=${2:?anon, file, mapped, disk or clean}
 mode=${3:?release or retain}
 test "$(cat "$d/build/exit")" = 0
 flags=()

@@ -49,3 +49,58 @@ extern "C" void release_arena(){
     arena=nullptr;
     slot=0;
 }
+
+#include "release-mapped.h"
+#include <cstdio>
+#include <cstdlib>
+#include <fcntl.h>
+static const uint8_t *mapping;
+static constexpr size_t total_bytes=145954176;
+static size_t cursor;
+
+static FILE *backing;
+extern "C" int source_begin(int disk){
+    if(mapping || !arena)return 1;
+    FILE *file=nullptr;
+    if(disk){
+        char path[]="local/scaled-test-XXXXXX";
+        int fd=mkstemp(path);
+        if(fd<0)return 6;
+        if(unlink(path)){close(fd);return 7;}
+        file=fdopen(fd,"w+b");
+        if(!file)close(fd);
+    }else file=tmpfile();
+    if(!file)return 2;
+    uint8_t block[4096];
+    for(size_t i=0;i<sizeof block;i++)block[i]=1+i%113;
+    for(size_t i=0;i<total_bytes;i+=sizeof block){
+        size_t n=total_bytes-i<sizeof block?total_bytes-i:sizeof block;
+        if(fwrite(block,1,n,file)!=n){fclose(file);return 3;}
+    }
+    if(fflush(file)){fclose(file);return 4;}
+    if(disk && fdatasync(fileno(file))){fclose(file);return 8;}
+    void *ptr=mmap(nullptr,total_bytes,PROT_READ,MAP_SHARED,fileno(file),0);
+    if(ptr==MAP_FAILED){fclose(file);return 5;}
+    backing=file;
+    mapping=static_cast<const uint8_t *>(ptr);
+    cursor=0;
+    return 0;
+}
+extern "C" int source_step(size_t n,int drop){
+    if(!mapping || n>total_bytes-cursor)return 1;
+    const uint8_t *p=mapping+cursor;
+    if(repack_next(const_cast<uint8_t *>(p),n))return 2;
+    if(drop && release_repacked_source(p,n))return 3;
+    // File advice is restricted to this probe's unlinked private file.
+    if(drop==2 && posix_fadvise(fileno(backing),cursor,n,POSIX_FADV_DONTNEED))return 4;
+    cursor+=n;
+    return 0;
+}
+extern "C" int source_finish(){
+    if(!mapping || cursor!=total_bytes)return 1;
+    for(size_t i=0;i<total_bytes;i++)if(mapping[i]!=1+(i%4096)%113)return 2;
+    if(munmap(const_cast<uint8_t *>(mapping),total_bytes))return 3;
+    fclose(backing);
+    mapping=nullptr;
+    return 0;
+}

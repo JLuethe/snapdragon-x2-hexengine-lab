@@ -1,0 +1,4 @@
+case,initial_peak_bytes,deferred_readback_peak_bytes
+disk-retain,319119360,318087168
+disk-release,318660608,319483904
+clean-release,318345216,189005824
