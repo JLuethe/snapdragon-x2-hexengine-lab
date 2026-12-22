@@ -1,0 +1,4 @@
+case,peak_c,peak_bytes,source_ms,pack_ms,service_us,compactions,thp_alloc,digest_match
+default,45.7,1814523904,241.479,471.124,18992,2,834,1
+arena,41.3,1814769664,249.399,1073.738,0,0,0,1
+glibc0,39.9,1815621632,227.718,954.67,0,0,0,1
