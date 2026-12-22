@@ -24,6 +24,8 @@ block="""
                     std::strcmp(ggml_backend_buffer_name(cur->buffer), "CPU_REPACK") == 0) {
                     if (release_repacked_source(data, n_size) != 0) {
                         LLAMA_LOG_WARN("repack source advice failed\\n");
+                    } else if (std::getenv("X2_TRACE_REPACK_SOURCE")) {
+                        LLAMA_LOG_INFO("source advice returned success for %s\\n", cur->name);
                     }
                 }
 #endif"""

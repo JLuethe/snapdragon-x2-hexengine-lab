@@ -4,7 +4,9 @@ from pathlib import Path
 import sys
 
 
-def parse(text, first_pc=0):
+def parse(text, first_pc=0, pf_slots=2):
+    if pf_slots not in (2,3):
+        raise ValueError("unsupported prefill ring")
     pcs = (291,292,296) if first_pc=="residual" else (first_pc,first_pc+1)
     stride = 2*len(pcs)
     lines = [line for line in text.splitlines() if line.startswith("vtcm ")]
@@ -21,7 +23,7 @@ def parse(text, first_pc=0):
             raise ValueError("unexpected step order")
         if not 0 <= seq < 2**32 or (i and seq != (rows[-1][3]+1) % 2**32):
             raise ValueError("missing or stale completion")
-        if grant != 8 << 20 or count != (2 if pf else 4):
+        if grant != 8 << 20 or count != (pf_slots if pf else 4):
             raise ValueError("unexpected grant or ring size")
         reserved = ring + slot*count
         if ring <= 0 or slot <= 0 or (ring | slot) % 4096 or reserved > grant:
@@ -57,7 +59,8 @@ def parse(text, first_pc=0):
 
 if __name__ == "__main__":
     mode = sys.argv[2] if len(sys.argv)>2 else "0"
-    rows = parse(Path(sys.argv[1]).read_text(), mode if mode=="residual" else int(mode))
+    rows = parse(Path(sys.argv[1]).read_text(), mode if mode=="residual" else int(mode),
+                 int(sys.argv[3]) if len(sys.argv)>3 else 2)
     writer = csv.writer(sys.stdout, lineterminator="\n")
     header = "input pc prefill sequence grant ring slot count reserved_end dma_end chunks mask reused".split()
     if len(rows[0]) > len(header):

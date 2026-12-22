@@ -1,0 +1,13 @@
+preset,mode,pc,min_reduction_pct,median_reduction_pct,max_reduction_pct
+performance,baseline,10,0.0,0.0,0.0
+performance,baseline,21,0.0,0.0,0.0
+performance,baseline,32,0.0,0.0,0.0
+performance,baseline,296,0.0,0.0,0.0
+balanced,value_cache,10,20.2503,40.3872,41.7709
+balanced,value_cache,21,74.4151,74.4481,74.529
+balanced,value_cache,32,82.5443,82.8013,82.8853
+balanced,value_cache,296,73.6683,74.682,75.6292
+accuracy,full,10,99.7339,99.8399,99.8995
+accuracy,full,21,99.9899,99.99,99.99
+accuracy,full,32,99.9918,99.9919,99.9919
+accuracy,full,296,99.86,99.8722,99.8754

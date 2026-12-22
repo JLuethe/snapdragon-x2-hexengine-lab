@@ -14,6 +14,13 @@ class TraceTest(unittest.TestCase):
     def text(self):
         return "\n".join("vtcm "+" ".join(map(str, row)) for row in self.rows)
 
+    def test_triple(self):
+        for row in self.rows[1::2]:
+            row[7:12]=[3,4096+3*8192-64,7,7,4]
+        with self.assertRaises(ValueError):
+            parse(self.text())
+        self.assertEqual(parse(self.text(),pf_slots=3)[1][8],28672)
+
     def test_wrap(self):
         self.assertEqual(parse(self.text())[-1][3], 7)
 

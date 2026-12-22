@@ -25,7 +25,7 @@ change("dsp/hex2_vm.c", "    s->ring_slots = prefill ? HEX2_PF_RING_SLOTS : HEX2
     mb->lab_ring = (uint32_t)(s->ring[0] - ctx->vtcm_base);
     mb->lab_slot = prefill ? ctx->pf.slot_bytes : ctx->slot_bytes;
     mb->lab_slots = s->ring_slots;
-    _Static_assert(HEX2_RING_SLOTS == 4 && HEX2_PF_RING_SLOTS == 2, "ring widths");
+    _Static_assert(HEX2_RING_SLOTS == 4 && (HEX2_PF_RING_SLOTS == 2 || HEX2_PF_RING_SLOTS == 3), "ring widths");
     for (unsigned j = 0; j < 4; ++j) mb->lab_extent[j] = 0U;
     mb->lab_dma_end = mb->lab_chunks = mb->lab_mask = mb->lab_reused = 0U;""")
 change("dsp/hex2_vm.c", "            s->bytes += ch->bytes;", """            s->bytes += ch->bytes;

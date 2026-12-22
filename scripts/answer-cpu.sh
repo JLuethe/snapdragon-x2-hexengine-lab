@@ -7,9 +7,15 @@ if [[ $1 == build ]];then
     run taskset -c 0 c++ -O3 -Wall -std=c++17 -I"$LAB_LIB/../include" scripts/greedy.cpp -L"$LAB_LIB" -Wl,-rpath,"$LAB_LIB" -lllama -lggml-base -lggml -o local/cpu-key
     shift
 fi
-mkdir -p local/answers-cpu
+case ${X2_KEY_SUITE:-original} in
+    original) suffix= ;;
+    domain) suffix=-domain ;;
+    *) exit 2 ;;
+esac
+d=local/answers-cpu$suffix
+mkdir -p "$d"
 for i in "$@";do
-    f=local/answers-cpu/$i
+    f=$d/$i
     test ! -e "$f.log"
     run local/py/bin/python scripts/answer-key.py "$i" cpu 2>"$f.log" || { tail -5 "$f.log"; exit 1; }
     tail -1 "$f.log"

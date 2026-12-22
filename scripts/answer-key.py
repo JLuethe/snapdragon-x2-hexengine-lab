@@ -32,8 +32,14 @@ def main():
     group=int(sys.argv[1])
     assert 0<=group<10
     batch=list(cases())[group*10:group*10+10]
+    suite=os.environ.get("X2_KEY_SUITE","original")
+    if suite not in ("original","domain"): raise ValueError(suite)
+    if suite=="domain":
+        from domain_cases import cases as domain
+        batch=list(domain())[group*10:group*10+10]
     cpu=len(sys.argv)==3 and sys.argv[2]=='cpu'
     d=Path('local/answers-cpu' if cpu else ('local/answers-repeat' if os.getenv('X2_REPEAT')=='1' else 'local/answers'))/str(group)
+    if suite=="domain": d=d.parent.with_name(d.parent.name+"-domain")/str(group)
     d.mkdir(parents=True)
     data=[]
     for i,(kind,question,answer) in enumerate(batch):
