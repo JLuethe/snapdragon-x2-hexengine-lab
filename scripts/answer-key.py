@@ -40,6 +40,8 @@ def main():
     cpu=len(sys.argv)==3 and sys.argv[2]=='cpu'
     d=Path('local/answers-cpu' if cpu else ('local/answers-repeat' if os.getenv('X2_REPEAT')=='1' else 'local/answers'))/str(group)
     if suite=="domain": d=d.parent.with_name(d.parent.name+"-domain")/str(group)
+    if 'X2_RESULTS' in os.environ:
+        d=Path(os.environ['X2_RESULTS'])/d.parent.name/str(group)
     d.mkdir(parents=True)
     data=[]
     for i,(kind,question,answer) in enumerate(batch):
@@ -63,10 +65,18 @@ def main():
         done=[dict(id=i+1,prompt_tokens=len(data[i]['ids']),tokens=list(map(int,row.split())))
               for i,row in enumerate(raw[6:].split('done\n')[:-1])]
     else:
-        p=subprocess.run(['local/two/host/hex2_main','local/q25/model.hex2',model,'--stdio-server','--ctx','4096'],
-            input=''.join(json.dumps(r)+'\n' for r in req),text=True,stdout=subprocess.PIPE,check=True,env=env)
-        (d/'raw.jsonl').write_text(p.stdout)
-        done=[r for r in map(json.loads,p.stdout.splitlines()) if r['type']=='done']
+        if 'X2_SHELL_DIR' in env:
+            shell=Path(env['X2_SHELL_DIR'])/'fastrpc_shell_unsigned_3'
+            (d/shell.name).symlink_to(shell.resolve(strict=True))
+        with subprocess.Popen([Path('local/two/host/hex2_main').resolve(),Path('local/q25/model.hex2').resolve(),model.resolve(),'--stdio-server','--ctx','4096'],
+                stdin=subprocess.PIPE,text=True,stdout=subprocess.PIPE,env=env,
+                cwd=d if 'X2_SHELL_DIR' in env else None) as proc:
+            (d/'pid').write_text(str(proc.pid))
+            raw,_=proc.communicate(''.join(json.dumps(r)+'\n' for r in req))
+            (d/'raw.jsonl').write_text(raw)
+            if proc.returncode:
+                raise RuntimeError('server failed')
+        done=[r for r in map(json.loads,raw.splitlines()) if r['type']=='done']
     assert len(done)==10
     for i,(r,msg) in enumerate(zip(data,done)):
         assert msg['id']==i+1 and msg['prompt_tokens']==len(r.pop('ids'))

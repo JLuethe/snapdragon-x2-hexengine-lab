@@ -30,7 +30,8 @@ def load(root):
 
 
 if __name__=='__main__':
-    cpu,dsp=[load(Path('local')/p) for p in ('answers-cpu-domain','answers-domain')]
+    root=Path(sys.argv[1]) if len(sys.argv)>1 else Path('local')
+    cpu,dsp=[load(root/p) for p in ('answers-cpu-domain','answers-domain')]
     out=csv.writer(sys.stdout,lineterminator='\n')
     out.writerow('domain n correct_cpu correct_dsp same shared_errors'.split())
     for label,start in [('math',0),('python_output',5)]:

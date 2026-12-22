@@ -20,7 +20,21 @@ def snapshot(layer):
         raise ValueError('requires 4 KiB base pages and buddy data')
     service=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split('::/')[1]
     stat=dict(line.split() for line in (service/'memory.stat').read_text().splitlines())
-    return dict(current=int((service/'memory.current').read_text()),file_bytes=int(stat['file']),
+    # Local-only inode keys let us compare disjoint siblings across samples.
+    siblings={}
+    for branch in (service,service.parent):
+        for peer in branch.parent.iterdir():
+            if peer==branch or not peer.is_dir():
+                continue
+            try:
+                key=str(peer.stat().st_ino)
+                line=(peer/'memory.pressure').read_text().splitlines()[0]
+                siblings[key]=int(line.split('total=')[1])
+            except FileNotFoundError:
+                continue
+    return dict(siblings=siblings, major_faults=int(stat['pgmajfault']),
+                refault_file=int(stat['workingset_refault_file']),
+                direct_scan=int(stat['pgscan_direct']),current=int((service/'memory.current').read_text()),file_bytes=int(stat['file']),
                 anon_bytes=int(stat['anon']),layer=layer, time_ns=sample['monotonic_ns'],
                 psi_us={k:int(v.splitlines()[0].split('total=')[1]) for k,v in sample['psi'].items()},
                 huge_capacity=sum(n<<(i-9) for row in buddy for i,n in enumerate(row) if i>=9),
@@ -31,7 +45,7 @@ def snapshot(layer):
 
 
 def shape_plan(divisor):
-    if divisor not in (8,32):
+    if divisor not in (4,8,32):
         raise ValueError('unsupported scale')
     for layer,name,k,m,q in tensors():
         # At 1/32 the output row count is not divisible by eight.
@@ -41,7 +55,7 @@ def shape_plan(divisor):
         yield layer,name,k,m,q
 
 
-def run(lib, source, retain, divisor):
+def run(lib, source, retain, divisor, split=False):
     lib.repack_next.argtypes=[c.c_void_p,c.c_size_t]
     lib.release_arena.restype=None
     rows=[]
@@ -58,6 +72,8 @@ def run(lib, source, retain, divisor):
         lib.source_step.argtypes=[c.c_size_t,c.c_int]
         if lib.source_begin(int(source!='mapped')):
             raise RuntimeError('read-only source unavailable')
+    if split:
+        print(json.dumps(snapshot(-3)),flush=True)
     held=[]
     try:
         for layer,name,size in rows:
@@ -100,8 +116,21 @@ if __name__=='__main__':
     p.add_argument('library')
     p.add_argument('source', choices=['anon','file','mapped','disk','clean'])
     p.add_argument('--retain',action='store_true')
-    p.add_argument('--eighth',action='store_true',help='separate supervised 2 GiB envelope')
+    size=p.add_mutually_exclusive_group()
+    size.add_argument('--quarter',action='store_true',help='supervised private source eviction only')
+    size.add_argument('--eighth',action='store_true',help='separate supervised 2 GiB envelope')
+    p.add_argument('--split-setup',action='store_true')
+    p.add_argument('--base-pages',action='store_true')
     args=p.parse_args()
+    if args.base_pages:
+        if not args.split_setup or not args.quarter:
+            p.error('base pages require split quarter')
+        # PR_SET_THP_DISABLE and PR_GET_THP_DISABLE in this disposable child only.
+        libc=c.CDLL(None)
+        if libc.prctl(41,1,0,0,0)!=0 or libc.prctl(42,0,0,0,0)!=1:
+            raise RuntimeError('cannot verify process THP opt-out')
+    if args.quarter and (args.source!='clean' or args.retain):
+        p.error('quarter requires clean release')
     if args.eighth and args.source not in ('clean','disk'):
         p.error('larger scale restricted to private disk fixtures')
-    run(c.CDLL(args.library),args.source,args.retain,8 if args.eighth else 32)
+    run(c.CDLL(args.library),args.source,args.retain,4 if args.quarter else 8 if args.eighth else 32,args.split_setup)

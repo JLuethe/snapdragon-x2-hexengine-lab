@@ -18,14 +18,14 @@ class Replay(unittest.TestCase):
 
     def test_scaled(self):
         from scaled_replay import shape_plan
-        for divisor in (8,32):
+        for divisor in (4,8,32):
             rows=list(shape_plan(divisor))
             self.assertEqual(len(rows),253)
             size=sum(k*m//256*(144 if q==4 else 210) for _,_,k,m,q in rows)
             self.assertEqual(size*divisor,4670533632)
             self.assertLess(2*size,(2**34)//divisor)
         with self.assertRaises(ValueError):
-            list(shape_plan(4))
+            list(shape_plan(2))
 
     def test_trace(self):
         log=['4454.17 MiB']

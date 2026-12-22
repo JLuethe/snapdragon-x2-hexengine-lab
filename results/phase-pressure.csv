@@ -1,0 +1,15 @@
+case,phase,peak_c,peak_bytes,peak_some_avg10,host_us,service_us,parent1_us,parent2_us,major_faults,direct_scan,refault_file,compact_stall,thp_alloc,thp_fallback,stable_peers,changed_peers,max_peer_us
+clean-release-eighth,setup_output,46.5,676884480,0.0,732,899,874,845,0,0,0,0,30,0,21,0,1852
+clean-release-eighth,layers,46.5,676884480,0.0,12283,0,12887,12477,0,0,0,0,247,0,21,0,23120
+clean-release-eighth,readback,46.5,676884480,0.0,3094,0,4120,4173,15,0,0,0,0,0,21,0,28758
+clean-release-quarter,setup_output,43.2,1325809664,0.36,36438,42330,36773,36774,0,0,0,0,61,0,21,0,18887
+clean-release-quarter,layers,43.2,1325809664,0.36,19934,0,21732,21172,0,0,0,0,495,0,21,0,31251
+clean-release-quarter,readback,43.2,1325809664,0.36,1521,0,1312,1384,72,0,0,0,0,0,21,0,17627
+phase-default,setup,47.3,1326579712,0.0,330,683,780,758,0,0,0,0,2,0,21,0,450
+phase-default,output,47.3,1326579712,0.0,0,0,0,0,0,0,0,0,61,0,21,0,0
+phase-default,layers,47.3,1326579712,0.0,133,0,151,138,0,0,0,0,495,0,21,0,805
+phase-default,readback,47.3,1326579712,0.0,48,0,49,51,68,0,0,0,0,0,21,0,194
+phase-base,setup,53.5,1325731840,0.0,6213,18341,11272,10904,0,0,0,0,0,0,21,0,6325
+phase-base,output,53.5,1325731840,0.0,0,0,0,0,0,0,0,0,0,0,21,0,0
+phase-base,layers,53.5,1325731840,0.0,16285,0,17814,17075,0,0,0,0,0,0,21,0,35044
+phase-base,readback,53.5,1325731840,0.0,343,0,300,306,73,0,0,0,0,0,21,0,1584

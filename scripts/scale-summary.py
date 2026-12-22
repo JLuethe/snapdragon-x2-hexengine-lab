@@ -12,7 +12,7 @@ for path in sys.argv[1:]:
     peak=int((d/'memory-peak').read_text())
     if (d/'exit').read_text().strip()!='0' or [r['layer'] for r in rows]!=list(range(-2,37)):
         raise ValueError('incomplete probe')
-    cap=(2<<30) if d.name.endswith('-eighth') else (512<<20)
+    cap=(2<<30) if d.name.endswith(('-eighth','-quarter')) else (512<<20)
     if peak>=cap or (d/'log').read_text().count('repack tensor')!=253:
         raise ValueError('unexpected execution')
     psi=[r['psi_us']['service'] for r in rows]

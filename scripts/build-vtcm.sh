@@ -18,6 +18,7 @@ case ${2:-ring} in
     triple)
         sed -i "s|^#define HEX2_PF_RING_SLOTS 2U$|#define HEX2_PF_RING_SLOTS 3U|" "$d/dsp/hex2_vm.c"
         grep -qx "#define HEX2_PF_RING_SLOTS 3U" "$d/dsp/hex2_vm.c";;
+    layers) python3 scripts/matched-input.py "$d"; python3 scripts/natural-input.py "$d"; python3 scripts/layer-input.py "$d";;
     natural) python3 scripts/matched-input.py "$d"; python3 scripts/natural-input.py "$d";;
     matched) python3 scripts/matched-input.py "$d";;
     selective|residual)

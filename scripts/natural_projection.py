@@ -57,22 +57,25 @@ def screen(model,x):
                 yield block,prefix,i,*row
 
 
-def check(model,folder,prefix):
+def check(model,folder,prefix,block=0):
     from vtcm_report import parse
     if not 1<=prefix<=6 or (folder/'exit').read_text().strip()!='0':
         raise ValueError('invalid prefix or run')
-    parse((folder/'out').read_text())
+    if not 0<=block<28:
+        raise ValueError('invalid block')
+    pc=11*block
+    parse((folder/'out').read_text(),pc)
     x=natural()[[0,1,0]]
     x[:,prefix*256:]=0
-    w=dict(variants(model))
-    bias=model.load_f32('blk.0.attn_q.bias').ravel()
+    w=dict(variants(model,block))
+    bias=model.load_f32(f'blk.{block}.attn_q.bias').ravel()
     ref,q8,rounded,_=compute(w,bias,x)
     for phase,proxy in enumerate((q8,rounded)):
         outputs=[]
         for i,row in enumerate(x):
-            if row.tobytes()!=(folder/f'run{i}-pc0-{phase}.bin').read_bytes():
+            if row.tobytes()!=(folder/f'run{i}-pc{pc}-{phase}.bin').read_bytes():
                 raise ValueError('input mismatch')
-            outputs.append(np.fromfile(folder/f'run{i}-pc1-{phase}.bin','<f4'))
+            outputs.append(np.fromfile(folder/f'run{i}-pc{pc+1}-{phase}.bin','<f4'))
         y=np.stack(outputs)
         if y.shape!=ref.shape or not np.array_equal(y[0],y[2]) or np.array_equal(y[0],y[1]):
             raise ValueError('invalid response')

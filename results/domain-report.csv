@@ -1,0 +1,3 @@
+domain,n,correct_cpu,correct_dsp,same,shared_errors
+math,50,9,9,44,35
+python_output,50,20,19,39,20
