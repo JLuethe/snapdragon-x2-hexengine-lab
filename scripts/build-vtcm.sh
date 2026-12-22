@@ -14,9 +14,11 @@ python3 scripts/persistent-host.py "$d/aba"
 cp "$d/aba/host/hex2_main.c" "$d/host/"
 case ${2:-ring} in
     ring) ;;
+    bias) python3 scripts/vtcm-bias.py "$d";;
     triple)
         sed -i "s|^#define HEX2_PF_RING_SLOTS 2U$|#define HEX2_PF_RING_SLOTS 3U|" "$d/dsp/hex2_vm.c"
         grep -qx "#define HEX2_PF_RING_SLOTS 3U" "$d/dsp/hex2_vm.c";;
+    natural) python3 scripts/matched-input.py "$d"; python3 scripts/natural-input.py "$d";;
     matched) python3 scripts/matched-input.py "$d";;
     selective|residual)
         patch --fuzz=0 -p1 -d "$d" < patches/layer26.patch
