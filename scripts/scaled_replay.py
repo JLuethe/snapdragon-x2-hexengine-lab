@@ -1,0 +1,78 @@
+"""Supervised single-process replay. Run once per fresh isolated service."""
+import argparse
+import ctypes as c
+import json
+import mmap
+from pathlib import Path
+import tempfile
+import time
+from guard import memory_check
+from repack_plan import tensors
+
+
+def snapshot(layer):
+    history=[]
+    memory_check(history=history)
+    sample=history[0]
+    vm=dict(s.split() for s in Path('/proc/vmstat').read_text().splitlines())
+    buddy=[list(map(int,row.split()[4:])) for row in Path('/proc/buddyinfo').read_text().splitlines()]
+    if mmap.PAGESIZE!=4096 or not buddy:
+        raise ValueError('requires 4 KiB base pages and buddy data')
+    return dict(layer=layer, time_ns=sample['monotonic_ns'],
+                psi_us={k:int(v.splitlines()[0].split('total=')[1]) for k,v in sample['psi'].items()},
+                huge_capacity=sum(n<<(i-9) for row in buddy for i,n in enumerate(row) if i>=9),
+                free_pages=sum(n<<i for row in buddy for i,n in enumerate(row)),
+                **{k:int(vm[k]) for k in ('compact_stall','compact_fail','thp_fault_alloc','thp_fault_fallback')},
+                **{row.split(':')[0]:int(row.split()[1]) for row in Path('/proc/self/status').read_text().splitlines()
+                   if row.startswith(('VmRSS:', 'RssAnon:', 'RssFile:'))})
+
+
+def run(lib, source, retain):
+    lib.repack_next.argtypes=[c.c_void_p,c.c_size_t]
+    lib.release_arena.restype=None
+    rows=[]
+    for layer,name,k,m,q in tensors():
+        # Output row count /32 is not divisible by 8. Halve K and divide M by 16.
+        k,m=(k//2,m//16) if layer<0 else (k,m//32)
+        if lib.add_matrix(k,m,q):
+            raise ValueError('matrix rejected')
+        rows.append((layer,name,k*m//256*(144 if q==4 else 210)))
+    if sum(r[2] for r in rows)!=145954176:
+        raise ValueError('unexpected footprint')
+    print(json.dumps(snapshot(-2)),flush=True)
+    if lib.begin_repack():
+        raise RuntimeError('repack arena unavailable')
+    held=[]
+    try:
+        for layer,name,size in rows:
+            if source=='file':
+                with tempfile.TemporaryFile() as f:
+                    f.truncate(size)
+                    buf=mmap.mmap(f.fileno(), size)
+            else:
+                buf=mmap.mmap(-1,size,flags=mmap.MAP_PRIVATE|mmap.MAP_ANONYMOUS)
+            addr=c.addressof(c.c_char.from_buffer(buf))
+            c.memset(addr,1,size)
+            if lib.repack_next(addr,size):
+                raise RuntimeError('tensor dispatch failed')
+            if retain:
+                held.append(buf)
+            else:
+                buf.close()
+            if layer<0 or name=='ffn_up':
+                print(json.dumps(snapshot(layer)),flush=True)
+                time.sleep(.05)
+    finally:
+        for buf in held:
+            buf.close()
+        lib.release_arena()
+    print(json.dumps(snapshot(36)),flush=True)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('library')
+    p.add_argument('source', choices=['anon','file'])
+    p.add_argument('--retain',action='store_true')
+    args=p.parse_args()
+    run(c.CDLL(args.library),args.source,args.retain)

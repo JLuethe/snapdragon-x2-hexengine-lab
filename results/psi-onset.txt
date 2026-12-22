@@ -1,0 +1,7 @@
+scope first_visible_stall_ms first_threshold_ms total_stall_us
+host 804.33 None 1218425
+service 1205.65 None 1493360
+parent_1 804.33 None 1422413
+parent_2 804.33 3005.93 1417836
+parent_3 804.33 None 1273614
+parent_4 804.33 None 1273894

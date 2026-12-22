@@ -1,0 +1,5 @@
+drop,before_kib,after_kib,reread_kib,reread_minor_faults
+0,16384,16384,16384,0
+1,16384,8,16384,256
+1,16384,8,16384,256
+0,16384,16384,16384,0
